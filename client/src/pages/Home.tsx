@@ -248,10 +248,10 @@ export default function Home() {
                 >
                   <div className="absolute -inset-0.5 bg-gradient-to-r from-red-600 to-yellow-600 rounded-xl opacity-75 group-hover:opacity-100 blur transition duration-300" />
                   <div className="relative bg-black rounded-xl overflow-hidden">
-                    {/* Discount Badge */}
-                    <div className="absolute top-4 right-4 z-20 bg-red-600 text-white font-bold py-2 px-3 rounded-lg text-center">
-                      <div className="text-lg">SAVE</div>
-                      <div className="text-2xl">{discount}%</div>
+                    {/* Discount Badge - Flashing Animation */}
+                    <div className="absolute top-4 right-4 z-20 bg-gradient-to-br from-red-500 to-red-700 text-white font-bold py-2 px-3 rounded-lg text-center shadow-[0_0_15px_rgba(220,38,38,0.8)] animate-pulse">
+                      <div className="text-lg font-black">SAVE</div>
+                      <div className="text-3xl font-black">{discount}%</div>
                     </div>
 
                     {/* Product Image */}
@@ -266,9 +266,14 @@ export default function Home() {
                     {/* Product Info */}
                     <div className="p-4">
                       <h3 className="font-bold text-white mb-2 line-clamp-2 text-sm">{product.title}</h3>
-                      <div className="flex items-baseline gap-2 mb-4">
-                        <span className="text-2xl font-bold text-red-400">{product.price}</span>
-                        <span className="text-sm text-zinc-500 line-through">{product.originalPrice}</span>
+                      <div className="flex flex-col gap-1 mb-4">
+                        <div className="flex items-baseline gap-2">
+                          <span className="text-3xl font-black text-red-400">{product.price}</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs font-bold text-yellow-400 bg-yellow-400/10 px-2 py-1 rounded">Original Price:</span>
+                          <span className="text-lg font-bold text-zinc-400 line-through">{product.originalPrice}</span>
+                        </div>
                       </div>
                       <Button 
                         onClick={() => window.open(product.amazonLink, '_blank')}
@@ -342,10 +347,13 @@ export default function Home() {
                     <p className="text-xs text-zinc-400 line-clamp-2">{product.description}</p>
                   </div>
                   <div className="mt-auto space-y-3">
-                    <div className="flex items-baseline gap-2">
-                      <span className="text-xl font-bold text-blue-400">{product.price}</span>
+                    <div className="flex flex-col gap-2">
+                      <span className="text-2xl font-black text-blue-400">{product.price}</span>
                       {product.originalPrice && (
-                        <span className="text-xs text-zinc-500 line-through">{product.originalPrice}</span>
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs font-bold text-cyan-400 bg-cyan-400/10 px-2 py-1 rounded">Was:</span>
+                          <span className="text-lg font-bold text-zinc-400 line-through">{product.originalPrice}</span>
+                        </div>
                       )}
                     </div>
                     <div className="flex items-center gap-1 text-yellow-400 text-xs">
