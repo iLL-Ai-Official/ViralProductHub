@@ -175,6 +175,114 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Black Friday Mega Sale Section */}
+      <section className="relative py-20 bg-gradient-to-br from-red-950 via-black to-black border-y border-red-900/50 overflow-hidden">
+        {/* Animated background elements */}
+        <div className="absolute inset-0 opacity-20">
+          <div className="absolute top-10 left-10 w-72 h-72 bg-red-600 rounded-full mix-blend-multiply filter blur-3xl animate-pulse" />
+          <div className="absolute bottom-10 right-10 w-72 h-72 bg-yellow-600 rounded-full mix-blend-multiply filter blur-3xl animate-pulse" />
+        </div>
+
+        <div className="container mx-auto px-4 relative z-10">
+          {/* Section Header */}
+          <div className="text-center mb-16">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
+              <Badge className="mb-4 bg-red-600/20 hover:bg-red-600/30 text-red-400 px-4 py-2 border border-red-600/50 rounded-full text-sm uppercase tracking-widest font-bold">
+                ⚡ Limited Time Only ⚡
+              </Badge>
+              <h2 className="text-5xl md:text-6xl font-bold font-[family-name:--font-display] mb-6 text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-yellow-400 to-red-600 drop-shadow-[0_0_20px_rgba(220,38,38,0.4)]">
+                BLACK FRIDAY MEGASALE
+              </h2>
+              <p className="text-xl text-zinc-300 mb-4 max-w-2xl mx-auto">
+                Massive discounts on the hottest viral tech. Save up to 70% on trending products.
+              </p>
+              <div className="flex justify-center gap-6 text-sm font-bold text-white">
+                <div className="flex items-center gap-2">
+                  <span className="text-2xl">🔥</span>
+                  <span>SUPER DEALS</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="text-2xl">⏰</span>
+                  <span>LIMITED STOCK</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="text-2xl">🚀</span>
+                  <span>FAST SHIPPING</span>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Featured Discount Products */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            {PRODUCTS.filter(p => p.originalPrice).slice(0, 4).map((product, index) => {
+              const discount = Math.round(((parseFloat(product.originalPrice!.replace('$', '')) - parseFloat(product.price.replace('$', ''))) / parseFloat(product.originalPrice!.replace('$', ''))) * 100);
+              return (
+                <motion.div
+                  key={product.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                  className="relative group"
+                >
+                  <div className="absolute -inset-0.5 bg-gradient-to-r from-red-600 to-yellow-600 rounded-xl opacity-75 group-hover:opacity-100 blur transition duration-300" />
+                  <div className="relative bg-black rounded-xl overflow-hidden">
+                    {/* Discount Badge */}
+                    <div className="absolute top-4 right-4 z-20 bg-red-600 text-white font-bold py-2 px-3 rounded-lg text-center">
+                      <div className="text-lg">SAVE</div>
+                      <div className="text-2xl">{discount}%</div>
+                    </div>
+
+                    {/* Product Image */}
+                    <div className="relative aspect-square overflow-hidden bg-black/50">
+                      <img 
+                        src={product.image} 
+                        alt={product.title}
+                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                      />
+                    </div>
+
+                    {/* Product Info */}
+                    <div className="p-4">
+                      <h3 className="font-bold text-white mb-2 line-clamp-2 text-sm">{product.title}</h3>
+                      <div className="flex items-baseline gap-2 mb-4">
+                        <span className="text-2xl font-bold text-red-400">{product.price}</span>
+                        <span className="text-sm text-zinc-500 line-through">{product.originalPrice}</span>
+                      </div>
+                      <Button 
+                        onClick={() => window.open(product.amazonLink, '_blank')}
+                        className="w-full bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-bold rounded-lg py-2 text-sm"
+                        data-testid={`button-black-friday-buy-${product.id}`}
+                      >
+                        GET DEAL NOW
+                      </Button>
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+
+          {/* Call to Action */}
+          <div className="text-center">
+            <Button 
+              size="lg" 
+              onClick={() => document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' })}
+              className="bg-gradient-to-r from-red-600 to-yellow-600 hover:from-red-500 hover:to-yellow-500 text-black font-bold px-12 py-6 text-lg rounded-full shadow-[0_0_30px_rgba(220,38,38,0.4)]"
+            >
+              VIEW ALL BLACK FRIDAY DEALS ⬇️
+            </Button>
+            <p className="text-zinc-400 text-sm mt-4">Offer valid while supplies last. Prices subject to change.</p>
+          </div>
+        </div>
+      </section>
+
       {/* Compliance Banner */}
       <div className="bg-yellow-900/20 border-y border-yellow-600/30 text-yellow-600 py-3 px-4 text-center text-sm">
         <p>📢 <strong>Affiliate Disclosure:</strong> ViralSora is a participant in the Amazon Associates Program. As an Amazon Associate, we earn commissions from qualifying purchases made through our links. This does not affect your price.</p>
