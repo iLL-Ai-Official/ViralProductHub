@@ -1,5 +1,6 @@
-import { type User, type InsertUser, type Prompt, type InsertPrompt } from "@shared/schema";
-import { randomUUID } from "crypto";
+import { users, prompts, type User, type InsertUser, type Prompt, type InsertPrompt } from "@shared/schema";
+import { db } from "./db";
+import { eq, desc } from "drizzle-orm";
 
 export interface IStorage {
   getUser(id: string): Promise<User | undefined>;
@@ -10,52 +11,45 @@ export interface IStorage {
   listPrompts(limit?: number): Promise<Prompt[]>;
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<string, User>;
-  private prompts: Map<string, Prompt>;
-
-  constructor() {
-    this.users = new Map();
-    this.prompts = new Map();
-  }
-
+export class DatabaseStorage implements IStorage {
   async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
+    const [user] = await db.select().from(users).where(eq(users.id, id));
+    return user || undefined;
   }
 
   async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
+    const [user] = await db.select().from(users).where(eq(users.username, username));
+    return user || undefined;
   }
 
   async createUser(insertUser: InsertUser): Promise<User> {
-    const id = randomUUID();
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
+    const [user] = await db
+      .insert(users)
+      .values(insertUser)
+      .returning();
     return user;
   }
 
   async createPrompt(insertPrompt: InsertPrompt): Promise<Prompt> {
-    const id = randomUUID();
-    const prompt: Prompt = { 
-      ...insertPrompt, 
-      id,
-      createdAt: new Date(),
-    };
-    this.prompts.set(id, prompt);
+    const [prompt] = await db
+      .insert(prompts)
+      .values(insertPrompt)
+      .returning();
     return prompt;
   }
 
   async getPrompt(id: string): Promise<Prompt | undefined> {
-    return this.prompts.get(id);
+    const [prompt] = await db.select().from(prompts).where(eq(prompts.id, id));
+    return prompt || undefined;
   }
 
   async listPrompts(limit: number = 50): Promise<Prompt[]> {
-    return Array.from(this.prompts.values())
-      .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
-      .slice(0, limit);
+    return await db
+      .select()
+      .from(prompts)
+      .orderBy(desc(prompts.createdAt))
+      .limit(limit);
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();
