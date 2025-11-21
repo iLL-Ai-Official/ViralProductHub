@@ -2,8 +2,10 @@ import { motion } from "framer-motion";
 import { Star, ExternalLink, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { useLocation } from "wouter";
 
 interface ProductCardProps {
+  id?: number;
   image: string;
   title: string;
   price: string;
@@ -16,6 +18,7 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ 
+  id,
   image, 
   title, 
   price, 
@@ -26,15 +29,25 @@ export function ProductCard({
   isNew,
   amazonLink = "https://www.amazon.com"
 }: ProductCardProps) {
+  const [, setLocation] = useLocation();
   
-  const handleBuyClick = () => {
+  const handleCardClick = () => {
+    if (id) {
+      setLocation(`/product/${id}`);
+    }
+  };
+  
+  const handleBuyClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
     window.open(amazonLink, '_blank');
   };
   return (
     <motion.div 
       whileHover={{ y: -8, scale: 1.02 }}
       transition={{ type: "spring", stiffness: 300 }}
-      className="glass-card rounded-xl overflow-hidden flex flex-col group relative"
+      onClick={handleCardClick}
+      className="glass-card rounded-xl overflow-hidden flex flex-col group relative cursor-pointer"
+      data-testid={`card-product-${id}`}
     >
       {/* Viral Badge */}
       <div className="absolute top-3 left-3 z-10 flex gap-2">
@@ -95,8 +108,8 @@ export function ProductCard({
             
             <Button 
               onClick={handleBuyClick}
-              className="bg-[#ff9900] hover:bg-[#e68a00] text-black font-bold rounded-lg flex-1 shadow-[0_0_15px_rgba(255,153,0,0.3)] hover:shadow-[0_0_25px_rgba(255,153,0,0.5)] transition-all cursor-pointer"
-              data-testid={`button-buy-${title.replace(/\s+/g, '-').toLowerCase()}`}
+              className="bg-[#ff9900] hover:bg-[#e68a00] text-black font-bold rounded-lg flex-1 shadow-[0_0_15px_rgba(255,153,0,0.3)] hover:shadow-[0_0_25px_rgba(255,153,0,0.5)] transition-all cursor-pointer z-30"
+              data-testid={`button-buy-${id || title.replace(/\s+/g, '-').toLowerCase()}`}
             >
               Buy on Amazon <ExternalLink className="w-4 h-4 ml-2" />
             </Button>

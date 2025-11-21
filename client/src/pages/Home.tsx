@@ -3,7 +3,7 @@ import { ProductCard } from "@/components/ProductCard";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ChevronRight, Sparkles, Zap } from "lucide-react";
-import { Link, useLocation } from "wouter";
+import { Link } from "wouter";
 
 // Import all unique product images
 import heroBg from '@assets/generated_images/abstract_neon_ai_network_background.png';
@@ -547,7 +547,7 @@ export default function Home() {
               viewport={{ once: true }}
               transition={{ delay: index * 0.05 }}
             >
-              <ProductCard {...product} />
+              <ProductCard {...product} id={product.id} />
             </motion.div>
           ))}
         </div>
