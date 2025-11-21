@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
-import { getBlogBySlug, getBlogContent } from "@/lib/blogPosts";
+import { getBlogBySlug, getBlogContent, blogImageMap } from "@/lib/blogPosts";
 
 interface BlogPost {
   id: number;
@@ -178,6 +178,32 @@ export default function Blog() {
               data-testid={`image-blog-featured-${blog.slug}`}
             />
           </div>
+
+          {/* Image Gallery */}
+          {blogImageMap[blog.slug] && (
+            <div className="mb-12">
+              <h3 className="text-2xl font-bold text-white mb-6">Visual Guides</h3>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {blogImageMap[blog.slug].map((imageUrl, index) => (
+                  <motion.div
+                    key={index}
+                    initial={{ opacity: 0, y: 10 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: index * 0.1 }}
+                    className="rounded-lg overflow-hidden border border-white/10 hover:border-purple-600/50 transition"
+                  >
+                    <img
+                      src={imageUrl}
+                      alt={`${blog.title} visual guide ${index + 1}`}
+                      className="w-full h-64 object-cover hover:scale-105 transition duration-300"
+                      data-testid={`image-blog-gallery-${blog.slug}-${index}`}
+                    />
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Content */}
           <div className="prose prose-invert max-w-none mb-12">
