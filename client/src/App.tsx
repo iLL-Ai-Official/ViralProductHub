@@ -10,7 +10,9 @@ import Blog from "@/pages/Blog";
 import ProductDetail from "@/pages/ProductDetail";
 import Search from "@/pages/Search";
 import Signup from "@/pages/Signup";
+import Login from "@/pages/Login";
 import Pricing from "@/pages/Pricing";
+import Payment from "@/pages/Payment";
 import AdminDashboard from "@/pages/AdminDashboard";
 
 function Router() {
@@ -21,7 +23,9 @@ function Router() {
       <Route path="/blog/:slug" component={Blog} />
       <Route path="/search/:query" component={Search} />
       <Route path="/signup" component={Signup} />
+      <Route path="/login" component={Login} />
       <Route path="/pricing" component={Pricing} />
+      <Route path="/payment/:tier" component={Payment} />
       <Route path="/admin/dashboard" component={AdminDashboard} />
       <Route path="/admin/generate" component={PromptGenerator} />
       <Route component={NotFound} />

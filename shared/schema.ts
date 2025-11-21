@@ -41,6 +41,9 @@ export const blogs = pgTable("blogs", {
 export const insertUserSchema = createInsertSchema(users).pick({
   username: true,
   password: true,
+  email: true,
+}).omit({ email: true }).extend({
+  email: z.string().email().optional(),
 });
 
 export const insertPromptSchema = createInsertSchema(prompts).omit({

@@ -4,6 +4,7 @@ import { storage } from "./storage";
 import { generateSora2Prompt, getProductList, generateBlogPost, getBlogTopics } from "./groq-service";
 import { insertPromptSchema, insertBlogSchema } from "@shared/schema";
 import bcrypt from "bcrypt";
+import Stripe from "stripe";
 
 declare global {
   namespace Express {
@@ -12,6 +13,16 @@ declare global {
     }
   }
 }
+
+declare global {
+  namespace Express {
+    interface SessionData {
+      userId?: string;
+    }
+  }
+}
+
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || "");
 
 const authMiddleware = async (req: Request, res: Response, next: NextFunction) => {
   const userId = req.session?.userId;
@@ -41,10 +52,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const user = await storage.createUser({
         username,
         password: hashedPassword,
-        email: email || undefined,
       });
 
-      req.session!.userId = user.id;
+      if (req.session) {
+        req.session.userId = user.id;
+      }
       res.json({ success: true, message: "Account created" });
     } catch (error) {
       res.status(500).json({ message: "Signup failed" });
@@ -66,7 +78,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(401).json({ message: "Invalid credentials" });
       }
 
-      req.session!.userId = user.id;
+      if (req.session) {
+        req.session.userId = user.id;
+      }
       res.json({ success: true, message: "Logged in" });
     } catch (error) {
       res.status(500).json({ message: "Login failed" });
@@ -110,10 +124,93 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Auth: Logout
   app.post("/api/auth/logout", (req, res) => {
-    req.session!.destroy((err) => {
+    req.session?.destroy((err: Error | null) => {
       if (err) return res.status(500).json({ message: "Logout failed" });
       res.json({ success: true, message: "Logged out" });
     });
+  });
+
+  // Payment: Create Stripe session
+  app.post("/api/payment/create-session", authMiddleware, async (req, res) => {
+    try {
+      const { tier } = req.body;
+      const user = await storage.getUser(req.userId!);
+      if (!user) {
+        return res.status(404).json({ message: "User not found" });
+      }
+
+      const priceMap: { [key: string]: number } = {
+        pro: 4900,
+        premium: 9900,
+      };
+
+      const amount = priceMap[tier];
+      if (!amount) {
+        return res.status(400).json({ message: "Invalid tier" });
+      }
+
+      const session = await stripe.checkout.sessions.create({
+        payment_method_types: ["card"],
+        line_items: [
+          {
+            price_data: {
+              currency: "usd",
+              product_data: {
+                name: `The Best Stuff - ${tier === "pro" ? "Pro" : "Premium"} Plan`,
+                description: "Affiliate subscription",
+              },
+              unit_amount: amount,
+              recurring: {
+                interval: "month",
+                interval_count: 1,
+              },
+            },
+            quantity: 1,
+          },
+        ],
+        mode: "subscription",
+        success_url: `${process.env.REPLIT_DOMAINS || "http://localhost:5000"}/admin/dashboard?session_id={CHECKOUT_SESSION_ID}`,
+        cancel_url: `${process.env.REPLIT_DOMAINS || "http://localhost:5000"}/pricing`,
+        customer_email: user.email || undefined,
+        metadata: {
+          userId: user.id,
+          tier,
+        },
+      });
+
+      res.json({ sessionId: session.id });
+    } catch (error) {
+      res.status(500).json({ message: "Payment session creation failed" });
+    }
+  });
+
+  // Payment: Webhook for subscription updates
+  app.post("/api/payment/webhook", async (req, res) => {
+    const sig = req.headers["stripe-signature"] as string;
+    try {
+      const event = stripe.webhooks.constructEvent(
+        req.body,
+        sig,
+        process.env.STRIPE_WEBHOOK_SECRET || ""
+      );
+
+      if (event.type === "checkout.session.completed") {
+        const session = event.data.object as any;
+        const userId = session.metadata?.userId;
+        const tier = session.metadata?.tier;
+
+        if (userId && tier) {
+          await storage.updateUser(userId, {
+            subscriptionTier: tier,
+            paymentStatus: "active",
+          });
+        }
+      }
+
+      res.json({ received: true });
+    } catch (error) {
+      res.status(400).json({ message: "Webhook verification failed" });
+    }
   });
   // Generate Sora 2 prompt for a random product
   app.post("/api/generate-prompt", async (req, res) => {

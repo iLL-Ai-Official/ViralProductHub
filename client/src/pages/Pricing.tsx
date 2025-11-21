@@ -60,7 +60,7 @@ export default function Pricing() {
                 </div>
 
                 <Button
-                  onClick={() => setLocation(plan.tier === "free" ? "/admin/dashboard" : "/payment")}
+                  onClick={() => setLocation(plan.tier === "free" ? "/signup" : `/payment/${plan.tier}`)}
                   className={`w-full py-3 font-bold ${
                     plan.tier === "free"
                       ? "bg-zinc-700 hover:bg-zinc-600 text-white"
