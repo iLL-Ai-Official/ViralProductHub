@@ -42,7 +42,7 @@ export const insertUserSchema = createInsertSchema(users).pick({
   username: true,
   password: true,
   email: true,
-}).omit({ email: true }).extend({
+}).extend({
   email: z.string().email().optional(),
 });
 

@@ -44,6 +44,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const user = await storage.createUser({
         username,
         password: hashedPassword,
+        email: email || undefined,
       });
 
       (req.session as any).userId = user.id;
@@ -118,97 +119,64 @@ export async function registerRoutes(app: Express): Promise<Server> {
     });
   });
 
-  // Payment: Create Stripe session
+  // Payment: Create Cash App payment link
   app.post("/api/payment/create-session", authMiddleware, async (req, res) => {
     try {
-      if (!process.env.STRIPE_SECRET_KEY) {
-        return res.status(500).json({ message: "Payment system not configured" });
-      }
-
-      const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
       const { tier } = req.body;
       const user = await storage.getUser(req.userId!);
       if (!user) {
         return res.status(404).json({ message: "User not found" });
       }
 
-      const priceMap: { [key: string]: number } = {
-        pro: 4900,
-        premium: 9900,
+      const priceMap: { [key: string]: string } = {
+        pro: "$49",
+        premium: "$99",
       };
 
-      const amount = priceMap[tier];
-      if (!amount) {
+      const price = priceMap[tier];
+      if (!price) {
         return res.status(400).json({ message: "Invalid tier" });
       }
 
-      const session = await stripe.checkout.sessions.create({
-        payment_method_types: ["card"],
-        line_items: [
-          {
-            price_data: {
-              currency: "usd",
-              product_data: {
-                name: `The Best Stuff - ${tier === "pro" ? "Pro" : "Premium"} Plan`,
-                description: "Affiliate subscription",
-              },
-              unit_amount: amount,
-              recurring: {
-                interval: "month",
-                interval_count: 1,
-              },
-            },
-            quantity: 1,
-          },
-        ],
-        mode: "subscription",
-        success_url: `${process.env.REPLIT_DOMAINS || "http://localhost:5000"}/admin/dashboard?session_id={CHECKOUT_SESSION_ID}`,
-        cancel_url: `${process.env.REPLIT_DOMAINS || "http://localhost:5000"}/pricing`,
-        customer_email: user.email || undefined,
-        metadata: {
-          userId: user.id,
-          tier,
-        },
+      // Cash App payment link - sends to illaithegptstore
+      const cashAppUrl = `https://cash.app/illaithegptstore/${price}`;
+
+      // Save pending payment to user
+      await storage.updateUser(req.userId!, {
+        subscriptionTier: tier,
+        paymentStatus: "pending",
       });
 
-      res.json({ sessionId: session.id });
+      res.json({ 
+        success: true,
+        paymentUrl: cashAppUrl,
+        message: `Please send ${price} to @illaithegptstore on Cash App for ${tier === "pro" ? "Pro" : "Premium"} tier`,
+      });
     } catch (error) {
       res.status(500).json({ message: "Payment session creation failed" });
     }
   });
 
-  // Payment: Webhook for subscription updates
-  app.post("/api/payment/webhook", async (req, res) => {
+  // Payment: Confirm Cash App payment (manual confirmation for now)
+  app.post("/api/payment/confirm", authMiddleware, async (req, res) => {
     try {
-      if (!process.env.STRIPE_SECRET_KEY || !process.env.STRIPE_WEBHOOK_SECRET) {
-        return res.status(500).json({ message: "Payment system not configured" });
+      const user = await storage.getUser(req.userId!);
+      if (!user) {
+        return res.status(404).json({ message: "User not found" });
       }
 
-      const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
-      const sig = req.headers["stripe-signature"] as string;
-      
-      const event = stripe.webhooks.constructEvent(
-        req.body,
-        sig,
-        process.env.STRIPE_WEBHOOK_SECRET
-      );
+      // Confirm the subscription tier
+      await storage.updateUser(req.userId!, {
+        paymentStatus: "active",
+      });
 
-      if (event.type === "checkout.session.completed") {
-        const session = event.data.object as any;
-        const userId = session.metadata?.userId;
-        const tier = session.metadata?.tier;
-
-        if (userId && tier) {
-          await storage.updateUser(userId, {
-            subscriptionTier: tier,
-            paymentStatus: "active",
-          });
-        }
-      }
-
-      res.json({ received: true });
+      res.json({ 
+        success: true, 
+        message: `Successfully upgraded to ${user.subscriptionTier} tier`,
+        tier: user.subscriptionTier,
+      });
     } catch (error) {
-      res.status(400).json({ message: "Webhook verification failed" });
+      res.status(500).json({ message: "Payment confirmation failed" });
     }
   });
   // Generate Sora 2 prompt for a random product
