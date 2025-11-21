@@ -1,0 +1,205 @@
+import { motion } from "framer-motion";
+import { ProductCard } from "@/components/ProductCard";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { ChevronRight, Sparkles } from "lucide-react";
+
+// Import generated assets
+import heroBg from '@assets/generated_images/abstract_neon_ai_network_background.png';
+import moonLamp from '@assets/generated_images/levitating_3d_moon_lamp.png';
+import smartMug from '@assets/generated_images/smart_temperature_control_mug.png';
+import gimbal from '@assets/generated_images/ai_auto-tracking_phone_gimbal.png';
+import cloudLight from '@assets/generated_images/rgb_cloud_light.png';
+
+const PRODUCTS = [
+  {
+    id: 1,
+    image: moonLamp,
+    title: "Levitating Luna Lamp",
+    price: "$89.99",
+    originalPrice: "$129.99",
+    rating: 4.8,
+    reviews: 1240,
+    description: "Defy gravity with this magnetic levitating moon lamp. 3D printed using NASA satellite imagery for extreme realism.",
+    isNew: true
+  },
+  {
+    id: 2,
+    image: gimbal,
+    title: "AI Tracking Gimbal Pro",
+    price: "$149.00",
+    originalPrice: "$199.00",
+    rating: 4.9,
+    reviews: 856,
+    description: "Your personal cameraman. Uses advanced AI to track your movement and keep you perfectly in frame for viral content.",
+    isNew: false
+  },
+  {
+    id: 3,
+    image: smartMug,
+    title: "EmberTemp Smart Mug",
+    price: "$129.95",
+    rating: 4.7,
+    reviews: 3421,
+    description: "Never drink cold coffee again. Set your exact drinking temperature via app and keep it there all day.",
+    isNew: false
+  },
+  {
+    id: 4,
+    image: cloudLight,
+    title: "Storm Cloud RGB",
+    price: "$59.99",
+    originalPrice: "$79.99",
+    rating: 4.6,
+    reviews: 567,
+    description: "Bring the storm inside. Sound-reactive LED cloud that mimics lightning and thunder effects.",
+    isNew: true
+  },
+  // Doubling products for grid fullness
+  {
+    id: 5,
+    image: moonLamp,
+    title: "Levitating Luna Lamp (Mini)",
+    price: "$49.99",
+    rating: 4.5,
+    reviews: 890,
+    description: "Compact version of our best-selling levitating lamp. Perfect for smaller desks and nightstands.",
+    isNew: false
+  },
+  {
+    id: 6,
+    image: gimbal,
+    title: "Gimbal Lite",
+    price: "$89.00",
+    originalPrice: "$110.00",
+    rating: 4.4,
+    reviews: 320,
+    description: "Essential stabilization features in a lightweight, travel-friendly package.",
+    isNew: false
+  }
+];
+
+export default function Home() {
+  return (
+    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
+      {/* Navigation Overlay */}
+      <nav className="fixed top-0 w-full z-50 border-b border-white/5 bg-black/50 backdrop-blur-md">
+        <div className="container mx-auto px-4 h-16 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center shadow-[0_0_15px_rgba(139,92,246,0.5)]">
+              <Sparkles className="w-5 h-5 text-white" />
+            </div>
+            <span className="text-xl font-bold font-[family-name:--font-display] tracking-wider">
+              VIRAL<span className="text-primary">SORA</span>
+            </span>
+          </div>
+          <Button variant="ghost" className="text-zinc-400 hover:text-white">
+            My Cart (0)
+          </Button>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="relative h-[80vh] flex items-center justify-center overflow-hidden">
+        {/* Background Image */}
+        <div className="absolute inset-0 z-0">
+          <img 
+            src={heroBg} 
+            alt="Background" 
+            className="w-full h-full object-cover opacity-60"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/60 to-background" />
+        </div>
+
+        {/* Hero Content */}
+        <div className="container relative z-10 px-4 text-center max-w-4xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+          >
+            <Badge className="mb-6 bg-white/10 hover:bg-white/20 text-white px-4 py-2 backdrop-blur-sm border border-white/10 rounded-full text-sm uppercase tracking-widest">
+              As Seen In The Simulation
+            </Badge>
+            <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold font-[family-name:--font-display] mb-6 leading-none tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-zinc-500 drop-shadow-[0_0_30px_rgba(255,255,255,0.3)]">
+              FUTURE TECH <br/>
+              <span className="text-primary drop-shadow-[0_0_30px_rgba(139,92,246,0.6)]">TODAY</span>
+            </h1>
+            <p className="text-xl md:text-2xl text-zinc-400 mb-10 max-w-2xl mx-auto leading-relaxed">
+              The viral gadgets breaking the internet. Curated from the most viewed AI-generated content.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+              <Button size="lg" className="bg-primary hover:bg-primary/90 text-white px-8 py-6 text-lg rounded-full shadow-[0_0_20px_rgba(139,92,246,0.4)]">
+                Shop The Collection
+              </Button>
+              <Button variant="outline" size="lg" className="border-white/20 text-white hover:bg-white/10 px-8 py-6 text-lg rounded-full backdrop-blur-sm">
+                View Viral Videos <ChevronRight className="ml-2 w-5 h-5" />
+              </Button>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Product Grid */}
+      <section className="py-20 container mx-auto px-4">
+        <div className="flex items-end justify-between mb-12">
+          <div>
+            <h2 className="text-3xl md:text-4xl font-bold mb-2 font-[family-name:--font-display]">Trending Now</h2>
+            <p className="text-zinc-400">Top picks from this week's most shared content.</p>
+          </div>
+          <Button variant="link" className="text-primary hidden md:flex">
+            View All Products <ChevronRight className="ml-1 w-4 h-4" />
+          </Button>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          {PRODUCTS.map((product, index) => (
+            <motion.div
+              key={product.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.1 }}
+            >
+              <ProductCard {...product} />
+            </motion.div>
+          ))}
+        </div>
+        
+        <div className="mt-12 text-center md:hidden">
+          <Button variant="outline" className="w-full py-6 rounded-full border-white/10">
+            View All Products
+          </Button>
+        </div>
+      </section>
+
+      {/* Newsletter / Footer */}
+      <section className="py-20 border-t border-white/5 bg-black/40 relative overflow-hidden">
+        <div className="absolute inset-0 bg-primary/5 blur-3xl" />
+        <div className="container mx-auto px-4 relative z-10 text-center max-w-2xl">
+          <h2 className="text-3xl md:text-5xl font-bold font-[family-name:--font-display] mb-6">
+            Don't Miss The Next <span className="text-primary">Viral Hit</span>
+          </h2>
+          <p className="text-zinc-400 mb-8 text-lg">
+            Join 50,000+ futurists getting early access to the latest tech drops before they sell out.
+          </p>
+          <form className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+            <input 
+              type="email" 
+              placeholder="Enter your email" 
+              className="flex-1 bg-white/5 border border-white/10 rounded-full px-6 py-3 text-white placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary/50"
+            />
+            <Button className="rounded-full px-8 py-3 bg-white text-black hover:bg-zinc-200 font-bold">
+              Subscribe
+            </Button>
+          </form>
+        </div>
+      </section>
+
+      <footer className="py-8 border-t border-white/5 text-center text-zinc-600 text-sm">
+        <p>© 2024 ViralSora. All rights reserved. Prices and availability subject to change.</p>
+        <p className="mt-2">As an Amazon Associate we earn from qualifying purchases.</p>
+      </footer>
+    </div>
+  );
+}
