@@ -7,6 +7,12 @@ export const users = pgTable("users", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   username: text("username").notNull().unique(),
   password: text("password").notNull(),
+  email: text("email"),
+  amazonAssociateId: text("amazon_associate_id").default("m3ntallyil0d1-20"),
+  subscriptionTier: text("subscription_tier").default("free"),
+  paymentStatus: text("payment_status").default("active"),
+  isOwner: text("is_owner").default("false"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
 export const prompts = pgTable("prompts", {
@@ -49,6 +55,12 @@ export const insertBlogSchema = createInsertSchema(blogs).omit({
 
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
+
+export const subscriptionPlans = [
+  { tier: "free", name: "Starter", price: 0, features: ["Basic analytics", "Default associate ID"] },
+  { tier: "pro", name: "Pro", price: 49, features: ["Custom associate ID", "Advanced analytics", "Priority support"] },
+  { tier: "premium", name: "Premium", price: 99, features: ["Custom associate ID", "Full analytics suite", "24/7 support", "White label options"] }
+];
 export type InsertPrompt = z.infer<typeof insertPromptSchema>;
 export type Prompt = typeof prompts.$inferSelect;
 export type InsertBlog = z.infer<typeof insertBlogSchema>;
