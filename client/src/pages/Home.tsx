@@ -6,15 +6,16 @@ import { ChevronRight, Sparkles } from "lucide-react";
 
 // Import generated assets
 import heroBg from '@assets/generated_images/abstract_neon_ai_network_background.png';
-import moonLamp from '@assets/generated_images/levitating_3d_moon_lamp.png';
-import smartMug from '@assets/generated_images/smart_temperature_control_mug.png';
-import gimbal from '@assets/generated_images/ai_auto-tracking_phone_gimbal.png';
-import cloudLight from '@assets/generated_images/rgb_cloud_light.png';
-import damascusKnife from '@assets/generated_images/damascus_steel_tactical_knife.png';
-import flamethrower from '@assets/generated_images/professional_flamethrower_torch.png';
-import laserPointer from '@assets/generated_images/high_power_laser_pointer.png';
-import pocketKnife from '@assets/generated_images/pearl_handle_pocket_knife.png';
-import tacticalLaser from '@assets/generated_images/tactical_flashlight_laser.png';
+import moonLamp from '@assets/generated_images/ultra_luxury_levitating_moon_lamp.png';
+import gimbal from '@assets/generated_images/professional_gimbal_stabilizer.png';
+import smartMug from '@assets/generated_images/smart_temperature_display_mug.png';
+import cloudLight from '@assets/generated_images/premium_rgb_cloud_light.png';
+import damascusKnife from '@assets/generated_images/damascus_tactical_folding_knife.png';
+import flamethrower from '@assets/generated_images/professional_flamethrower_torch_device.png';
+import laserPointer from '@assets/generated_images/high_power_red_laser_pointer.png';
+import pocketKnife from '@assets/generated_images/pearl_inlay_pocket_knife.png';
+import tacticalLaser from '@assets/generated_images/tactical_flashlight_laser_module.png';
+import arGlasses from '@assets/generated_images/ar_smart_glasses_display.png';
 
 interface Product {
   id: number;
@@ -40,8 +41,8 @@ const PRODUCT_TEMPLATES = [
   { title: "Pearl Handle Pocket Knife", description: "Vintage luxury pocket knife with mother-of-pearl inlay and Damascus blade.", price: "$179.99", amazonKey: "pearl+handle+pocket+knife", image: pocketKnife },
   { title: "Tactical Flashlight Laser", description: "Military-grade tactical flashlight with integrated laser module.", price: "$129.99", originalPrice: "$169.99", amazonKey: "tactical+flashlight+laser", image: tacticalLaser },
   { title: "Levitating Orb Speaker", description: "Floating wireless speaker with 360° surround sound.", price: "$199.99", originalPrice: "$249.99", amazonKey: "levitating+bluetooth+speaker", image: moonLamp },
-  { title: "Neural Interface Headset", description: "Brain-computer interface for next-gen gaming and work.", price: "$399.00", amazonKey: "neural+interface+headset", image: gimbal },
-  { title: "Holographic Projector Mini", description: "Pocket-sized hologram projector for immersive display.", price: "$299.99", originalPrice: "$349.99", amazonKey: "holographic+projector", image: cloudLight },
+  { title: "Neural Interface Headset", description: "Brain-computer interface for next-gen gaming and work.", price: "$399.00", amazonKey: "neural+interface+headset", image: arGlasses },
+  { title: "Holographic Projector Mini", description: "Pocket-sized hologram projector for immersive display.", price: "$299.99", originalPrice: "$349.99", amazonKey: "holographic+projector", image: arGlasses },
   { title: "Quantum Cooling Pad", description: "AI-powered cooling pad for laptops and gaming devices.", price: "$79.99", amazonKey: "laptop+cooling+pad", image: smartMug },
   { title: "Self-Stirring Coffee Mug", description: "Automatic stirring mug with wireless charging.", price: "$49.99", originalPrice: "$69.99", amazonKey: "self+stirring+mug", image: smartMug },
   { title: "Drone Mini 4K", description: "Ultra-compact 4K drone with 30-min flight time.", price: "$299.00", amazonKey: "mini+drone+4k", image: gimbal },
