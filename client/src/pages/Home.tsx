@@ -10,12 +10,35 @@ import moonLamp from '@assets/generated_images/levitating_3d_moon_lamp.png';
 import smartMug from '@assets/generated_images/smart_temperature_control_mug.png';
 import gimbal from '@assets/generated_images/ai_auto-tracking_phone_gimbal.png';
 import cloudLight from '@assets/generated_images/rgb_cloud_light.png';
+import damascusKnife from '@assets/generated_images/damascus_steel_tactical_knife.png';
+import flamethrower from '@assets/generated_images/professional_flamethrower_torch.png';
+import laserPointer from '@assets/generated_images/high_power_laser_pointer.png';
+import pocketKnife from '@assets/generated_images/pearl_handle_pocket_knife.png';
+import tacticalLaser from '@assets/generated_images/tactical_flashlight_laser.png';
+
+interface Product {
+  id: number;
+  image: string;
+  title: string;
+  price: string;
+  originalPrice?: string;
+  rating: number;
+  reviews: number;
+  description: string;
+  isNew: boolean;
+  amazonLink: string;
+}
 
 const PRODUCT_TEMPLATES = [
   { title: "Levitating Luna Lamp", description: "Magnetic levitating moon lamp with 3D printed NASA imagery.", price: "$89.99", originalPrice: "$129.99", amazonKey: "magnetic+levitating+moon+lamp", image: moonLamp },
   { title: "AI Tracking Gimbal Pro", description: "Personal cameraman gimbal with AI tracking for viral content.", price: "$149.00", originalPrice: "$199.00", amazonKey: "phone+gimbal+stabilizer", image: gimbal },
   { title: "EmberTemp Smart Mug", description: "Smart temperature control mug that keeps drinks at perfect temperature.", price: "$129.95", amazonKey: "smart+temperature+control+mug", image: smartMug },
   { title: "Storm Cloud RGB", description: "Sound-reactive LED cloud light with lightning effects.", price: "$59.99", originalPrice: "$79.99", amazonKey: "cloud+light+led", image: cloudLight },
+  { title: "Damascus Tactical Knife", description: "Premium Damascus steel folding knife with professional-grade edge retention.", price: "$249.99", originalPrice: "$349.99", amazonKey: "damascus+steel+knife", image: damascusKnife },
+  { title: "Professional Flamethrower Torch", description: "Precision flamethrower for controlled burn applications and special effects.", price: "$199.99", amazonKey: "flamethrower+torch+professional", image: flamethrower },
+  { title: "High Power Laser Pointer", description: "Industrial-grade laser pointer with pinpoint accuracy up to 500m.", price: "$149.99", originalPrice: "$199.99", amazonKey: "high+power+laser+pointer", image: laserPointer },
+  { title: "Pearl Handle Pocket Knife", description: "Vintage luxury pocket knife with mother-of-pearl inlay and Damascus blade.", price: "$179.99", amazonKey: "pearl+handle+pocket+knife", image: pocketKnife },
+  { title: "Tactical Flashlight Laser", description: "Military-grade tactical flashlight with integrated laser module.", price: "$129.99", originalPrice: "$169.99", amazonKey: "tactical+flashlight+laser", image: tacticalLaser },
   { title: "Levitating Orb Speaker", description: "Floating wireless speaker with 360° surround sound.", price: "$199.99", originalPrice: "$249.99", amazonKey: "levitating+bluetooth+speaker", image: moonLamp },
   { title: "Neural Interface Headset", description: "Brain-computer interface for next-gen gaming and work.", price: "$399.00", amazonKey: "neural+interface+headset", image: gimbal },
   { title: "Holographic Projector Mini", description: "Pocket-sized hologram projector for immersive display.", price: "$299.99", originalPrice: "$349.99", amazonKey: "holographic+projector", image: cloudLight },
@@ -44,8 +67,8 @@ const PRODUCT_TEMPLATES = [
   { title: "USB Hub 7-Port", description: "High-speed USB hub with power delivery.", price: "$34.99", amazonKey: "usb+hub+7+port", image: gimbal },
 ];
 
-function generateProducts() {
-  const products = [];
+function generateProducts(): Product[] {
+  const products: Product[] = [];
   let id = 1;
   
   for (let i = 0; i < 12; i++) {
