@@ -2,8 +2,9 @@ import { motion } from "framer-motion";
 import { ProductCard } from "@/components/ProductCard";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ChevronRight, Sparkles, Zap } from "lucide-react";
+import { ChevronRight, Sparkles, Zap, Search as SearchIcon } from "lucide-react";
 import { Link, useLocation } from "wouter";
+import { useState } from "react";
 
 // Import all unique product images
 import heroBg from '@assets/generated_images/abstract_neon_ai_network_background.png';
@@ -313,12 +314,20 @@ const PRODUCTS = [
 
 export default function Home() {
   const [, setLocation] = useLocation();
+  const [searchInput, setSearchInput] = useState("");
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (searchInput.trim()) {
+      setLocation(`/search/${encodeURIComponent(searchInput)}`);
+    }
+  };
   
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       {/* Navigation Overlay */}
       <nav className="fixed top-0 w-full z-50 border-b border-white/5 bg-black/50 backdrop-blur-md">
-        <div className="container mx-auto px-4 h-16 flex items-center justify-between">
+        <div className="container mx-auto px-4 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center shadow-[0_0_15px_rgba(139,92,246,0.5)]">
               <Sparkles className="w-5 h-5 text-white" />
@@ -327,6 +336,28 @@ export default function Home() {
               THE BEST<span className="text-primary">STUFF</span>
             </span>
           </div>
+
+          {/* Search Bar */}
+          <form onSubmit={handleSearch} className="hidden md:flex flex-1 max-w-xs mx-4">
+            <div className="flex w-full gap-2 bg-white/5 border border-white/10 rounded-lg px-3 py-2 hover:border-white/20 transition">
+              <input
+                type="text"
+                value={searchInput}
+                onChange={(e) => setSearchInput(e.target.value)}
+                placeholder="Search products, blogs..."
+                className="flex-1 bg-transparent text-white placeholder:text-zinc-500 focus:outline-none text-sm"
+                data-testid="input-header-search"
+              />
+              <button
+                type="submit"
+                className="text-zinc-400 hover:text-white transition"
+                data-testid="button-header-search"
+              >
+                <SearchIcon className="w-4 h-4" />
+              </button>
+            </div>
+          </form>
+
           <Link href="/admin/generate">
             <Button variant="ghost" size="sm" className="text-zinc-400 hover:text-primary hover:bg-white/5 gap-2">
               <Zap className="w-4 h-4" />
