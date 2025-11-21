@@ -4,9 +4,10 @@ import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
+import { getBlogBySlug, getBlogContent } from "@/lib/blogPosts";
 
 interface BlogPost {
-  id: string;
+  id: number;
   slug: string;
   title: string;
   category: string;
@@ -14,8 +15,8 @@ interface BlogPost {
   content: string;
   date: string;
   readTime: string;
-  image: string;
-  featuredProducts: string;
+  image?: string;
+  featuredProducts?: string;
 }
 
 export default function Blog() {
@@ -30,24 +31,28 @@ export default function Blog() {
   useEffect(() => {
     if (!slug) return;
 
-    const fetchBlog = async () => {
-      try {
-        const response = await fetch(`/api/blogs/${slug}`);
-        if (!response.ok) throw new Error("Blog not found");
-        const data = await response.json();
-        setBlog(data.data);
-
-        // Update meta tags for social sharing
-        document.title = `${data.data.title} | The Best Stuff To Buy`;
-        updateMetaTags(data.data);
-      } catch (err) {
-        setError(err instanceof Error ? err.message : "Failed to load blog");
-      } finally {
-        setLoading(false);
+    try {
+      const blogPost = getBlogBySlug(slug);
+      if (!blogPost) {
+        throw new Error("Blog post not found");
       }
-    };
 
-    fetchBlog();
+      const content = getBlogContent(slug);
+      const fullBlog: BlogPost = {
+        ...blogPost,
+        content,
+        image: "/api/placeholder-blog.jpg",
+        featuredProducts: "",
+      };
+
+      setBlog(fullBlog);
+      document.title = `${fullBlog.title} | The Best Stuff To Buy`;
+      updateMetaTags(fullBlog);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to load blog");
+    } finally {
+      setLoading(false);
+    }
   }, [slug]);
 
   const updateMetaTags = (post: BlogPost) => {
