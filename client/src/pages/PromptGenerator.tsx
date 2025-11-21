@@ -39,6 +39,7 @@ export default function PromptGenerator() {
       const data = await response.json();
       return data.data;
     },
+    staleTime: Infinity,
   });
 
   const { data: promptHistory } = useQuery({
