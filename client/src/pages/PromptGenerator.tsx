@@ -86,7 +86,7 @@ export default function PromptGenerator() {
               <h2 className="text-2xl font-bold">Choose a Product</h2>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 <Button
-                  onClick={() => generateMutation.mutate()}
+                  onClick={() => generateMutation.mutate(undefined)}
                   className="bg-primary hover:bg-primary/90 text-white"
                   disabled={generateMutation.isPending}
                 >

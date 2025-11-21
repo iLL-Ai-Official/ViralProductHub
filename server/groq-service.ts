@@ -22,7 +22,13 @@ export async function generateSora2Prompt(productId?: number): Promise<{ product
     ? PRODUCTS.find(p => p.id === productId) || PRODUCTS[Math.floor(Math.random() * PRODUCTS.length)]
     : PRODUCTS[Math.floor(Math.random() * PRODUCTS.length)];
 
-  const systemPrompt = `You are a creative director for viral AI-generated videos using Sora 2. Create INSANELY VIRAL, over-the-top video prompts that would make people stop scrolling. 
+  const completion = await groq.chat.completions.create({
+    model: "llama-3.3-70b-versatile",
+    max_tokens: 500,
+    messages: [
+      {
+        role: "system",
+        content: `You are a creative director for viral AI-generated videos using Sora 2. Create INSANELY VIRAL, over-the-top video prompts that would make people stop scrolling. 
 
 Be WILD and CREATIVE:
 - Include cinematic camera movements
@@ -34,12 +40,8 @@ Be WILD and CREATIVE:
 - Make it humorous or absurd when appropriate
 - Always include the full product specs in the description
 
-Return ONLY the video prompt, nothing else. Make it vivid and detailed enough for Sora 2 to render an incredible video.`;
-
-  const message = await groq.messages.create({
-    model: "mixtral-8x7b-32768",
-    max_tokens: 500,
-    messages: [
+Return ONLY the video prompt, nothing else. Make it vivid and detailed enough for Sora 2 to render an incredible video.`,
+      },
       {
         role: "user",
         content: `Create a CRAZY VIRAL Sora 2 video prompt for this product: ${product.name}
@@ -49,10 +51,9 @@ Product Specifications: ${product.specs}
 Make it the most viral, addictive video concept ever. Include all specs in the prompt. Be WILD.`,
       },
     ],
-    system: systemPrompt,
   });
 
-  const prompt = message.content[0].type === "text" ? message.content[0].text : "";
+  const prompt = completion.choices[0]?.message?.content || "";
 
   return {
     product: product.name,
