@@ -99,9 +99,6 @@ export default function Home() {
               VIRAL<span className="text-primary">SORA</span>
             </span>
           </div>
-          <Button variant="ghost" className="text-zinc-400 hover:text-white">
-            My Cart (0)
-          </Button>
         </div>
       </nav>
 
