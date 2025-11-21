@@ -2,7 +2,8 @@ import { motion } from "framer-motion";
 import { ProductCard } from "@/components/ProductCard";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ChevronRight, Sparkles } from "lucide-react";
+import { ChevronRight, Sparkles, Zap } from "lucide-react";
+import { Link } from "wouter";
 
 // Import all unique product images
 import heroBg from '@assets/generated_images/abstract_neon_ai_network_background.png';
@@ -124,6 +125,12 @@ export default function Home() {
               VIRAL<span className="text-primary">SORA</span>
             </span>
           </div>
+          <Link href="/admin/generate">
+            <Button variant="ghost" size="sm" className="text-zinc-400 hover:text-primary hover:bg-white/5 gap-2">
+              <Zap className="w-4 h-4" />
+              <span className="hidden sm:inline">Admin Tools</span>
+            </Button>
+          </Link>
         </div>
       </nav>
 
