@@ -12,6 +12,9 @@ declare global {
     interface SessionData {
       userId?: string;
     }
+    interface Request {
+      userId?: string;
+    }
   }
 }
 
