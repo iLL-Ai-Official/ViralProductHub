@@ -12,6 +12,7 @@ interface ProductCardProps {
   reviews: number;
   description: string;
   isNew?: boolean;
+  amazonLink?: string;
 }
 
 export function ProductCard({ 
@@ -22,8 +23,13 @@ export function ProductCard({
   rating, 
   reviews, 
   description,
-  isNew 
+  isNew,
+  amazonLink = "https://www.amazon.com"
 }: ProductCardProps) {
+  
+  const handleBuyClick = () => {
+    window.open(amazonLink, '_blank');
+  };
   return (
     <motion.div 
       whileHover={{ y: -8, scale: 1.02 }}
@@ -87,7 +93,8 @@ export function ProductCard({
           </div>
           
           <Button 
-            className="bg-[#ff9900] hover:bg-[#e68a00] text-black font-bold rounded-lg flex-1 shadow-[0_0_15px_rgba(255,153,0,0.3)] hover:shadow-[0_0_25px_rgba(255,153,0,0.5)] transition-all"
+            onClick={handleBuyClick}
+            className="bg-[#ff9900] hover:bg-[#e68a00] text-black font-bold rounded-lg flex-1 shadow-[0_0_15px_rgba(255,153,0,0.3)] hover:shadow-[0_0_25px_rgba(255,153,0,0.5)] transition-all cursor-pointer"
           >
             Buy on Amazon <ExternalLink className="w-4 h-4 ml-2" />
           </Button>

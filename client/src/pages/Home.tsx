@@ -21,7 +21,8 @@ const PRODUCTS = [
     rating: 4.8,
     reviews: 1240,
     description: "Defy gravity with this magnetic levitating moon lamp. 3D printed using NASA satellite imagery for extreme realism.",
-    isNew: true
+    isNew: true,
+    amazonLink: "https://www.amazon.com/s?k=magnetic+levitating+moon+lamp"
   },
   {
     id: 2,
@@ -32,7 +33,8 @@ const PRODUCTS = [
     rating: 4.9,
     reviews: 856,
     description: "Your personal cameraman. Uses advanced AI to track your movement and keep you perfectly in frame for viral content.",
-    isNew: false
+    isNew: false,
+    amazonLink: "https://www.amazon.com/s?k=phone+gimbal+stabilizer"
   },
   {
     id: 3,
@@ -42,7 +44,8 @@ const PRODUCTS = [
     rating: 4.7,
     reviews: 3421,
     description: "Never drink cold coffee again. Set your exact drinking temperature via app and keep it there all day.",
-    isNew: false
+    isNew: false,
+    amazonLink: "https://www.amazon.com/s?k=smart+temperature+control+mug"
   },
   {
     id: 4,
@@ -53,7 +56,8 @@ const PRODUCTS = [
     rating: 4.6,
     reviews: 567,
     description: "Bring the storm inside. Sound-reactive LED cloud that mimics lightning and thunder effects.",
-    isNew: true
+    isNew: true,
+    amazonLink: "https://www.amazon.com/s?k=cloud+light+led"
   },
   // Doubling products for grid fullness
   {
@@ -64,7 +68,8 @@ const PRODUCTS = [
     rating: 4.5,
     reviews: 890,
     description: "Compact version of our best-selling levitating lamp. Perfect for smaller desks and nightstands.",
-    isNew: false
+    isNew: false,
+    amazonLink: "https://www.amazon.com/s?k=mini+magnetic+levitating+lamp"
   },
   {
     id: 6,
@@ -75,7 +80,8 @@ const PRODUCTS = [
     rating: 4.4,
     reviews: 320,
     description: "Essential stabilization features in a lightweight, travel-friendly package.",
-    isNew: false
+    isNew: false,
+    amazonLink: "https://www.amazon.com/s?k=lightweight+phone+gimbal"
   }
 ];
 
