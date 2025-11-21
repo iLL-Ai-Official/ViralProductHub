@@ -4,102 +4,111 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ChevronRight, Sparkles } from "lucide-react";
 
-// Import generated assets
+// Import all unique product images
 import heroBg from '@assets/generated_images/abstract_neon_ai_network_background.png';
-import moonLamp from '@assets/generated_images/ultra_luxury_levitating_moon_lamp.png';
-import gimbal from '@assets/generated_images/professional_gimbal_stabilizer.png';
-import smartMug from '@assets/generated_images/smart_temperature_display_mug.png';
-import cloudLight from '@assets/generated_images/premium_rgb_cloud_light.png';
-import damascusKnife from '@assets/generated_images/damascus_tactical_folding_knife.png';
-import flamethrower from '@assets/generated_images/professional_flamethrower_torch_device.png';
-import laserPointer from '@assets/generated_images/high_power_red_laser_pointer.png';
-import pocketKnife from '@assets/generated_images/pearl_inlay_pocket_knife.png';
-import tacticalLaser from '@assets/generated_images/tactical_flashlight_laser_module.png';
-import arGlasses from '@assets/generated_images/ar_smart_glasses_display.png';
+import damascusKnife from '@assets/generated_images/damascus_carbon_tactical_knife.png';
+import flamethrower from '@assets/generated_images/adjustable_flamethrower_torch.png';
+import laserPointer from '@assets/generated_images/red_laser_pointer_pro.png';
+import pocketKnife from '@assets/generated_images/pearl_handle_luxury_knife.png';
+import tacticalLaser from '@assets/generated_images/tactical_flashlight_laser.png';
+import moonLamp from '@assets/generated_images/levitating_moon_lamp_pro.png';
+import gimbal from '@assets/generated_images/professional_phone_gimbal.png';
+import smartMug from '@assets/generated_images/smart_temperature_mug.png';
+import cloudLight from '@assets/generated_images/rgb_cloud_light_pro.png';
+import arGlasses from '@assets/generated_images/ar_smart_glasses.png';
+import chargingStation from '@assets/generated_images/multi-device_charging_station.png';
+import rgbKeyboard from '@assets/generated_images/rgb_mechanical_keyboard.png';
+import smartBottle from '@assets/generated_images/smart_hydration_bottle.png';
+import ringLight from '@assets/generated_images/professional_ring_light_4k.png';
+import ssd from '@assets/generated_images/portable_ssd_2tb.png';
+import webcam from '@assets/generated_images/8k_webcam_ultra.png';
+import microphone from '@assets/generated_images/condenser_microphone_pro.png';
+import monitorBar from '@assets/generated_images/monitor_light_bar_ai.png';
+import usbHub from '@assets/generated_images/usb_hub_7-port_pro.png';
+import audioInterface from '@assets/generated_images/audio_interface_usb_pro.png';
+import thermalCamera from '@assets/generated_images/thermal_camera_attachment.png';
+import airPurifier from '@assets/generated_images/portable_air_purifier_pro.png';
+import neonKit from '@assets/generated_images/programmable_led_neon_kit.png';
+import deskLamp from '@assets/generated_images/smart_desk_lamp_ai.png';
+import gamingChair from '@assets/generated_images/rgb_gaming_chair_elite.png';
+import drone from '@assets/generated_images/mini_4k_drone_pro.png';
+import neuralHeadset from '@assets/generated_images/neural_interface_headset.png';
+import hologramProjector from '@assets/generated_images/holographic_projector_mini.png';
+import coolingPad from '@assets/generated_images/quantum_cooling_pad.png';
+import coffeeMug from '@assets/generated_images/self-stirring_coffee_mug.png';
+import orbSpeaker from '@assets/generated_images/levitating_orb_speaker.png';
+import plantMonitor from '@assets/generated_images/smart_plant_monitor.png';
+import xlrCables from '@assets/generated_images/xlr_cable_bundle_pro.png';
+import popFilter from '@assets/generated_images/pop_filter_studio.png';
+import cableManagement from '@assets/generated_images/cable_management_system.png';
+import airMonitor from '@assets/generated_images/air_quality_monitor.png';
+import gamingMouse from '@assets/generated_images/rgb_gaming_mouse_pro.png';
+import earbuds from '@assets/generated_images/premium_wireless_earbuds.png';
+import homeHub from '@assets/generated_images/smart_home_hub.png';
+import projector from '@assets/generated_images/portable_4k_projector.png';
+import infraredAttachment from '@assets/generated_images/infrared_thermal_attachment.png';
+import smartLock from '@assets/generated_images/smart_door_lock_biometric.png';
+import deskOrganizer from '@assets/generated_images/led_desk_organizer.png';
+import smartwatch from '@assets/generated_images/luxury_smartwatch.png';
+import vrHeadset from '@assets/generated_images/premium_vr_headset.png';
+import powerBank from '@assets/generated_images/solar_power_bank_50000mah.png';
+import hotSwapKeyboard from '@assets/generated_images/hot-swap_rgb_keyboard.png';
+import wirelessCharger from '@assets/generated_images/multi-device_wireless_charger.png';
+import headphones from '@assets/generated_images/premium_noise_canceling_headphones.png';
+import securityCamera from '@assets/generated_images/smart_security_camera_4k.png';
 
-interface Product {
-  id: number;
-  image: string;
-  title: string;
-  price: string;
-  originalPrice?: string;
-  rating: number;
-  reviews: number;
-  description: string;
-  isNew: boolean;
-  amazonLink: string;
-}
-
-const PRODUCT_TEMPLATES = [
-  { title: "Levitating Luna Lamp", description: "Magnetic levitating moon lamp with 3D printed NASA imagery.", price: "$89.99", originalPrice: "$129.99", amazonKey: "magnetic+levitating+moon+lamp", image: moonLamp },
-  { title: "AI Tracking Gimbal Pro", description: "Personal cameraman gimbal with AI tracking for viral content.", price: "$149.00", originalPrice: "$199.00", amazonKey: "phone+gimbal+stabilizer", image: gimbal },
-  { title: "EmberTemp Smart Mug", description: "Smart temperature control mug that keeps drinks at perfect temperature.", price: "$129.95", amazonKey: "smart+temperature+control+mug", image: smartMug },
-  { title: "Storm Cloud RGB", description: "Sound-reactive LED cloud light with lightning effects.", price: "$59.99", originalPrice: "$79.99", amazonKey: "cloud+light+led", image: cloudLight },
-  { title: "Damascus Tactical Knife", description: "Premium Damascus steel folding knife with professional-grade edge retention.", price: "$249.99", originalPrice: "$349.99", amazonKey: "damascus+steel+knife", image: damascusKnife },
-  { title: "Professional Flamethrower Torch", description: "Precision flamethrower for controlled burn applications and special effects.", price: "$199.99", amazonKey: "flamethrower+torch+professional", image: flamethrower },
-  { title: "High Power Laser Pointer", description: "Industrial-grade laser pointer with pinpoint accuracy up to 500m.", price: "$149.99", originalPrice: "$199.99", amazonKey: "high+power+laser+pointer", image: laserPointer },
-  { title: "Pearl Handle Pocket Knife", description: "Vintage luxury pocket knife with mother-of-pearl inlay and Damascus blade.", price: "$179.99", amazonKey: "pearl+handle+pocket+knife", image: pocketKnife },
-  { title: "Tactical Flashlight Laser", description: "Military-grade tactical flashlight with integrated laser module.", price: "$129.99", originalPrice: "$169.99", amazonKey: "tactical+flashlight+laser", image: tacticalLaser },
-  { title: "Levitating Orb Speaker", description: "Floating wireless speaker with 360° surround sound.", price: "$199.99", originalPrice: "$249.99", amazonKey: "levitating+bluetooth+speaker", image: moonLamp },
-  { title: "Neural Interface Headset", description: "Brain-computer interface for next-gen gaming and work.", price: "$399.00", amazonKey: "neural+interface+headset", image: arGlasses },
-  { title: "Holographic Projector Mini", description: "Pocket-sized hologram projector for immersive display.", price: "$299.99", originalPrice: "$349.99", amazonKey: "holographic+projector", image: arGlasses },
-  { title: "Quantum Cooling Pad", description: "AI-powered cooling pad for laptops and gaming devices.", price: "$79.99", amazonKey: "laptop+cooling+pad", image: smartMug },
-  { title: "Self-Stirring Coffee Mug", description: "Automatic stirring mug with wireless charging.", price: "$49.99", originalPrice: "$69.99", amazonKey: "self+stirring+mug", image: smartMug },
-  { title: "Drone Mini 4K", description: "Ultra-compact 4K drone with 30-min flight time.", price: "$299.00", amazonKey: "mini+drone+4k", image: gimbal },
-  { title: "AR Smart Glasses", description: "Augmented reality glasses with gesture control.", price: "$599.99", originalPrice: "$799.99", amazonKey: "ar+smart+glasses", image: gimbal },
-  { title: "RGB Gaming Chair", description: "Ergonomic chair with built-in LED lighting system.", price: "$349.99", amazonKey: "rgb+gaming+chair", image: cloudLight },
-  { title: "Wireless Charging Station", description: "Multi-device charging pad for phones, watches, buds.", price: "$39.99", amazonKey: "wireless+charging+pad", image: smartMug },
-  { title: "Smart Water Bottle", description: "Hydration tracking bottle with app integration.", price: "$44.99", originalPrice: "$59.99", amazonKey: "smart+water+bottle", image: smartMug },
-  { title: "Thermal Camera Phone", description: "Infrared thermal imaging attachment for smartphones.", price: "$199.00", amazonKey: "thermal+camera+phone", image: gimbal },
-  { title: "Portable Air Purifier", description: "Compact HEPA air purifier with UV sterilization.", price: "$129.99", originalPrice: "$179.99", amazonKey: "portable+air+purifier", image: moonLamp },
-  { title: "LED Neon Sign Kit", description: "Custom programmable neon signs for any room.", price: "$89.99", amazonKey: "led+neon+signs", image: cloudLight },
-  { title: "Smart Plant Monitor", description: "AI soil monitor that tells you when to water plants.", price: "$34.99", amazonKey: "smart+plant+sensor", image: smartMug },
-  { title: "Mechanical Keyboard RGB", description: "Premium gaming keyboard with custom switches.", price: "$159.99", originalPrice: "$199.99", amazonKey: "mechanical+keyboard+rgb", image: gimbal },
-  { title: "Desk Lamp Smart AI", description: "AI-powered desk lamp that adjusts based on circadian rhythm.", price: "$79.99", amazonKey: "smart+desk+lamp", image: moonLamp },
-  { title: "Ring Light Pro 4K", description: "Professional ring light for content creators and streamers.", price: "$99.99", amazonKey: "ring+light+4k", image: cloudLight },
-  { title: "Portable SSD 2TB", description: "Fast external SSD perfect for creators and gamers.", price: "$149.99", amazonKey: "portable+ssd+2tb", image: gimbal },
-  { title: "Webcam 8K Ultra", description: "Ultra HD webcam for professional streaming and calls.", price: "$199.99", originalPrice: "$249.99", amazonKey: "webcam+8k", image: gimbal },
-  { title: "Microphone Condenser Pro", description: "Studio-grade condenser mic for content creators.", price: "$129.99", amazonKey: "condenser+microphone", image: gimbal },
-  { title: "Pop Filter Studio", description: "Acoustic pop filter for professional audio recording.", price: "$19.99", amazonKey: "pop+filter+microphone", image: smartMug },
-  { title: "XLR Cable Bundle", description: "Premium XLR cables for studio audio setup.", price: "$39.99", amazonKey: "xlr+cable+studio", image: gimbal },
-  { title: "Audio Interface USB", description: "Professional audio interface for home recording studio.", price: "$179.99", amazonKey: "usb+audio+interface", image: gimbal },
-  { title: "Monitor Light Bar", description: "AI-lit monitor bar that matches on-screen colors.", price: "$89.99", amazonKey: "monitor+light+bar", image: cloudLight },
-  { title: "Desk Cable Management", description: "Magnetic cable organizer for clean desk setup.", price: "$24.99", amazonKey: "cable+management+desk", image: smartMug },
-  { title: "USB Hub 7-Port", description: "High-speed USB hub with power delivery.", price: "$34.99", amazonKey: "usb+hub+7+port", image: gimbal },
+const PRODUCTS = [
+  { id: 1, image: damascusKnife, title: "Damascus Carbon Tactical Knife", price: "$249.99", originalPrice: "$349.99", rating: 4.9, reviews: 1240, description: "Premium Damascus steel folding knife with carbon fiber handle and professional-grade edge retention.", isNew: true, amazonLink: "https://www.amazon.com/s?k=damascus+tactical+knife" },
+  { id: 2, image: flamethrower, title: "Adjustable Flamethrower Torch", price: "$199.99", rating: 4.7, reviews: 856, description: "Precision flamethrower torch with adjustable flame for controlled burn applications.", isNew: false, amazonLink: "https://www.amazon.com/s?k=flamethrower+torch+professional" },
+  { id: 3, image: laserPointer, title: "Red Laser Pointer Pro", price: "$149.99", originalPrice: "$199.99", rating: 4.8, reviews: 1345, description: "Industrial-grade laser pointer with pinpoint accuracy up to 500m range.", isNew: true, amazonLink: "https://www.amazon.com/s?k=high+power+laser+pointer" },
+  { id: 4, image: pocketKnife, title: "Pearl Handle Luxury Knife", price: "$179.99", rating: 4.6, reviews: 567, description: "Vintage luxury pocket knife with mother-of-pearl inlay and Damascus blade.", isNew: false, amazonLink: "https://www.amazon.com/s?k=pearl+handle+pocket+knife" },
+  { id: 5, image: tacticalLaser, title: "Tactical Flashlight Laser", price: "$129.99", originalPrice: "$169.99", rating: 4.7, reviews: 890, description: "Military-grade tactical flashlight with integrated red laser module.", isNew: true, amazonLink: "https://www.amazon.com/s?k=tactical+flashlight+laser" },
+  { id: 6, image: moonLamp, title: "Levitating Moon Lamp Pro", price: "$89.99", originalPrice: "$129.99", rating: 4.8, reviews: 3421, description: "Magnetic levitating moon lamp with ultra-realistic crater details.", isNew: false, amazonLink: "https://www.amazon.com/s?k=magnetic+levitating+moon+lamp" },
+  { id: 7, image: gimbal, title: "Professional Phone Gimbal", price: "$149.00", originalPrice: "$199.00", rating: 4.9, reviews: 2156, description: "3-axis smartphone gimbal with AI tracking for smooth viral content.", isNew: false, amazonLink: "https://www.amazon.com/s?k=phone+gimbal+stabilizer" },
+  { id: 8, image: smartMug, title: "Smart Temperature Mug", price: "$129.95", rating: 4.7, reviews: 1876, description: "Smart mug with digital display that maintains your perfect drinking temperature.", isNew: false, amazonLink: "https://www.amazon.com/s?k=smart+temperature+control+mug" },
+  { id: 9, image: cloudLight, title: "RGB Cloud Light Pro", price: "$59.99", originalPrice: "$79.99", rating: 4.6, reviews: 2345, description: "Sound-reactive LED cloud light with dynamic RGB effects.", isNew: true, amazonLink: "https://www.amazon.com/s?k=cloud+light+led" },
+  { id: 10, image: arGlasses, title: "AR Smart Glasses", price: "$599.99", originalPrice: "$799.99", rating: 4.8, reviews: 1234, description: "Augmented reality glasses with holographic display and gesture control.", isNew: true, amazonLink: "https://www.amazon.com/s?k=ar+smart+glasses" },
+  { id: 11, image: chargingStation, title: "Multi-Device Charging Station", price: "$39.99", rating: 4.5, reviews: 2876, description: "Wireless charging pad for phones, watches, and earbuds simultaneously.", isNew: false, amazonLink: "https://www.amazon.com/s?k=wireless+charging+station" },
+  { id: 12, image: rgbKeyboard, title: "RGB Mechanical Keyboard", price: "$159.99", originalPrice: "$199.99", rating: 4.7, reviews: 3421, description: "Premium gaming keyboard with custom Cherry MX switches and RGB backlighting.", isNew: false, amazonLink: "https://www.amazon.com/s?k=mechanical+keyboard+rgb" },
+  { id: 13, image: smartBottle, title: "Smart Hydration Bottle", price: "$44.99", originalPrice: "$59.99", rating: 4.6, reviews: 1567, description: "LED hydration tracker bottle that syncs with fitness apps.", isNew: true, amazonLink: "https://www.amazon.com/s?k=smart+water+bottle" },
+  { id: 14, image: ringLight, title: "Professional Ring Light 4K", price: "$99.99", rating: 4.7, reviews: 2134, description: "Professional ring light with adjustable color temperature for content creators.", isNew: false, amazonLink: "https://www.amazon.com/s?k=ring+light+4k" },
+  { id: 15, image: ssd, title: "Portable SSD 2TB", price: "$149.99", rating: 4.8, reviews: 3876, description: "Ultra-fast external SSD perfect for creators and gamers.", isNew: false, amazonLink: "https://www.amazon.com/s?k=portable+ssd+2tb" },
+  { id: 16, image: webcam, title: "8K Webcam Ultra", price: "$199.99", originalPrice: "$249.99", rating: 4.7, reviews: 1456, description: "Ultra HD 8K webcam for professional streaming and calls.", isNew: true, amazonLink: "https://www.amazon.com/s?k=webcam+8k" },
+  { id: 17, image: microphone, title: "Condenser Microphone Pro", price: "$129.99", rating: 4.6, reviews: 2345, description: "Studio-grade condenser microphone for content creators.", isNew: false, amazonLink: "https://www.amazon.com/s?k=condenser+microphone" },
+  { id: 18, image: monitorBar, title: "Monitor Light Bar AI", price: "$89.99", rating: 4.5, reviews: 1876, description: "AI-powered monitor light bar that matches your screen colors.", isNew: false, amazonLink: "https://www.amazon.com/s?k=monitor+light+bar" },
+  { id: 19, image: usbHub, title: "USB Hub 7-Port Pro", price: "$34.99", rating: 4.4, reviews: 2567, description: "High-speed USB 3.2 hub with power delivery.", isNew: false, amazonLink: "https://www.amazon.com/s?k=usb+hub+7+port" },
+  { id: 20, image: audioInterface, title: "Audio Interface USB Pro", price: "$179.99", rating: 4.7, reviews: 1234, description: "Professional USB audio interface for home recording studio.", isNew: false, amazonLink: "https://www.amazon.com/s?k=usb+audio+interface" },
+  { id: 21, image: thermalCamera, title: "Thermal Camera Attachment", price: "$199.00", rating: 4.6, reviews: 987, description: "Infrared thermal imaging attachment for smartphones.", isNew: true, amazonLink: "https://www.amazon.com/s?k=thermal+camera+phone" },
+  { id: 22, image: airPurifier, title: "Portable Air Purifier Pro", price: "$129.99", originalPrice: "$179.99", rating: 4.5, reviews: 1678, description: "Compact HEPA air purifier with UV sterilization.", isNew: false, amazonLink: "https://www.amazon.com/s?k=portable+air+purifier" },
+  { id: 23, image: neonKit, title: "Programmable LED Neon Kit", price: "$89.99", rating: 4.4, reviews: 1456, description: "Custom programmable neon signs for any room or business.", isNew: false, amazonLink: "https://www.amazon.com/s?k=led+neon+signs" },
+  { id: 24, image: deskLamp, title: "Smart Desk Lamp AI", price: "$79.99", rating: 4.6, reviews: 2134, description: "AI-powered desk lamp that adjusts based on circadian rhythm.", isNew: false, amazonLink: "https://www.amazon.com/s?k=smart+desk+lamp" },
+  { id: 25, image: gamingChair, title: "RGB Gaming Chair Elite", price: "$349.99", rating: 4.7, reviews: 3456, description: "Ergonomic gaming chair with built-in LED lighting system.", isNew: true, amazonLink: "https://www.amazon.com/s?k=rgb+gaming+chair" },
+  { id: 26, image: drone, title: "Mini 4K Drone Pro", price: "$299.00", rating: 4.8, reviews: 2876, description: "Ultra-compact 4K drone with 30-minute flight time.", isNew: false, amazonLink: "https://www.amazon.com/s?k=mini+drone+4k" },
+  { id: 27, image: neuralHeadset, title: "Neural Interface Headset", price: "$399.00", rating: 4.5, reviews: 876, description: "Brain-computer interface for next-gen gaming and work.", isNew: true, amazonLink: "https://www.amazon.com/s?k=neural+interface+headset" },
+  { id: 28, image: hologramProjector, title: "Holographic Projector Mini", price: "$299.99", originalPrice: "$349.99", rating: 4.6, reviews: 1234, description: "Pocket-sized hologram projector for immersive display.", isNew: false, amazonLink: "https://www.amazon.com/s?k=holographic+projector" },
+  { id: 29, image: coolingPad, title: "Quantum Cooling Pad", price: "$79.99", rating: 4.5, reviews: 1567, description: "AI-powered cooling pad for laptops and gaming devices.", isNew: false, amazonLink: "https://www.amazon.com/s?k=laptop+cooling+pad" },
+  { id: 30, image: coffeeMug, title: "Self-Stirring Coffee Mug", price: "$49.99", originalPrice: "$69.99", rating: 4.4, reviews: 2345, description: "Automatic stirring mug with wireless charging.", isNew: false, amazonLink: "https://www.amazon.com/s?k=self+stirring+mug" },
+  { id: 31, image: orbSpeaker, title: "Levitating Orb Speaker", price: "$199.99", originalPrice: "$249.99", rating: 4.7, reviews: 2876, description: "Floating wireless speaker with 360° surround sound.", isNew: true, amazonLink: "https://www.amazon.com/s?k=levitating+bluetooth+speaker" },
+  { id: 32, image: plantMonitor, title: "Smart Plant Monitor", price: "$34.99", rating: 4.3, reviews: 1234, description: "AI soil monitor that tells you exactly when to water.", isNew: false, amazonLink: "https://www.amazon.com/s?k=smart+plant+sensor" },
+  { id: 33, image: xlrCables, title: "XLR Cable Bundle Pro", price: "$39.99", rating: 4.5, reviews: 987, description: "Premium XLR cables for professional audio studio setup.", isNew: false, amazonLink: "https://www.amazon.com/s?k=xlr+cable+studio" },
+  { id: 34, image: popFilter, title: "Pop Filter Studio", price: "$19.99", rating: 4.2, reviews: 1456, description: "Acoustic pop filter for professional audio recording.", isNew: false, amazonLink: "https://www.amazon.com/s?k=pop+filter+microphone" },
+  { id: 35, image: cableManagement, title: "Cable Management System", price: "$24.99", rating: 4.3, reviews: 1678, description: "Magnetic cable organizer for clean desk setup.", isNew: false, amazonLink: "https://www.amazon.com/s?k=cable+management+desk" },
+  { id: 36, image: airMonitor, title: "Air Quality Monitor", price: "$89.99", rating: 4.6, reviews: 1234, description: "Real-time air quality monitor with PM2.5 sensor.", isNew: true, amazonLink: "https://www.amazon.com/s?k=air+quality+monitor" },
+  { id: 37, image: gamingMouse, title: "RGB Gaming Mouse Pro", price: "$59.99", rating: 4.5, reviews: 2567, description: "Professional gaming mouse with high DPI sensor and RGB lighting.", isNew: false, amazonLink: "https://www.amazon.com/s?k=gaming+mouse+rgb" },
+  { id: 38, image: earbuds, title: "Premium Wireless Earbuds", price: "$129.99", originalPrice: "$179.99", rating: 4.7, reviews: 3876, description: "Luxury earbuds with noise cancellation and premium audio.", isNew: true, amazonLink: "https://www.amazon.com/s?k=wireless+earbuds" },
+  { id: 39, image: homeHub, title: "Smart Home Hub", price: "$99.99", rating: 4.6, reviews: 2134, description: "Central control hub for all your smart home devices.", isNew: false, amazonLink: "https://www.amazon.com/s?k=smart+home+hub" },
+  { id: 40, image: projector, title: "Portable 4K Projector", price: "$499.99", rating: 4.8, reviews: 1876, description: "Compact 4K projector with wireless connectivity.", isNew: true, amazonLink: "https://www.amazon.com/s?k=portable+4k+projector" },
+  { id: 41, image: infraredAttachment, title: "Infrared Thermal Attachment", price: "$179.99", rating: 4.5, reviews: 1345, description: "Thermal imaging camera attachment with smartphone interface.", isNew: false, amazonLink: "https://www.amazon.com/s?k=thermal+attachment+phone" },
+  { id: 42, image: smartLock, title: "Smart Door Lock Biometric", price: "$249.99", originalPrice: "$349.99", rating: 4.7, reviews: 2345, description: "Keyless door lock with fingerprint and keypad access.", isNew: true, amazonLink: "https://www.amazon.com/s?k=smart+door+lock" },
+  { id: 43, image: deskOrganizer, title: "LED Desk Organizer", price: "$44.99", rating: 4.4, reviews: 1567, description: "Minimalist desk organizer with wireless charging and USB ports.", isNew: false, amazonLink: "https://www.amazon.com/s?k=desk+organizer+led" },
+  { id: 44, image: smartwatch, title: "Luxury Smartwatch", price: "$399.99", originalPrice: "$499.99", rating: 4.8, reviews: 2876, description: "Premium smartwatch with AMOLED display and fitness tracking.", isNew: true, amazonLink: "https://www.amazon.com/s?k=luxury+smartwatch" },
+  { id: 45, image: vrHeadset, title: "Premium VR Headset", price: "$599.99", rating: 4.7, reviews: 1234, description: "Immersive VR headset with motion controllers included.", isNew: false, amazonLink: "https://www.amazon.com/s?k=vr+headset+premium" },
+  { id: 46, image: powerBank, title: "Solar Power Bank 50000mAh", price: "$79.99", rating: 4.5, reviews: 2134, description: "Portable solar power bank with foldable panels for outdoor use.", isNew: true, amazonLink: "https://www.amazon.com/s?k=solar+power+bank" },
+  { id: 47, image: hotSwapKeyboard, title: "Hot-Swap RGB Keyboard", price: "$149.99", rating: 4.6, reviews: 1876, description: "Programmable keyboard with hot-swappable switches.", isNew: false, amazonLink: "https://www.amazon.com/s?k=hot+swap+keyboard" },
+  { id: 48, image: wirelessCharger, title: "Multi-Device Wireless Charger", price: "$49.99", rating: 4.5, reviews: 2567, description: "Fast wireless charging pad with multiple device positions.", isNew: false, amazonLink: "https://www.amazon.com/s?k=wireless+charger+multi" },
+  { id: 49, image: headphones, title: "Premium Noise Canceling Headphones", price: "$349.99", originalPrice: "$449.99", rating: 4.8, reviews: 3456, description: "Over-ear headphones with premium noise cancellation technology.", isNew: true, amazonLink: "https://www.amazon.com/s?k=noise+canceling+headphones" },
+  { id: 50, image: securityCamera, title: "Smart Security Camera 4K", price: "$199.99", rating: 4.7, reviews: 2345, description: "4K security camera with night vision and motion detection.", isNew: false, amazonLink: "https://www.amazon.com/s?k=security+camera+4k" },
 ];
-
-function generateProducts(): Product[] {
-  const products: Product[] = [];
-  let id = 1;
-  
-  for (let i = 0; i < 12; i++) {
-    PRODUCT_TEMPLATES.forEach((template) => {
-      const variantNum = i + 1;
-      const priceModifier = (Math.random() * 30 - 15);
-      const basePrice = parseFloat(template.price.replace('$', ''));
-      const finalPrice = basePrice + priceModifier;
-      const rating = 4.2 + Math.random() * 0.8;
-      const reviews = Math.floor(100 + Math.random() * 5000);
-      
-      products.push({
-        id: id++,
-        image: template.image,
-        title: variantNum > 1 ? `${template.title} (v${variantNum})` : template.title,
-        price: `$${finalPrice.toFixed(2)}`,
-        originalPrice: template.originalPrice ? `$${(finalPrice + 25 + Math.random() * 30).toFixed(2)}` : undefined,
-        rating: parseFloat(rating.toFixed(1)),
-        reviews: reviews,
-        description: template.description,
-        isNew: Math.random() > 0.7,
-        amazonLink: `https://www.amazon.com/s?k=${template.amazonKey}`
-      });
-    });
-  }
-  
-  return products;
-}
-
-const PRODUCTS = generateProducts();
 
 export default function Home() {
   return (
@@ -178,7 +187,7 @@ export default function Home() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
+              transition={{ delay: index * 0.05 }}
             >
               <ProductCard {...product} />
             </motion.div>
