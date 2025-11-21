@@ -1,4 +1,5 @@
 import type { Express, Request, Response, NextFunction } from "express";
+import type { Session } from "express-session";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { generateSora2Prompt, getProductList, generateBlogPost, getBlogTopics } from "./groq-service";
@@ -10,22 +11,13 @@ declare global {
   namespace Express {
     interface Request {
       userId?: string;
+      session?: Session & { userId?: string };
     }
   }
 }
-
-declare global {
-  namespace Express {
-    interface SessionData {
-      userId?: string;
-    }
-  }
-}
-
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || "");
 
 const authMiddleware = async (req: Request, res: Response, next: NextFunction) => {
-  const userId = req.session?.userId;
+  const userId = (req.session as any)?.userId;
   if (!userId) {
     return res.status(401).json({ message: "Not authenticated" });
   }
@@ -54,9 +46,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         password: hashedPassword,
       });
 
-      if (req.session) {
-        req.session.userId = user.id;
-      }
+      (req.session as any).userId = user.id;
       res.json({ success: true, message: "Account created" });
     } catch (error) {
       res.status(500).json({ message: "Signup failed" });
@@ -78,9 +68,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(401).json({ message: "Invalid credentials" });
       }
 
-      if (req.session) {
-        req.session.userId = user.id;
-      }
+      (req.session as any).userId = user.id;
       res.json({ success: true, message: "Logged in" });
     } catch (error) {
       res.status(500).json({ message: "Login failed" });
@@ -124,7 +112,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Auth: Logout
   app.post("/api/auth/logout", (req, res) => {
-    req.session?.destroy((err: Error | null) => {
+    (req.session as any)?.destroy((err: Error | null) => {
       if (err) return res.status(500).json({ message: "Logout failed" });
       res.json({ success: true, message: "Logged out" });
     });
@@ -133,6 +121,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Payment: Create Stripe session
   app.post("/api/payment/create-session", authMiddleware, async (req, res) => {
     try {
+      if (!process.env.STRIPE_SECRET_KEY) {
+        return res.status(500).json({ message: "Payment system not configured" });
+      }
+
+      const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
       const { tier } = req.body;
       const user = await storage.getUser(req.userId!);
       if (!user) {
@@ -186,12 +179,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Payment: Webhook for subscription updates
   app.post("/api/payment/webhook", async (req, res) => {
-    const sig = req.headers["stripe-signature"] as string;
     try {
+      if (!process.env.STRIPE_SECRET_KEY || !process.env.STRIPE_WEBHOOK_SECRET) {
+        return res.status(500).json({ message: "Payment system not configured" });
+      }
+
+      const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
+      const sig = req.headers["stripe-signature"] as string;
+      
       const event = stripe.webhooks.constructEvent(
         req.body,
         sig,
-        process.env.STRIPE_WEBHOOK_SECRET || ""
+        process.env.STRIPE_WEBHOOK_SECRET
       );
 
       if (event.type === "checkout.session.completed") {
