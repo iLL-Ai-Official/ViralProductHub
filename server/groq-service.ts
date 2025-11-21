@@ -108,6 +108,57 @@ Make it the most viral, addictive video concept ever. Include all specs in the p
   };
 }
 
+const BLOG_TOPICS = [
+  { slug: "why-creators-obsessed-299-drone", title: "Why Creators Are Obsessed With This $299 Drone", category: "GADGETS", excerpt: "The ultimate vlogging companion that's changing how creators capture content. Here's why it went viral.", date: "Nov 19, 2024", readTime: "5 min" },
+  { slug: "ai-powered-lighting-professional-budget", title: "AI-Powered Lighting Setup: Professional Content on Budget", category: "TECH", excerpt: "We tested the latest AI lights and the results are insane. Content creators are abandoning traditional setups.", date: "Nov 18, 2024", readTime: "8 min" },
+  { slug: "mechanical-keyboard-tiktok-trend", title: "The Mechanical Keyboard Trend That's Exploding on TikTok", category: "VIRAL", excerpt: "RGB keyboards are everywhere. But is the hype justified? We breakdown the best options for streamers.", date: "Nov 17, 2024", readTime: "6 min" },
+  { slug: "sony-vs-apple-headphone-showdown", title: "Sony vs Apple: Headphone Showdown 2024", category: "REVIEWS", excerpt: "Which flagship noise-canceling headphones reign supreme? Our detailed comparison and winner announcement.", date: "Nov 16, 2024", readTime: "7 min" },
+  { slug: "thermal-camera-revealed-home-problems", title: "This Thermal Camera Revealed My Home's Hidden Problems", category: "GADGETS", excerpt: "Thermal imaging isn't just for infrared enthusiasts anymore. See what changed in my home setup.", date: "Nov 15, 2024", readTime: "5 min" },
+  { slug: "gaming-setup-2024-console-comparison", title: "Gaming Setup 2024: The Ultimate Creator Console Comparison", category: "GAMING", excerpt: "PlayStation 5 vs Xbox Series X: Which console wins for streaming? Full specs and performance breakdown.", date: "Nov 14, 2024", readTime: "9 min" },
+  { slug: "ring-lights-creators-under-150", title: "Best Ring Lights for Content Creators Under $150", category: "TECH", excerpt: "Professional ring lighting doesn't have to break the bank. We tested 10 options and ranked them.", date: "Nov 13, 2024", readTime: "6 min" },
+  { slug: "ai-desk-lamp-circadian-rhythm", title: "The AI Desk Lamp That Adapts to Your Circadian Rhythm", category: "INNOVATION", excerpt: "Sleep better with smart lighting tech. Here's how this lamp uses AI to optimize your health.", date: "Nov 12, 2024", readTime: "5 min" },
+];
+
+export async function generateBlogPost(topic: typeof BLOG_TOPICS[0]): Promise<{ title: string; category: string; excerpt: string; content: string; date: string; readTime: string; slug: string }> {
+  const completion = await groq.chat.completions.create({
+    model: "llama-3.3-70b-versatile",
+    max_tokens: 2000,
+    messages: [
+      {
+        role: "system",
+        content: `You are an expert tech blogger writing engaging, informative articles for a tech product review site. Write a detailed, well-structured blog post about the given topic. Include real information, actual benefits, and honest takes. Make it engaging and shareable but always truthful.
+
+Format your response as a single cohesive blog post with multiple paragraphs. Use clear section breaks with simple headers when appropriate. Write in a conversational, engaging tone that appeals to tech enthusiasts and content creators.`,
+      },
+      {
+        role: "user",
+        content: `Write a full blog post about: "${topic.title}"
+
+Category: ${topic.category}
+Brief outline: ${topic.excerpt}
+
+Write a comprehensive 800-1200 word blog post that covers the topic in depth. Make it informative, engaging, and shareable.`,
+      },
+    ],
+  });
+
+  const content = completion.choices[0]?.message?.content || "";
+
+  return {
+    title: topic.title,
+    category: topic.category,
+    excerpt: topic.excerpt,
+    content: content,
+    date: topic.date,
+    readTime: topic.readTime,
+    slug: topic.slug,
+  };
+}
+
+export function getBlogTopics() {
+  return BLOG_TOPICS;
+}
+
 export function getProductList() {
   return PRODUCTS;
 }
