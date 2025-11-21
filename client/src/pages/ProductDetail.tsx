@@ -3,6 +3,7 @@ import { ChevronLeft, Star, ExternalLink, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { motion } from "framer-motion";
+import { getRelatedProducts } from "@/lib/search";
 
 // Import all product images
 import damascusKnife from '@assets/generated_images/damascus_carbon_tactical_knife.png';
@@ -120,6 +121,7 @@ export default function ProductDetail() {
   ];
 
   const product = allProducts.find(p => p.id === productId);
+  const relatedProducts = product ? allProducts.filter(p => p.id !== product.id).slice(0, 3) : [];
 
   if (!product) {
     return (

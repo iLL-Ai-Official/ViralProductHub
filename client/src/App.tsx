@@ -8,6 +8,7 @@ import Home from "@/pages/Home";
 import PromptGenerator from "@/pages/PromptGenerator";
 import Blog from "@/pages/Blog";
 import ProductDetail from "@/pages/ProductDetail";
+import Search from "@/pages/Search";
 
 function Router() {
   return (
@@ -15,6 +16,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/product/:id" component={ProductDetail} />
       <Route path="/blog/:slug" component={Blog} />
+      <Route path="/search/:query" component={Search} />
       <Route path="/admin/generate" component={PromptGenerator} />
       <Route component={NotFound} />
     </Switch>
