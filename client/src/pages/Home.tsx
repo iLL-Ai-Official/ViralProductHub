@@ -77,12 +77,12 @@ import smokingPipe from '@assets/generated_images/glass_smoking_pipe.png';
 import rollingPapers from '@assets/generated_images/rolling_papers_tobacco_papers.png';
 import vacuumBags from '@assets/generated_images/vacuum_sealed_storage_bags.png';
 import musicProduction from '@assets/generated_images/music_production_daw_software.png';
-import synthesizerMidi from '@assets/generated_images/virtual_synthesizer_midi.png';
-import digitalAudioWorkstation from '@assets/generated_images/professional_daw_suite.png';
+import synthesizerMidi from '@assets/generated_images/virtual_synthesizer_midi_interface.png';
+import digitalAudioWorkstation from '@assets/generated_images/professional_daw_suite_interface.png';
 import musicPlugin from '@assets/generated_images/premium_audio_plugin_bundle.png';
-import djController from '@assets/generated_images/professional_dj_controller.png';
-import acousticGuitar from '@assets/generated_images/acoustic_guitar_professional.png';
-import electricGuitar from '@assets/generated_images/electric_guitar_premium.png';
+import djController from '@assets/generated_images/professional_dj_controller_deck.png';
+import acousticGuitar from '@assets/generated_images/professional_acoustic_guitar.png';
+import electricGuitar from '@assets/generated_images/premium_electric_guitar.png';
 import ukulele from '@assets/generated_images/soprano_ukulele_instrument.png';
 import turntable from '@assets/generated_images/vinyl_turntable_record_player.png';
 import vinylRecords from '@assets/generated_images/vinyl_records_collection_bundle.png';
@@ -303,7 +303,7 @@ const PRODUCTS = [
   { id: 81, image: craftedWoodArt, title: "Handcrafted Wooden Art Piece", price: "$199.99", originalPrice: "$299.99", rating: 4.7, reviews: 987, description: "Unique handcrafted wooden wall art with intricate details.", isNew: true, amazonLink: "https://www.amazon.com/s?k=handcrafted+wooden+art+decor&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
   { id: 82, image: artisanalCandles, title: "Artisanal Scented Candles", price: "$49.99", rating: 4.8, reviews: 2345, description: "Hand-poured soy candles with natural fragrance and 60-hour burn time.", isNew: false, amazonLink: "https://www.amazon.com/s?k=artisanal+scented+candles+soy&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
   { id: 83, image: handmadeLeatherBag, title: "Handmade Leather Bag", price: "$249.99", originalPrice: "$349.99", rating: 4.7, reviews: 1234, description: "Full-grain leather bag handcrafted by local artisans.", isNew: true, amazonLink: "https://www.amazon.com/s?k=handmade+leather+bag&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
-  { id: 84, image: handmadeJewelry, title: "Hand-Knitted Accessories Bundle", price: "$79.99", rating: 4.6, reviews: 876, description: "Cozy hand-knitted scarves, hats, and mittens from skilled artisans.", isNew: false, amazonLink: "https://www.amazon.com/s?k=hand+knitted+accessories+bundle&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
+  { id: 84, image: craftedWoodArt, title: "Hand-Knitted Accessories Bundle", price: "$79.99", rating: 4.6, reviews: 876, description: "Cozy hand-knitted scarves, hats, and mittens from skilled artisans.", isNew: false, amazonLink: "https://www.amazon.com/s?k=hand+knitted+accessories+bundle&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
   { id: 85, image: videoEditingSoftware, title: "Video Editing Software Suite", price: "$349.99", originalPrice: "$449.99", rating: 4.8, reviews: 1567, description: "Professional video editing suite with 4K support and AI effects.", isNew: true, amazonLink: "https://www.amazon.com/s?k=professional+video+editing+software&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
   { id: 86, image: motionGraphicsPlugin, title: "Motion Graphics Plugin 4K", price: "$149.99", rating: 4.7, reviews: 1234, description: "Advanced motion graphics plugin with 3D capabilities and visual effects.", isNew: false, amazonLink: "https://www.amazon.com/s?k=motion+graphics+plugin+vst&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
   { id: 87, image: stockVideoFootage, title: "Stock Video Footage Library", price: "$199.99", originalPrice: "$299.99", rating: 4.9, reviews: 2345, description: "Unlimited stock video clips in 4K resolution for creators.", isNew: true, amazonLink: "https://www.amazon.com/s?k=stock+video+footage+4k+library&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
