@@ -15,6 +15,15 @@ const PRODUCTS = [
   { id: 8, name: "Smart Temperature Mug", specs: "Digital display, maintains 40-60°C, 400ml capacity, wireless charging" },
   { id: 9, name: "RGB Cloud Light Pro", specs: "Sound-reactive LEDs, 16 color modes, 500W power, smart app control" },
   { id: 10, name: "AR Smart Glasses", specs: "Holographic display, gesture control, 8-hour battery, 1080p resolution" },
+  { id: 56, name: "Professional Martial Arts Nunchucks", specs: "Black wooden sticks, professional chain link, training weapon, durable construction" },
+  { id: 57, name: "Tactical Combat Dagger", specs: "Sharp blade, black tactical handle, professional combat blade, utility knife" },
+  { id: 58, name: "Net Gun Launcher", specs: "Projectile launcher, extends 20 feet, bright tactical design, outdoor range" },
+  { id: 59, name: "Suction Cup Wall Climber", specs: "Adhesive suction hands, colorful design, climbs smooth surfaces, reusable" },
+  { id: 60, name: "Flying Boomerang Toy", specs: "Aerodynamic design, returns to thrower, 50-foot flight range, red and yellow colors" },
+  { id: 61, name: "Ninja Shuriken Throwing Stars", specs: "Metal star throwing weapons, 6-piece set, leather pouch included, professional grade" },
+  { id: 62, name: "Brass Knuckles Self Defense", specs: "Gold metallic finish, palm grip design, compact pocket size, self-defense weapon" },
+  { id: 63, name: "Boxing Protective Headgear", specs: "Black padded protection, adjustable sizing, foam padding, combat sports approved" },
+  { id: 64, name: "Safety Protective Glasses", specs: "Clear transparent lens, black frame, lab-grade protection, impact resistant" },
 ];
 
 type ToneModifier = "normal" | "craziness" | "virality" | "humor";
@@ -128,6 +137,7 @@ interface BlogTopic {
 }
 
 const BLOG_TOPICS: BlogTopic[] = [
+  { slug: "how-to-clay-animation-complete-guide", title: "How to Create Clay Animation: Complete Beginner's Guide to Stop Motion", category: "HOWTO", excerpt: "Master clay animation from start to finish. Learn techniques, equipment, and product recommendations for creating stunning stop-motion videos.", date: "Nov 22, 2024", readTime: "14 min", productIds: [63, 64, 14, 16, 24, 7], isHowTo: true },
   { slug: "how-to-build-home-music-studio", title: "How to Build a Home Music Studio: Complete Beginner's Guide", category: "HOWTO", excerpt: "Step-by-step guide to setting up a professional music studio at home. We'll cover everything from microphones to mixing gear.", date: "Nov 21, 2024", readTime: "12 min", productIds: [13, 17, 20, 29, 33, 35], isHowTo: true },
   { slug: "home-studio-audio-setup-guide", title: "Home Studio Audio Setup: Microphones, Monitors & Acoustics", category: "HOWTO", excerpt: "Complete audio guide for home studios. Learn about condenser mics, pop filters, XLR cables, and professional audio interfaces.", date: "Nov 20, 2024", readTime: "10 min", productIds: [13, 29, 33, 35, 17, 20], isHowTo: true },
   { slug: "podcast-studio-setup-budget-guide", title: "Podcast Studio Setup on a Budget: Professional Results Without Breaking Bank", category: "HOWTO", excerpt: "Create a podcasting studio with minimal budget. Essential gear recommendations and setup tips from industry experts.", date: "Nov 19, 2024", readTime: "9 min", productIds: [13, 17, 29, 33, 18], isHowTo: true },

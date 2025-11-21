@@ -62,6 +62,15 @@ import arrowsBundle from '@assets/generated_images/archery_arrows_bundle_set.png
 import bbGun from '@assets/generated_images/tactical_bb_gun_air_rifle.png';
 import superSoaker from '@assets/generated_images/super_soaker_water_blaster_gun.png';
 import nerfGun from '@assets/generated_images/nerf_foam_dart_blaster_gun.png';
+import nunchucks from '@assets/generated_images/martial_arts_nunchucks_weapon.png';
+import dagger from '@assets/generated_images/tactical_combat_dagger.png';
+import netGun from '@assets/generated_images/net_gun_launcher_toy.png';
+import suctionClimber from '@assets/generated_images/suction_cup_wall_climber.png';
+import boomerang from '@assets/generated_images/flying_boomerang_toy.png';
+import ninjaStars from '@assets/generated_images/ninja_shuriken_throwing_stars.png';
+import brassKnuckles from '@assets/generated_images/brass_knuckles_weapon.png';
+import headgear from '@assets/generated_images/boxing_protective_headgear.png';
+import safetyGlasses from '@assets/generated_images/safety_protective_glasses.png';
 
 const BLOG_POSTS = [
   { id: 1, slug: "why-creators-obsessed-299-drone", title: "Why Creators Are Obsessed With This $299 Drone", category: "GADGETS", excerpt: "The ultimate vlogging companion that's changing how creators capture content. Here's why it went viral.", date: "Nov 19, 2024", readTime: "5 min" },
@@ -242,6 +251,15 @@ const PRODUCTS = [
   { id: 53, image: bbGun, title: "Tactical Airsoft BB Gun", price: "$199.99", originalPrice: "$249.99", rating: 4.6, reviews: 987, description: "Military-spec airsoft rifle with scope mount, 400 FPS velocity.", isNew: true, amazonLink: "https://www.amazon.com/s?k=airsoft+bb+gun+rifle&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
   { id: 54, image: superSoaker, title: "Super Soaker 3000 Pro", price: "$79.99", originalPrice: "$99.99", rating: 4.5, reviews: 2456, description: "High-capacity water blaster with 3-liter tank and rapid-fire pump action.", isNew: true, amazonLink: "https://www.amazon.com/s?k=super+soaker+water+gun&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
   { id: 55, image: nerfGun, title: "Nerf Elite Blaster Series", price: "$49.99", rating: 4.4, reviews: 3421, description: "High-performance foam dart blaster with 85-foot range and 50-dart cartridge.", isNew: false, amazonLink: "https://www.amazon.com/s?k=nerf+gun+blaster&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
+  { id: 56, image: nunchucks, title: "Professional Martial Arts Nunchucks", price: "$34.99", rating: 4.6, reviews: 876, description: "Black wooden nunchucks with chain, professional training weapon for martial arts.", isNew: false, amazonLink: "https://www.amazon.com/s?k=martial+arts+nunchucks&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
+  { id: 57, image: dagger, title: "Tactical Combat Dagger", price: "$79.99", originalPrice: "$99.99", rating: 4.5, reviews: 654, description: "Sharp tactical dagger with black handle, professional combat and utility blade.", isNew: true, amazonLink: "https://www.amazon.com/s?k=tactical+combat+dagger&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
+  { id: 58, image: netGun, title: "Net Gun Launcher", price: "$44.99", rating: 4.3, reviews: 543, description: "Projectile net gun launcher, bright tactical design with extended range.", isNew: false, amazonLink: "https://www.amazon.com/s?k=net+gun+launcher&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
+  { id: 59, image: suctionClimber, title: "Suction Cup Wall Climber", price: "$12.99", rating: 4.4, reviews: 2345, description: "Colorful figure with suction cup hands, climbs smooth surfaces and walls.", isNew: false, amazonLink: "https://www.amazon.com/s?k=suction+cup+climber+toy&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
+  { id: 60, image: boomerang, title: "Flying Boomerang Toy", price: "$19.99", rating: 4.5, reviews: 1876, description: "Aerodynamic returning boomerang, red and yellow design with extended flight time.", isNew: false, amazonLink: "https://www.amazon.com/s?k=flying+boomerang+toy&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
+  { id: 61, image: ninjaStars, title: "Ninja Shuriken Throwing Stars", price: "$24.99", rating: 4.4, reviews: 1234, description: "Professional metal throwing stars with leather pouch, sharp ninja stars set.", isNew: false, amazonLink: "https://www.amazon.com/s?k=ninja+shuriken+throwing+stars&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
+  { id: 62, image: brassKnuckles, title: "Brass Knuckles Self Defense", price: "$29.99", rating: 4.3, reviews: 765, description: "Gold metallic brass knuckles with palm grip, compact self-defense weapon.", isNew: false, amazonLink: "https://www.amazon.com/s?k=brass+knuckles+self+defense&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
+  { id: 63, image: headgear, title: "Boxing Protective Headgear", price: "$59.99", originalPrice: "$79.99", rating: 4.7, reviews: 1567, description: "Black padded boxing headgear with protective padding for combat sports.", isNew: true, amazonLink: "https://www.amazon.com/s?k=boxing+protective+headgear&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
+  { id: 64, image: safetyGlasses, title: "Safety Protective Glasses", price: "$9.99", rating: 4.2, reviews: 3421, description: "Clear lens protective eyewear, lab-grade safety glasses with black frames.", isNew: false, amazonLink: "https://www.amazon.com/s?k=safety+protective+glasses&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
 ];
 
 export default function Home() {
