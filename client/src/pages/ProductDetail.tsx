@@ -241,6 +241,37 @@ export default function ProductDetail() {
             </div>
           </motion.div>
         </div>
+
+        {/* Related Products Section */}
+        {relatedProducts.length > 0 && (
+          <div className="mt-20 border-t border-white/10 pt-20">
+            <h2 className="text-3xl font-bold mb-8 font-[family-name:--font-display]">Related Products</h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {relatedProducts.map((relatedProduct, index) => (
+                <motion.div
+                  key={relatedProduct.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                  onClick={() => setLocation(`/product/${relatedProduct.id}`)}
+                  className="group cursor-pointer"
+                  data-testid={`card-related-product-${relatedProduct.id}`}
+                >
+                  <div className="relative aspect-square rounded-lg overflow-hidden mb-4 bg-black/50">
+                    <img 
+                      src={relatedProduct.image} 
+                      alt={relatedProduct.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                    />
+                  </div>
+                  <h3 className="font-bold text-white mb-2 group-hover:text-primary transition line-clamp-2">{relatedProduct.title}</h3>
+                  <p className="text-lg font-bold text-primary">{relatedProduct.price}</p>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

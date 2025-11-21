@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
-import { getBlogBySlug, getBlogContent, blogImageMap } from "@/lib/blogPosts";
+import { getBlogBySlug, getBlogContent, blogImageMap, BLOG_POSTS } from "@/lib/blogPosts";
 
 interface BlogPost {
   id: number;
@@ -258,7 +258,7 @@ export default function Blog() {
           )}
 
           {/* Social Share Section */}
-          <div className="border-t border-t-white/10 pt-12">
+          <div className="border-t border-t-white/10 pt-12 mb-12">
             <h3 className="text-xl font-bold text-white mb-6">Share this article</h3>
             <div className="flex gap-4 flex-wrap">
               <Button
@@ -300,6 +300,39 @@ export default function Blog() {
               >
                 Copy Link
               </Button>
+            </div>
+          </div>
+
+          {/* Related Articles Section */}
+          <div className="border-t border-t-white/10 pt-12">
+            <h3 className="text-2xl font-bold text-white mb-8">Read More Articles</h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {BLOG_POSTS.filter(b => b.slug !== blog.slug).slice(0, 3).map((relatedBlog, index) => (
+                <motion.div
+                  key={relatedBlog.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                  onClick={() => setLocation(`/blog/${relatedBlog.slug}`)}
+                  className="group cursor-pointer"
+                  data-testid={`card-related-blog-${relatedBlog.id}`}
+                >
+                  <div className="relative">
+                    <div className="absolute -inset-0.5 bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg opacity-30 group-hover:opacity-60 blur transition duration-300" />
+                    <div className="relative bg-black/60 border border-white/10 rounded-lg p-6 hover:border-purple-600/50 transition h-full">
+                      <Badge className="bg-purple-600/20 text-purple-400 border-purple-600/50 mb-3">
+                        {relatedBlog.category}
+                      </Badge>
+                      <h4 className="font-bold text-white mb-2 group-hover:text-purple-400 transition line-clamp-2">
+                        {relatedBlog.title}
+                      </h4>
+                      <p className="text-sm text-zinc-400 line-clamp-2 mb-3">{relatedBlog.excerpt}</p>
+                      <p className="text-xs text-zinc-500">{relatedBlog.readTime} read</p>
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
             </div>
           </div>
         </motion.div>
