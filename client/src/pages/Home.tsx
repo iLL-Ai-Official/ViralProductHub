@@ -58,6 +58,114 @@ import wirelessCharger from '@assets/generated_images/multi-device_wireless_char
 import headphones from '@assets/generated_images/premium_noise_canceling_headphones.png';
 import securityCamera from '@assets/generated_images/smart_security_camera_4k.png';
 
+const BLOG_POSTS = [
+  { id: 1, title: "Why Creators Are Obsessed With This $299 Drone", category: "GADGETS", excerpt: "The ultimate vlogging companion that's changing how creators capture content. Here's why it went viral.", date: "Nov 19, 2024", readTime: "5 min" },
+  { id: 2, title: "AI-Powered Lighting Setup: Professional Content on Budget", category: "TECH", excerpt: "We tested the latest AI lights and the results are insane. Content creators are abandoning traditional setups.", date: "Nov 18, 2024", readTime: "8 min" },
+  { id: 3, title: "The Mechanical Keyboard Trend That's Exploding on TikTok", category: "VIRAL", excerpt: "RGB keyboards are everywhere. But is the hype justified? We breakdown the best options for streamers.", date: "Nov 17, 2024", readTime: "6 min" },
+  { id: 4, title: "Sony vs Apple: Headphone Showdown 2024", category: "REVIEWS", excerpt: "Which flagship noise-canceling headphones reign supreme? Our detailed comparison and winner announcement.", date: "Nov 16, 2024", readTime: "7 min" },
+  { id: 5, title: "This Thermal Camera Revealed My Home's Hidden Problems", category: "GADGETS", excerpt: "Thermal imaging isn't just for infrared enthusiasts anymore. See what changed in my home setup.", date: "Nov 15, 2024", readTime: "5 min" },
+  { id: 6, title: "Gaming Setup 2024: The Ultimate Creator Console Comparison", category: "GAMING", excerpt: "PlayStation 5 vs Xbox Series X: Which console wins for streaming? Full specs and performance breakdown.", date: "Nov 14, 2024", readTime: "9 min" },
+  { id: 7, title: "Best Ring Lights for Content Creators Under $150", category: "TECH", excerpt: "Professional ring lighting doesn't have to break the bank. We tested 10 options and ranked them.", date: "Nov 13, 2024", readTime: "6 min" },
+  { id: 8, title: "The AI Desk Lamp That Adapts to Your Circadian Rhythm", category: "INNOVATION", excerpt: "Sleep better with smart lighting tech. Here's how this lamp uses AI to optimize your health.", date: "Nov 12, 2024", readTime: "5 min" },
+  { id: 9, title: "Why Smart Water Bottles Are Trending With Fitness Influencers", category: "WELLNESS", excerpt: "Hydration tracking is now a trend. See which smart bottles are changing the fitness game.", date: "Nov 11, 2024", readTime: "4 min" },
+  { id: 10, title: "Portable SSD Showdown: Speed Test Results Shocking", category: "TECH", excerpt: "We tested the fastest external drives. Here are the results that surprised even us.", date: "Nov 10, 2024", readTime: "7 min" },
+  { id: 11, title: "8K Webcam vs Professional Setup: The Cost Analysis", category: "STREAMING", excerpt: "You might not need expensive professional gear. This 8K webcam changes the game for streamers.", date: "Nov 9, 2024", readTime: "6 min" },
+  { id: 12, title: "The Hologram Projector: Sci-Fi Technology Now Available", category: "INNOVATION", excerpt: "Holographic displays are finally consumer-ready. See what this tiny projector can do.", date: "Nov 8, 2024", readTime: "5 min" },
+  { id: 13, title: "Condenser Microphone Guide: Which One Sounds Best?", category: "AUDIO", excerpt: "We compared studio microphones for podcasters and musicians. The winner surprised us.", date: "Nov 7, 2024", readTime: "8 min" },
+  { id: 14, title: "Smart Home Hub Comparison: Alexa vs Google vs Apple", category: "SMART HOME", excerpt: "Which smart assistant ecosystem is truly the best? Full breakdown for 2024.", date: "Nov 6, 2024", readTime: "9 min" },
+  { id: 15, title: "AR Glasses Just Got Real (And They're Actually Good)", category: "AR/VR", excerpt: "After years of disappointment, AR glasses finally deliver. Full review and use cases.", date: "Nov 5, 2024", readTime: "7 min" },
+  { id: 16, title: "Noise-Canceling Showdown: Which Headphones Win?", category: "AUDIO", excerpt: "Three of the best noise-canceling headphones tested side by side. Here's the winner.", date: "Nov 4, 2024", readTime: "6 min" },
+  { id: 17, title: "USB Hub That Changed My Desk Setup Forever", category: "GADGETS", excerpt: "A simple USB hub that solves every connectivity problem. Why didn't I buy this sooner?", date: "Nov 3, 2024", readTime: "4 min" },
+  { id: 18, title: "Monitor Light Bar: Does the Hype Match Reality?", category: "TECH", excerpt: "Monitor backlighting with AI color matching. We test if it really improves your viewing experience.", date: "Nov 2, 2024", readTime: "5 min" },
+  { id: 19, title: "Neural Interface Headset: The Future of Gaming?", category: "INNOVATION", excerpt: "Brain-computer interfaces are here. This headset lets you control games with your mind.", date: "Nov 1, 2024", readTime: "8 min" },
+  { id: 20, title: "Best Cooling Pad for Gaming Laptops 2024", category: "GAMING", excerpt: "Quantum cooling technology tested on high-end gaming laptops. Here are the results.", date: "Oct 31, 2024", readTime: "5 min" },
+  { id: 21, title: "RGB Everything: Why Gamers Love Color-Changing Gear", category: "GAMING", excerpt: "From keyboards to chairs, RGB lighting dominates. Here's why and which products stand out.", date: "Oct 30, 2024", readTime: "6 min" },
+  { id: 22, title: "Levitating Speaker: Physics Meets Audio Technology", category: "AUDIO", excerpt: "How does a floating speaker work? We break down the technology and test the sound quality.", date: "Oct 29, 2024", readTime: "5 min" },
+  { id: 23, title: "DJI Drone vs Competitors: Which One Should You Buy?", category: "GADGETS", excerpt: "The best drones for 4K video production. Full comparison with specs and price breakdown.", date: "Oct 28, 2024", readTime: "7 min" },
+  { id: 24, title: "Smart Plant Monitor: The Gadget That Kept My Plants Alive", category: "GADGETS", excerpt: "AI soil monitoring changed my plant care routine. See if this smart monitor is worth it.", date: "Oct 27, 2024", readTime: "4 min" },
+  { id: 25, title: "Programmable LED Neon Kits: Transform Your Room", category: "DECOR", excerpt: "Custom LED setups for gaming rooms and streaming studios. We review the best options.", date: "Oct 26, 2024", readTime: "6 min" },
+  { id: 26, title: "Self-Stirring Coffee Mug: Gadget or Gimmick?", category: "GADGETS", excerpt: "This automatic stirring mug uses AI to keep your coffee at the perfect temperature. Is it real?", date: "Oct 25, 2024", readTime: "4 min" },
+  { id: 27, title: "Gaming Chair RGB: Comfort Meets Aesthetics", category: "GAMING", excerpt: "High-end gaming chairs with built-in LED lighting. We test comfort and durability.", date: "Oct 24, 2024", readTime: "6 min" },
+  { id: 28, title: "Biometric Smart Lock: Is Your Door Smart Now?", category: "SMART HOME", excerpt: "Fingerprint and facial recognition locks tested for security and convenience.", date: "Oct 23, 2024", readTime: "5 min" },
+  { id: 29, title: "Professional Pop Filter Guide for Audio Quality", category: "AUDIO", excerpt: "Why pop filters matter for recording. We test studio-grade options for podcasters.", date: "Oct 22, 2024", readTime: "4 min" },
+  { id: 30, title: "Cable Management Revolution: Organize Your Setup", category: "TECH", excerpt: "Professional cable systems that make your desk look pristine. Before and after showcase.", date: "Oct 21, 2024", readTime: "5 min" },
+  { id: 31, title: "Air Quality Monitor: Should You Care About Indoor Air?", category: "WELLNESS", excerpt: "Smart sensors that track air quality and pollution. Full review of top models.", date: "Oct 20, 2024", readTime: "5 min" },
+  { id: 32, title: "RGB Gaming Mouse: Performance vs RGB Bling", category: "GAMING", excerpt: "Do RGB gaming mice actually improve your gameplay? We tested and compared.", date: "Oct 19, 2024", readTime: "5 min" },
+  { id: 33, title: "Premium Wireless Earbuds Comparison 2024", category: "AUDIO", excerpt: "True wireless vs traditional Bluetooth. Which earbuds offer the best audio quality?", date: "Oct 18, 2024", readTime: "6 min" },
+  { id: 34, title: "Smart Security Camera: Your Home's Personal Guard", category: "SMART HOME", excerpt: "4K security cameras with AI monitoring. Full setup guide and product recommendations.", date: "Oct 17, 2024", readTime: "7 min" },
+  { id: 35, title: "XLR Cables: Why Studio Professionals Choose Quality", category: "AUDIO", excerpt: "Professional audio cables for recording studios. Does expensive gear really sound better?", date: "Oct 16, 2024", readTime: "5 min" },
+  { id: 36, title: "Thermal Imaging for Home Inspections: What It Shows", category: "TECH", excerpt: "Infrared technology reveals heat loss in homes. Complete guide to thermal imaging.", date: "Oct 15, 2024", readTime: "6 min" },
+  { id: 37, title: "Portable Air Purifier: Clean Air Anywhere", category: "WELLNESS", excerpt: "HEPA filtration in a compact package. Review of best portable air purifiers for travelers.", date: "Oct 14, 2024", readTime: "5 min" },
+  { id: 38, title: "Apple MacBook vs Windows Laptops: Which is Better?", category: "TECH", excerpt: "M2 chip performance vs Windows alternatives. Full comparison for creators and professionals.", date: "Oct 13, 2024", readTime: "8 min" },
+  { id: 39, title: "iPad Pro 2024: Tablet Gaming Powerhouse", category: "TECH", excerpt: "Latest iPad specs and performance testing. Is it worth the premium price?", date: "Oct 12, 2024", readTime: "6 min" },
+  { id: 40, title: "Nintendo Switch OLED: The Gaming Upgrade You Need", category: "GAMING", excerpt: "OLED screen technology changes everything. Full review of the latest Switch model.", date: "Oct 11, 2024", readTime: "5 min" },
+  { id: 41, title: "VR Headsets Comparison: Meta vs PlayStation vs HTC", category: "AR/VR", excerpt: "The best virtual reality experiences available now. Full specs and game compatibility.", date: "Oct 10, 2024", readTime: "7 min" },
+  { id: 42, title: "Google Pixel Watch vs Apple Watch vs Galaxy Watch", category: "WEARABLES", excerpt: "Smartwatch showdown with fitness features, design, and price comparison.", date: "Oct 9, 2024", readTime: "7 min" },
+  { id: 43, title: "Wireless Charging Station: The Clutter Solution", category: "TECH", excerpt: "Multi-device charging pads that keep your desk organized. Full review of top models.", date: "Oct 8, 2024", readTime: "4 min" },
+  { id: 44, title: "USB-C Everything: The Future of Connectivity", category: "TECH", excerpt: "USB-C adoption across devices. How the new standard is changing electronics.", date: "Oct 7, 2024", readTime: "5 min" },
+  { id: 45, title: "Projector Technology: 4K Portable Projectors Tested", category: "TECH", excerpt: "Create a home theater with portable projectors. Performance and brightness comparison.", date: "Oct 6, 2024", readTime: "6 min" },
+  { id: 46, title: "Content Creator Setup 2024: Full Equipment Guide", category: "STREAMING", excerpt: "Everything you need for YouTube, Twitch, and TikTok. Complete setup recommendations.", date: "Oct 5, 2024", readTime: "10 min" },
+  { id: 47, title: "AI Tools for Video Editing: Automation Game-Changer", category: "TECH", excerpt: "Artificial intelligence is revolutionizing video production. Best AI editing software compared.", date: "Oct 4, 2024", readTime: "7 min" },
+  { id: 48, title: "Mechanical Keyboard Switches: Cherry MX vs Alternatives", category: "GAMING", excerpt: "Switch types explained: linear, tactile, clicky. Which is best for gaming and typing?", date: "Oct 3, 2024", readTime: "6 min" },
+  { id: 49, title: "Streaming Setup for Beginners: Don't Overspend", category: "STREAMING", excerpt: "Start streaming without expensive gear. Budget setup guide for new streamers.", date: "Oct 2, 2024", readTime: "5 min" },
+  { id: 50, title: "4K vs 8K Cameras: Is Ultra HD Resolution Worth It?", category: "TECH", excerpt: "Camera resolution explained. When you should upgrade to 8K and when 4K is enough.", date: "Oct 1, 2024", readTime: "6 min" },
+  { id: 51, title: "GPU Shortage: Impact on Gaming and Content Creation", category: "TECH", excerpt: "Graphics card availability and pricing. When will GPUs be affordable again?", date: "Sep 30, 2024", readTime: "7 min" },
+  { id: 52, title: "Monitor vs TV for Gaming: Which Display Wins?", category: "GAMING", excerpt: "Response time, resolution, and price. Gaming monitor vs TV comparison.", date: "Sep 29, 2024", readTime: "6 min" },
+  { id: 53, title: "SSD Speed Test: NVMe vs SATA Comparison", category: "TECH", excerpt: "Storage speed breakdown. Do you really need the fastest SSD?", date: "Sep 28, 2024", readTime: "5 min" },
+  { id: 54, title: "Desk Setup Ergonomics: Prevent Gaming Injuries", category: "WELLNESS", excerpt: "Proper posture and setup for long gaming sessions. Complete ergonomic guide.", date: "Sep 27, 2024", readTime: "6 min" },
+  { id: 55, title: "Internet Speed: How Much Bandwidth Do You Need?", category: "TECH", excerpt: "Gaming latency, streaming quality, and download speeds explained.", date: "Sep 26, 2024", readTime: "5 min" },
+  { id: 56, title: "Cooling Solutions for High-End Gaming PCs", category: "GAMING", excerpt: "Air cooling vs liquid cooling. Which keeps your PC cooler and quieter?", date: "Sep 25, 2024", readTime: "6 min" },
+  { id: 57, title: "Gaming Headset Audio Quality Tested", category: "AUDIO", excerpt: "Surround sound gaming headsets compared. Which one gives you the competitive edge?", date: "Sep 24, 2024", readTime: "5 min" },
+  { id: 58, title: "RGB Lighting: Does it Improve Gaming Performance?", category: "GAMING", excerpt: "Is RGB just cosmetic or does it actually help? Deep dive into gaming aesthetics.", date: "Sep 23, 2024", readTime: "5 min" },
+  { id: 59, title: "Wireless vs Wired Peripherals: Latency Matters", category: "GAMING", excerpt: "Does wireless hurt gaming performance? Testing response times and reliability.", date: "Sep 22, 2024", readTime: "5 min" },
+  { id: 60, title: "Budget Gaming PC Build 2024", category: "GAMING", excerpt: "Best budget components for 1080p and 1440p gaming. Full parts list and guide.", date: "Sep 21, 2024", readTime: "8 min" },
+  { id: 61, title: "Creator Economy: Best Tools for Online Success", category: "BUSINESS", excerpt: "Tools and platforms that help creators monetize their content.", date: "Sep 20, 2024", readTime: "7 min" },
+  { id: 62, title: "Artificial Intelligence in Everyday Gadgets", category: "INNOVATION", excerpt: "How AI is changing the devices we use daily. Examples and impact.", date: "Sep 19, 2024", readTime: "6 min" },
+  { id: 63, title: "Sustainability: Eco-Friendly Tech Products", category: "TECH", excerpt: "Green technology and sustainable gadgets for environmentally conscious consumers.", date: "Sep 18, 2024", readTime: "5 min" },
+  { id: 64, title: "Cryptocurrency Hardware Wallets: Secure Your Assets", category: "TECH", excerpt: "Cold storage wallets for Bitcoin and crypto. Security and ease of use compared.", date: "Sep 17, 2024", readTime: "6 min" },
+  { id: 65, title: "Blockchain Technology Beyond Bitcoin", category: "TECH", excerpt: "How blockchain is changing industries beyond cryptocurrency.", date: "Sep 16, 2024", readTime: "7 min" },
+  { id: 66, title: "5G Technology: What Changed?", category: "TECH", excerpt: "5G network explained. Speeds, coverage, and real-world impact.", date: "Sep 15, 2024", readTime: "6 min" },
+  { id: 67, title: "Quantum Computing: The Future of Processing", category: "INNOVATION", excerpt: "Quantum computers explained for beginners. When will this technology arrive?", date: "Sep 14, 2024", readTime: "7 min" },
+  { id: 68, title: "Cybersecurity for Content Creators", category: "TECH", excerpt: "Protecting your accounts, content, and personal data online.", date: "Sep 13, 2024", readTime: "6 min" },
+  { id: 69, title: "Password Management: Keep Your Data Safe", category: "TECH", excerpt: "Best password managers and security practices for 2024.", date: "Sep 12, 2024", readTime: "5 min" },
+  { id: 70, title: "VPN Technology Explained: Privacy & Security", category: "TECH", excerpt: "How VPNs work and why you might need one.", date: "Sep 11, 2024", readTime: "6 min" },
+  { id: 71, title: "Cloud Storage: Google, Apple, Microsoft Compared", category: "TECH", excerpt: "Which cloud service is best for storing and sharing files?", date: "Sep 10, 2024", readTime: "6 min" },
+  { id: 72, title: "Email Providers: Privacy and Features Comparison", category: "TECH", excerpt: "Gmail vs Proton vs Outlook. Which email service respects your privacy?", date: "Sep 9, 2024", readTime: "5 min" },
+  { id: 73, title: "Social Media Trends: What's Going Viral?", category: "CULTURE", excerpt: "Latest trends on TikTok, Instagram, YouTube, and Twitter.", date: "Sep 8, 2024", readTime: "5 min" },
+  { id: 74, title: "Influencer Marketing: How Creators Make Money", category: "BUSINESS", excerpt: "Sponsorships, affiliate marketing, and monetization strategies.", date: "Sep 7, 2024", readTime: "7 min" },
+  { id: 75, title: "NFT Technology and Digital Collectibles", category: "TECH", excerpt: "What are NFTs? Understanding blockchain-based digital assets.", date: "Sep 6, 2024", readTime: "6 min" },
+  { id: 76, title: "Metaverse Technology: Virtual Worlds Explained", category: "INNOVATION", excerpt: "What is the metaverse and what does it mean for gaming and socializing?", date: "Sep 5, 2024", readTime: "7 min" },
+  { id: 77, title: "Web3: The Next Internet Revolution", category: "TECH", excerpt: "Decentralized internet explained. How Web3 differs from Web2.", date: "Sep 4, 2024", readTime: "7 min" },
+  { id: 78, title: "Machine Learning Basics for Non-Technical People", category: "TECH", excerpt: "How machine learning powers AI assistants, recommendations, and more.", date: "Sep 3, 2024", readTime: "6 min" },
+  { id: 79, title: "Voice Assistants: Alexa vs Google vs Siri", category: "SMART HOME", excerpt: "Comparing smart assistants for accuracy, features, and privacy.", date: "Sep 2, 2024", readTime: "6 min" },
+  { id: 80, title: "Biometric Technology: Fingerprint to Facial Recognition", category: "TECH", excerpt: "How biometric security works and why it's becoming standard.", date: "Sep 1, 2024", readTime: "6 min" },
+  { id: 81, title: "Foldable Phones: Are They Ready for Mainstream?", category: "TECH", excerpt: "Samsung and other foldable phones tested. Durability and practicality.", date: "Aug 31, 2024", readTime: "6 min" },
+  { id: 82, title: "Camera Phone Technology: What Makes Photos Great?", category: "TECH", excerpt: "Computational photography, sensors, and lenses explained.", date: "Aug 30, 2024", readTime: "6 min" },
+  { id: 83, title: "Smartphone Lifespan: When to Upgrade?", category: "TECH", excerpt: "Phone longevity, software support, and upgrade cycles.", date: "Aug 29, 2024", readTime: "5 min" },
+  { id: 84, title: "Battery Technology: Why Batteries Degrade", category: "TECH", excerpt: "How to extend battery life and when batteries need replacement.", date: "Aug 28, 2024", readTime: "5 min" },
+  { id: 85, title: "Charging Technology: Fast Charging Explained", category: "TECH", excerpt: "Wired vs wireless charging. Is fast charging bad for batteries?", date: "Aug 27, 2024", readTime: "5 min" },
+  { id: 86, title: "Solar Power Technology: Portable Solar Panels", category: "TECH", excerpt: "Renewable energy for gadgets. Solar chargers tested and reviewed.", date: "Aug 26, 2024", readTime: "5 min" },
+  { id: 87, title: "Smart City Technology: Connected Urban Future", category: "INNOVATION", excerpt: "How smart city technology is transforming urban living.", date: "Aug 25, 2024", readTime: "6 min" },
+  { id: 88, title: "IoT Devices: Making Your Home Smart", category: "SMART HOME", excerpt: "Internet of Things explained. Best smart home gadgets.", date: "Aug 24, 2024", readTime: "6 min" },
+  { id: 89, title: "Wearable Technology: Beyond Smartwatches", category: "WEARABLES", excerpt: "Fitness trackers, AR glasses, and emerging wearables.", date: "Aug 23, 2024", readTime: "6 min" },
+  { id: 90, title: "Drone Technology: Aerial Photography Explained", category: "GADGETS", excerpt: "How drones work and best uses for photography and video.", date: "Aug 22, 2024", readTime: "6 min" },
+  { id: 91, title: "Robotic Technology: Robots Entering Our Homes", category: "INNOVATION", excerpt: "Cleaning robots, delivery drones, and autonomous helpers.", date: "Aug 21, 2024", readTime: "6 min" },
+  { id: 92, title: "3D Printing: From Hobby to Manufacturing", category: "INNOVATION", excerpt: "3D printer technology and what you can actually make.", date: "Aug 20, 2024", readTime: "6 min" },
+  { id: 93, title: "Augmented Reality Applications Beyond Gaming", category: "AR/VR", excerpt: "How AR is changing education, shopping, and work.", date: "Aug 19, 2024", readTime: "6 min" },
+  { id: 94, title: "Virtual Reality Training and Enterprise Use", category: "AR/VR", excerpt: "VR beyond entertainment: medical training, corporate learning, simulation.", date: "Aug 18, 2024", readTime: "7 min" },
+  { id: 95, title: "Tech Ethics: Privacy in the Modern World", category: "OPINION", excerpt: "Why data privacy matters and how to protect yourself.", date: "Aug 17, 2024", readTime: "6 min" },
+  { id: 96, title: "Digital Wellness: Screen Time and Health", category: "WELLNESS", excerpt: "Impact of technology on mental and physical health.", date: "Aug 16, 2024", readTime: "5 min" },
+  { id: 97, title: "Tech Addiction: Digital Detox Guide", category: "WELLNESS", excerpt: "Breaking technology addiction. Tips for healthy digital habits.", date: "Aug 15, 2024", readTime: "6 min" },
+  { id: 98, title: "Remote Work Technology: Best Tools and Setup", category: "BUSINESS", excerpt: "Tools that make remote work productive and collaborative.", date: "Aug 14, 2024", readTime: "7 min" },
+  { id: 99, title: "Cybersecurity Threats: Common Scams Explained", category: "TECH", excerpt: "Phishing, malware, ransomware, and how to stay safe online.", date: "Aug 13, 2024", readTime: "6 min" },
+  { id: 100, title: "Future of Technology: Predictions for 2025", category: "INNOVATION", excerpt: "What tech trends will dominate next year? Our comprehensive forecast.", date: "Aug 12, 2024", readTime: "8 min" },
+  { id: 101, title: "Gaming Performance: FPS vs Resolution Tradeoff", category: "GAMING", excerpt: "Frame rate versus visual quality. What matters most?", date: "Aug 11, 2024", readTime: "5 min" },
+  { id: 102, title: "eSports Technology: Competitive Gaming Gear", category: "GAMING", excerpt: "What professional gamers use and why it matters.", date: "Aug 10, 2024", readTime: "6 min" },
+  { id: 103, title: "Streaming Technology: OBS vs Other Software", category: "STREAMING", excerpt: "Best software for live streaming on Twitch and YouTube.", date: "Aug 9, 2024", readTime: "6 min" },
+  { id: 104, title: "Video Codec Explained: H.264 vs H.265 vs AV1", category: "TECH", excerpt: "Video compression technology for streaming and storage.", date: "Aug 8, 2024", readTime: "6 min" },
+  { id: 105, title: "Audio Engineering Basics for Content Creators", category: "AUDIO", excerpt: "Sound mixing, equalization, and mastering explained.", date: "Aug 7, 2024", readTime: "7 min" },
+];
+
 const PREMIUM_BRANDS = [
   { id: 101, title: "Apple AirPods Pro 2", price: "$249.00", originalPrice: "$349.00", rating: 4.9, reviews: 5234, description: "Active noise cancellation with adaptive audio and personalized sound.", isNew: true, amazonLink: "https://www.amazon.com/s?k=apple+airpods+pro+2&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
   { id: 102, title: "Sony WH-1000XM5 Headphones", price: "$349.99", originalPrice: "$399.99", rating: 4.9, reviews: 4567, description: "Industry-leading noise canceling with premium sound quality.", isNew: true, amazonLink: "https://www.amazon.com/s?k=sony+wh1000xm5+headphones&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
@@ -410,6 +518,70 @@ export default function Home() {
           <Button variant="outline" className="w-full py-6 rounded-full border-white/10">
             View All Products
           </Button>
+        </div>
+      </section>
+
+      {/* Blog Section */}
+      <section className="py-20 border-t border-white/5 bg-gradient-to-b from-black to-black/80">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
+              <Badge className="mb-4 bg-purple-600/20 hover:bg-purple-600/30 text-purple-400 px-4 py-2 border border-purple-600/50 rounded-full text-sm uppercase tracking-widest font-bold">
+                📰 Trending Tech Culture
+              </Badge>
+              <h2 className="text-5xl md:text-6xl font-bold font-[family-name:--font-display] mb-4 text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-purple-400">
+                Latest Tech Blogs
+              </h2>
+              <p className="text-xl text-zinc-300 max-w-2xl mx-auto">
+                In-depth guides, reviews, and viral tech trends that matter to creators and innovators.
+              </p>
+            </motion.div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+            {BLOG_POSTS.map((post, index) => (
+              <motion.div
+                key={post.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: (index % 8) * 0.05 }}
+                className="group relative cursor-pointer"
+                data-testid={`card-blog-${post.id}`}
+              >
+                <div className="absolute -inset-0.5 bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg opacity-20 group-hover:opacity-40 blur transition duration-300" />
+                <div className="relative bg-black/60 border border-white/5 rounded-lg overflow-hidden h-full flex flex-col hover:border-purple-600/50 transition">
+                  <div className="bg-gradient-to-r from-purple-900/20 to-pink-900/20 px-4 py-3 border-b border-white/5 flex items-center justify-between">
+                    <span className="text-xs font-bold text-purple-400 uppercase">{post.category}</span>
+                    <span className="text-xs text-zinc-500">{post.readTime}</span>
+                  </div>
+                  <div className="p-4 flex flex-col flex-1">
+                    <h3 className="font-bold text-white text-sm mb-2 line-clamp-2 group-hover:text-purple-400 transition">{post.title}</h3>
+                    <p className="text-xs text-zinc-400 mb-3 line-clamp-2 flex-1">{post.excerpt}</p>
+                    <div className="flex items-center justify-between text-xs text-zinc-500 pt-3 border-t border-white/5">
+                      <span>{post.date}</span>
+                      <span className="text-purple-400 group-hover:text-purple-300 transition">→</span>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="text-center mt-12">
+            <Button 
+              size="lg" 
+              className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold px-12 py-6 rounded-full text-lg"
+              data-testid="button-view-all-blogs"
+            >
+              View All 100+ Articles →
+            </Button>
+          </div>
         </div>
       </section>
 
