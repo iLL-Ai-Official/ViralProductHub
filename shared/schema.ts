@@ -38,6 +38,18 @@ export const blogs = pgTable("blogs", {
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
+export const blackFridayDeals = pgTable("black_friday_deals", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  productId: text("product_id").notNull(),
+  productName: text("product_name").notNull(),
+  originalPrice: text("original_price").notNull(),
+  dealPrice: text("deal_price").notNull(),
+  discountPercent: text("discount_percent").notNull(),
+  dealDescription: text("deal_description").notNull(),
+  active: text("active").default("true").notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
 export const insertUserSchema = createInsertSchema(users).pick({
   username: true,
   password: true,
