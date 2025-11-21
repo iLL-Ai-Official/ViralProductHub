@@ -58,6 +58,21 @@ import wirelessCharger from '@assets/generated_images/multi-device_wireless_char
 import headphones from '@assets/generated_images/premium_noise_canceling_headphones.png';
 import securityCamera from '@assets/generated_images/smart_security_camera_4k.png';
 
+const PREMIUM_BRANDS = [
+  { id: 101, title: "Apple AirPods Pro 2", price: "$249.00", originalPrice: "$349.00", rating: 4.9, reviews: 5234, description: "Active noise cancellation with adaptive audio and personalized sound.", isNew: true, amazonLink: "https://www.amazon.com/s?k=apple+airpods+pro+2&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
+  { id: 102, title: "Sony WH-1000XM5 Headphones", price: "$349.99", originalPrice: "$399.99", rating: 4.9, reviews: 4567, description: "Industry-leading noise canceling with premium sound quality.", isNew: true, amazonLink: "https://www.amazon.com/s?k=sony+wh1000xm5+headphones&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
+  { id: 103, title: "Meta Quest Pro VR", price: "$1,499.00", originalPrice: "$1,999.00", rating: 4.7, reviews: 2345, description: "Premium VR headset with advanced eye and face tracking.", isNew: false, amazonLink: "https://www.amazon.com/s?k=meta+quest+pro+vr&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
+  { id: 104, title: "Nintendo Switch OLED", price: "$349.99", rating: 4.8, reviews: 6789, description: "Premium handheld gaming console with vibrant OLED display.", isNew: false, amazonLink: "https://www.amazon.com/s?k=nintendo+switch+oled&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
+  { id: 105, title: "Samsung Galaxy Watch 6", price: "$299.00", originalPrice: "$399.00", rating: 4.8, reviews: 3456, description: "Advanced fitness tracking with stunning AMOLED display.", isNew: true, amazonLink: "https://www.amazon.com/s?k=samsung+galaxy+watch+6&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
+  { id: 106, title: "Google Pixel Watch 2", price: "$399.00", originalPrice: "$499.00", rating: 4.7, reviews: 2890, description: "Seamless Google integration with health and fitness features.", isNew: true, amazonLink: "https://www.amazon.com/s?k=google+pixel+watch+2&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
+  { id: 107, title: "DJI Air 2S Drone", price: "$749.00", originalPrice: "$999.00", rating: 4.8, reviews: 4123, description: "Professional cinematic 4K drone with 5.1mm camera sensor.", isNew: false, amazonLink: "https://www.amazon.com/s?k=dji+air+2s+drone&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
+  { id: 108, title: "PlayStation 5 Console", price: "$499.99", rating: 4.9, reviews: 7654, description: "Next-gen gaming with ultra-fast SSD and incredible performance.", isNew: false, amazonLink: "https://www.amazon.com/s?k=playstation+5+console&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
+  { id: 109, title: "Xbox Series X", price: "$499.99", rating: 4.8, reviews: 6543, description: "Most powerful console ever with 12 TFLOPS performance.", isNew: false, amazonLink: "https://www.amazon.com/s?k=xbox+series+x+console&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
+  { id: 110, title: "Google Nest Hub Max", price: "$229.00", originalPrice: "$299.00", rating: 4.6, reviews: 2134, description: "Smart display with video calling and gesture controls.", isNew: true, amazonLink: "https://www.amazon.com/s?k=google+nest+hub+max&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
+  { id: 111, title: "Apple MacBook Air M2", price: "$1,199.00", originalPrice: "$1,499.00", rating: 4.9, reviews: 5678, description: "Ultrabook with M2 chip and stunning Retina display.", isNew: true, amazonLink: "https://www.amazon.com/s?k=apple+macbook+air+m2&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
+  { id: 112, title: "iPad Pro 12.9 2024", price: "$1,099.00", originalPrice: "$1,299.00", rating: 4.8, reviews: 4321, description: "Powerful tablet with M2 chip and stunning display.", isNew: true, amazonLink: "https://www.amazon.com/s?k=ipad+pro+12+9+2024&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
+];
+
 const PRODUCTS = [
   { id: 1, image: damascusKnife, title: "Damascus Carbon Tactical Knife", price: "$249.99", originalPrice: "$349.99", rating: 4.9, reviews: 1240, description: "Premium Damascus steel folding knife with carbon fiber handle and professional-grade edge retention.", isNew: true, amazonLink: "https://www.amazon.com/s?k=damascus+tactical+knife&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
   { id: 2, image: flamethrower, title: "Adjustable Flamethrower Torch", price: "$199.99", rating: 4.7, reviews: 856, description: "Precision flamethrower torch with adjustable flame for controlled burn applications.", isNew: false, amazonLink: "https://www.amazon.com/s?k=flamethrower+torch+professional&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
@@ -279,6 +294,75 @@ export default function Home() {
               VIEW ALL BLACK FRIDAY DEALS ⬇️
             </Button>
             <p className="text-zinc-400 text-sm mt-4">Offer valid while supplies last. Prices subject to change.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Premium Brands Section */}
+      <section className="relative py-20 bg-gradient-to-r from-blue-950 via-black to-purple-950 border-y border-blue-900/30 overflow-hidden">
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute -top-20 -left-20 w-96 h-96 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl animate-pulse" />
+          <div className="absolute -bottom-20 -right-20 w-96 h-96 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl animate-pulse" />
+        </div>
+
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="text-center mb-14">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
+              <Badge className="mb-4 bg-blue-600/20 hover:bg-blue-600/30 text-blue-400 px-4 py-2 border border-blue-600/50 rounded-full text-sm uppercase tracking-widest font-bold">
+                ⭐ Trusted Brands
+              </Badge>
+              <h2 className="text-5xl md:text-6xl font-bold font-[family-name:--font-display] mb-4 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-white to-purple-400">
+                Premium Brand Picks
+              </h2>
+              <p className="text-xl text-zinc-300 max-w-2xl mx-auto">
+                The biggest names in tech. Shop genuine products with verified affiliate pricing.
+              </p>
+            </motion.div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {PREMIUM_BRANDS.map((product, index) => (
+              <motion.div
+                key={product.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.08 }}
+                className="group relative"
+              >
+                <div className="absolute -inset-0.5 bg-gradient-to-r from-blue-600 to-purple-600 rounded-xl opacity-50 group-hover:opacity-100 blur transition duration-300" />
+                <div className="relative bg-black rounded-xl overflow-hidden p-5 h-full flex flex-col">
+                  <div className="mb-3">
+                    <h3 className="font-bold text-white mb-1 line-clamp-2 text-sm">{product.title}</h3>
+                    <p className="text-xs text-zinc-400 line-clamp-2">{product.description}</p>
+                  </div>
+                  <div className="mt-auto space-y-3">
+                    <div className="flex items-baseline gap-2">
+                      <span className="text-xl font-bold text-blue-400">{product.price}</span>
+                      {product.originalPrice && (
+                        <span className="text-xs text-zinc-500 line-through">{product.originalPrice}</span>
+                      )}
+                    </div>
+                    <div className="flex items-center gap-1 text-yellow-400 text-xs">
+                      <span>★★★★★</span>
+                      <span className="text-zinc-500">({product.reviews.toLocaleString()})</span>
+                    </div>
+                    <Button 
+                      onClick={() => window.open(product.amazonLink, '_blank')}
+                      className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 text-white font-bold rounded-lg py-2 text-sm"
+                      data-testid={`button-premium-brand-${product.id}`}
+                    >
+                      Shop {product.title.split(' ')[0]}
+                    </Button>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
