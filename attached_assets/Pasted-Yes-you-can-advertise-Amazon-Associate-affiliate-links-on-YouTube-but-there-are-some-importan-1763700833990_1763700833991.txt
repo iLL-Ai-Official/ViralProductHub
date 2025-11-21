@@ -1,0 +1,75 @@
+Yes — you *can* advertise Amazon Associate (affiliate) links on YouTube, but there are some important rules you need to follow to stay compliant with both **Amazon’s Associates Program policies** and **YouTube’s platform rules**:
+
+---
+
+### 📜 Amazon Associates Program Rules
+- **Disclosure required:** You must clearly state that you may earn commissions from qualifying purchases. Amazon requires a disclaimer like:  
+  *“As an Amazon Associate I earn from qualifying purchases.”*  
+- **No cloaking or hiding links:** You can’t disguise affiliate links or mislead viewers about where they go.  
+- **Placement restrictions:** Links must be placed in approved areas (like video descriptions, pinned comments, or cards). You cannot embed them in places Amazon disallows (e.g., offline PDFs, emails).  
+- **Accurate representation:** You must not make false claims about products or misrepresent Amazon’s brand.
+
+---
+
+### 🎥 YouTube Policies
+- **Transparency:** YouTube requires creators to disclose paid promotions or affiliate relationships. Use the “Paid promotion” checkbox when uploading videos.  
+- **Community Guidelines:** Your videos must comply with YouTube’s rules — no misleading, harmful, or deceptive advertising.  
+- **FTC compliance (U.S.):** The Federal Trade Commission requires clear disclosure of affiliate relationships. A simple statement in your description or video works.  
+
+---
+
+### ✅ Best Practices
+- Add affiliate links in your **video description** with a clear disclosure line.  
+- Mention in the video that links are affiliate links if you’re directly promoting products.  
+- Use Amazon’s **SiteStripe tool** to generate proper affiliate links.  
+- Keep your content focused on value (reviews, tutorials, unboxings) so the links feel natural and helpful.  
+
+---
+
+### ⚡ Key Takeaway
+Yes, you can advertise Amazon Associate links on YouTube — but you must:
+1. **Disclose the affiliate relationship** (FTC + Amazon requirement).  
+2. **Follow Amazon’s placement rules** (no emails, no cloaking).  
+3. **Comply with YouTube’s policies** on paid promotions.  
+
+---
+
+Since you’re already crafting cinematic, branded AI videos, you could integrate affiliate links seamlessly by adding them in your **video descriptions and pinned comments**, while keeping the video itself focused on storytelling.  
+
+👉 Do you want me to draft a **modular disclosure template** you can drop into your YouTube descriptions, so you’re always compliant without breaking the cinematic flow?  Yes — that approach is allowed, but there are a few compliance details you need to keep in mind when using Amazon Associate links through a website and then linking that site in your YouTube videos:
+
+---
+
+### 📜 Amazon Associates Program Rules
+- **Permitted placement:** You *can* place affiliate links on your own website and then share that website link in your video description or pinned comment.  
+- **Disclosure required:** Your website must include the Amazon Associates disclosure (e.g., *“As an Amazon Associate I earn from qualifying purchases”*).  
+- **No cloaking:** The links on your site must be direct Amazon affiliate links generated through Amazon’s tools (like SiteStripe). Don’t mask or redirect them in ways Amazon disallows.  
+- **Accurate representation:** Your site must not mislead users about products or Amazon itself.  
+
+---
+
+### 🎥 YouTube & FTC Rules
+- **Transparency:** In your video description, you should disclose that the link goes to your site, which contains affiliate links.  
+- **FTC compliance (U.S.):** The Federal Trade Commission requires clear disclosure of affiliate relationships. Example:  
+  *“Links in this description may be affiliate links. If you purchase through them, I may earn a commission.”*  
+- **YouTube’s “Paid promotion” checkbox:** If your video is primarily promotional, check this box when uploading.  
+
+---
+
+### ✅ Best Practice Workflow
+1. Put all your Amazon affiliate links on your own site (organized by product category, reviews, or recommendations).  
+2. Add the required Amazon Associates disclosure on your site.  
+3. In your YouTube video description, link to your site and include a short disclosure line.  
+4. Optionally, mention in the video itself that viewers can find product links on your site.  
+
+---
+
+### ⚡ Key Takeaway
+Yes, you can route viewers to your own site that hosts Amazon Associate links — it’s compliant as long as you:  
+- Include proper disclosures (both on your site and in your video).  
+- Follow Amazon’s rules on link placement and transparency.  
+- Respect YouTube and FTC guidelines.  
+
+---
+
+Would you like me to draft a **ready‑to‑use disclosure template** for both your **website footer** and **YouTube descriptions**, so you can just copy‑paste and stay compliant every time?

@@ -84,20 +84,24 @@ export function ProductCard({
           {description}
         </p>
 
-        <div className="mt-auto pt-4 border-t border-white/5 flex items-center justify-between gap-4">
-          <div className="flex flex-col">
-            <span className="text-2xl font-bold text-white">{price}</span>
-            {originalPrice && (
-              <span className="text-xs text-zinc-500 line-through">{originalPrice}</span>
-            )}
+        <div className="mt-auto pt-4 border-t border-white/5 space-y-2">
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex flex-col">
+              <span className="text-2xl font-bold text-white">{price}</span>
+              {originalPrice && (
+                <span className="text-xs text-zinc-500 line-through">{originalPrice}</span>
+              )}
+            </div>
+            
+            <Button 
+              onClick={handleBuyClick}
+              className="bg-[#ff9900] hover:bg-[#e68a00] text-black font-bold rounded-lg flex-1 shadow-[0_0_15px_rgba(255,153,0,0.3)] hover:shadow-[0_0_25px_rgba(255,153,0,0.5)] transition-all cursor-pointer"
+              data-testid={`button-buy-${title.replace(/\s+/g, '-').toLowerCase()}`}
+            >
+              Buy on Amazon <ExternalLink className="w-4 h-4 ml-2" />
+            </Button>
           </div>
-          
-          <Button 
-            onClick={handleBuyClick}
-            className="bg-[#ff9900] hover:bg-[#e68a00] text-black font-bold rounded-lg flex-1 shadow-[0_0_15px_rgba(255,153,0,0.3)] hover:shadow-[0_0_25px_rgba(255,153,0,0.5)] transition-all cursor-pointer"
-          >
-            Buy on Amazon <ExternalLink className="w-4 h-4 ml-2" />
-          </Button>
+          <p className="text-xs text-yellow-600/80 text-center">🔗 Affiliate Link - We earn from qualifying purchases</p>
         </div>
       </div>
     </motion.div>

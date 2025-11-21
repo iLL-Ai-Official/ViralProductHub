@@ -175,6 +175,11 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Compliance Banner */}
+      <div className="bg-yellow-900/20 border-y border-yellow-600/30 text-yellow-600 py-3 px-4 text-center text-sm">
+        <p>📢 <strong>Affiliate Disclosure:</strong> ViralSora is a participant in the Amazon Associates Program. As an Amazon Associate, we earn commissions from qualifying purchases made through our links. This does not affect your price.</p>
+      </div>
+
       {/* Product Grid */}
       <section id="products" className="py-20 container mx-auto px-4">
         <div className="flex items-end justify-between mb-12">
@@ -231,9 +236,13 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="py-8 border-t border-white/5 text-center text-zinc-600 text-sm">
+      <footer className="py-8 border-t border-white/5 text-center text-zinc-600 text-sm space-y-2">
         <p>© 2024 ViralSora. All rights reserved. Prices and availability subject to change.</p>
-        <p className="mt-2">As an Amazon Associate we earn from qualifying purchases.</p>
+        <div className="space-y-1 text-xs text-zinc-500">
+          <p><strong>Affiliate Disclosure:</strong> As an Amazon Associate, ViralSora earns from qualifying purchases. We may also earn commissions from other affiliate programs.</p>
+          <p>All product links are affiliate links. Purchasing through them supports us at no additional cost to you.</p>
+          <p><strong>FTC Compliance:</strong> We disclose when we earn commissions through affiliate partnerships. This does not influence our product recommendations.</p>
+        </div>
       </footer>
     </div>
   );
