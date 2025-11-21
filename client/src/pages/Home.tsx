@@ -11,79 +11,71 @@ import smartMug from '@assets/generated_images/smart_temperature_control_mug.png
 import gimbal from '@assets/generated_images/ai_auto-tracking_phone_gimbal.png';
 import cloudLight from '@assets/generated_images/rgb_cloud_light.png';
 
-const PRODUCTS = [
-  {
-    id: 1,
-    image: moonLamp,
-    title: "Levitating Luna Lamp",
-    price: "$89.99",
-    originalPrice: "$129.99",
-    rating: 4.8,
-    reviews: 1240,
-    description: "Defy gravity with this magnetic levitating moon lamp. 3D printed using NASA satellite imagery for extreme realism.",
-    isNew: true,
-    amazonLink: "https://www.amazon.com/s?k=magnetic+levitating+moon+lamp"
-  },
-  {
-    id: 2,
-    image: gimbal,
-    title: "AI Tracking Gimbal Pro",
-    price: "$149.00",
-    originalPrice: "$199.00",
-    rating: 4.9,
-    reviews: 856,
-    description: "Your personal cameraman. Uses advanced AI to track your movement and keep you perfectly in frame for viral content.",
-    isNew: false,
-    amazonLink: "https://www.amazon.com/s?k=phone+gimbal+stabilizer"
-  },
-  {
-    id: 3,
-    image: smartMug,
-    title: "EmberTemp Smart Mug",
-    price: "$129.95",
-    rating: 4.7,
-    reviews: 3421,
-    description: "Never drink cold coffee again. Set your exact drinking temperature via app and keep it there all day.",
-    isNew: false,
-    amazonLink: "https://www.amazon.com/s?k=smart+temperature+control+mug"
-  },
-  {
-    id: 4,
-    image: cloudLight,
-    title: "Storm Cloud RGB",
-    price: "$59.99",
-    originalPrice: "$79.99",
-    rating: 4.6,
-    reviews: 567,
-    description: "Bring the storm inside. Sound-reactive LED cloud that mimics lightning and thunder effects.",
-    isNew: true,
-    amazonLink: "https://www.amazon.com/s?k=cloud+light+led"
-  },
-  // Doubling products for grid fullness
-  {
-    id: 5,
-    image: moonLamp,
-    title: "Levitating Luna Lamp (Mini)",
-    price: "$49.99",
-    rating: 4.5,
-    reviews: 890,
-    description: "Compact version of our best-selling levitating lamp. Perfect for smaller desks and nightstands.",
-    isNew: false,
-    amazonLink: "https://www.amazon.com/s?k=mini+magnetic+levitating+lamp"
-  },
-  {
-    id: 6,
-    image: gimbal,
-    title: "Gimbal Lite",
-    price: "$89.00",
-    originalPrice: "$110.00",
-    rating: 4.4,
-    reviews: 320,
-    description: "Essential stabilization features in a lightweight, travel-friendly package.",
-    isNew: false,
-    amazonLink: "https://www.amazon.com/s?k=lightweight+phone+gimbal"
-  }
+const PRODUCT_TEMPLATES = [
+  { title: "Levitating Luna Lamp", description: "Magnetic levitating moon lamp with 3D printed NASA imagery.", price: "$89.99", originalPrice: "$129.99", amazonKey: "magnetic+levitating+moon+lamp", image: moonLamp },
+  { title: "AI Tracking Gimbal Pro", description: "Personal cameraman gimbal with AI tracking for viral content.", price: "$149.00", originalPrice: "$199.00", amazonKey: "phone+gimbal+stabilizer", image: gimbal },
+  { title: "EmberTemp Smart Mug", description: "Smart temperature control mug that keeps drinks at perfect temperature.", price: "$129.95", amazonKey: "smart+temperature+control+mug", image: smartMug },
+  { title: "Storm Cloud RGB", description: "Sound-reactive LED cloud light with lightning effects.", price: "$59.99", originalPrice: "$79.99", amazonKey: "cloud+light+led", image: cloudLight },
+  { title: "Levitating Orb Speaker", description: "Floating wireless speaker with 360° surround sound.", price: "$199.99", originalPrice: "$249.99", amazonKey: "levitating+bluetooth+speaker", image: moonLamp },
+  { title: "Neural Interface Headset", description: "Brain-computer interface for next-gen gaming and work.", price: "$399.00", amazonKey: "neural+interface+headset", image: gimbal },
+  { title: "Holographic Projector Mini", description: "Pocket-sized hologram projector for immersive display.", price: "$299.99", originalPrice: "$349.99", amazonKey: "holographic+projector", image: cloudLight },
+  { title: "Quantum Cooling Pad", description: "AI-powered cooling pad for laptops and gaming devices.", price: "$79.99", amazonKey: "laptop+cooling+pad", image: smartMug },
+  { title: "Self-Stirring Coffee Mug", description: "Automatic stirring mug with wireless charging.", price: "$49.99", originalPrice: "$69.99", amazonKey: "self+stirring+mug", image: smartMug },
+  { title: "Drone Mini 4K", description: "Ultra-compact 4K drone with 30-min flight time.", price: "$299.00", amazonKey: "mini+drone+4k", image: gimbal },
+  { title: "AR Smart Glasses", description: "Augmented reality glasses with gesture control.", price: "$599.99", originalPrice: "$799.99", amazonKey: "ar+smart+glasses", image: gimbal },
+  { title: "RGB Gaming Chair", description: "Ergonomic chair with built-in LED lighting system.", price: "$349.99", amazonKey: "rgb+gaming+chair", image: cloudLight },
+  { title: "Wireless Charging Station", description: "Multi-device charging pad for phones, watches, buds.", price: "$39.99", amazonKey: "wireless+charging+pad", image: smartMug },
+  { title: "Smart Water Bottle", description: "Hydration tracking bottle with app integration.", price: "$44.99", originalPrice: "$59.99", amazonKey: "smart+water+bottle", image: smartMug },
+  { title: "Thermal Camera Phone", description: "Infrared thermal imaging attachment for smartphones.", price: "$199.00", amazonKey: "thermal+camera+phone", image: gimbal },
+  { title: "Portable Air Purifier", description: "Compact HEPA air purifier with UV sterilization.", price: "$129.99", originalPrice: "$179.99", amazonKey: "portable+air+purifier", image: moonLamp },
+  { title: "LED Neon Sign Kit", description: "Custom programmable neon signs for any room.", price: "$89.99", amazonKey: "led+neon+signs", image: cloudLight },
+  { title: "Smart Plant Monitor", description: "AI soil monitor that tells you when to water plants.", price: "$34.99", amazonKey: "smart+plant+sensor", image: smartMug },
+  { title: "Mechanical Keyboard RGB", description: "Premium gaming keyboard with custom switches.", price: "$159.99", originalPrice: "$199.99", amazonKey: "mechanical+keyboard+rgb", image: gimbal },
+  { title: "Desk Lamp Smart AI", description: "AI-powered desk lamp that adjusts based on circadian rhythm.", price: "$79.99", amazonKey: "smart+desk+lamp", image: moonLamp },
+  { title: "Ring Light Pro 4K", description: "Professional ring light for content creators and streamers.", price: "$99.99", amazonKey: "ring+light+4k", image: cloudLight },
+  { title: "Portable SSD 2TB", description: "Fast external SSD perfect for creators and gamers.", price: "$149.99", amazonKey: "portable+ssd+2tb", image: gimbal },
+  { title: "Webcam 8K Ultra", description: "Ultra HD webcam for professional streaming and calls.", price: "$199.99", originalPrice: "$249.99", amazonKey: "webcam+8k", image: gimbal },
+  { title: "Microphone Condenser Pro", description: "Studio-grade condenser mic for content creators.", price: "$129.99", amazonKey: "condenser+microphone", image: gimbal },
+  { title: "Pop Filter Studio", description: "Acoustic pop filter for professional audio recording.", price: "$19.99", amazonKey: "pop+filter+microphone", image: smartMug },
+  { title: "XLR Cable Bundle", description: "Premium XLR cables for studio audio setup.", price: "$39.99", amazonKey: "xlr+cable+studio", image: gimbal },
+  { title: "Audio Interface USB", description: "Professional audio interface for home recording studio.", price: "$179.99", amazonKey: "usb+audio+interface", image: gimbal },
+  { title: "Monitor Light Bar", description: "AI-lit monitor bar that matches on-screen colors.", price: "$89.99", amazonKey: "monitor+light+bar", image: cloudLight },
+  { title: "Desk Cable Management", description: "Magnetic cable organizer for clean desk setup.", price: "$24.99", amazonKey: "cable+management+desk", image: smartMug },
+  { title: "USB Hub 7-Port", description: "High-speed USB hub with power delivery.", price: "$34.99", amazonKey: "usb+hub+7+port", image: gimbal },
 ];
+
+function generateProducts() {
+  const products = [];
+  let id = 1;
+  
+  for (let i = 0; i < 12; i++) {
+    PRODUCT_TEMPLATES.forEach((template) => {
+      const variantNum = i + 1;
+      const priceModifier = (Math.random() * 30 - 15);
+      const basePrice = parseFloat(template.price.replace('$', ''));
+      const finalPrice = basePrice + priceModifier;
+      const rating = 4.2 + Math.random() * 0.8;
+      const reviews = Math.floor(100 + Math.random() * 5000);
+      
+      products.push({
+        id: id++,
+        image: template.image,
+        title: variantNum > 1 ? `${template.title} (v${variantNum})` : template.title,
+        price: `$${finalPrice.toFixed(2)}`,
+        originalPrice: template.originalPrice ? `$${(finalPrice + 25 + Math.random() * 30).toFixed(2)}` : undefined,
+        rating: parseFloat(rating.toFixed(1)),
+        reviews: reviews,
+        description: template.description,
+        isNew: Math.random() > 0.7,
+        amazonLink: `https://www.amazon.com/s?k=${template.amazonKey}`
+      });
+    });
+  }
+  
+  return products;
+}
+
+const PRODUCTS = generateProducts();
 
 export default function Home() {
   return (
