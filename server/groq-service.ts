@@ -24,6 +24,11 @@ const PRODUCTS = [
   { id: 62, name: "Brass Knuckles Self Defense", specs: "Gold metallic finish, palm grip design, compact pocket size, self-defense weapon" },
   { id: 63, name: "Boxing Protective Headgear", specs: "Black padded protection, adjustable sizing, foam padding, combat sports approved" },
   { id: 64, name: "Safety Protective Glasses", specs: "Clear transparent lens, black frame, lab-grade protection, impact resistant" },
+  { id: 65, name: "Pistol Shaped Lighter", specs: "Metal construction, tactical black design, windproof flame, 3 inch long" },
+  { id: 66, name: "Glass Water Pipe", specs: "Hand-blown glass, multiple chambers, 10 inch height, decorative design" },
+  { id: 67, name: "Decorative Glass Smoking Pipe", specs: "Artistic hand-blown design, colorful patterns, 4 inch length, tobacco use" },
+  { id: 68, name: "Rolling Papers Bundle", specs: "Premium natural gum, includes rolling machine, multiple packs, all tobacco use" },
+  { id: 69, name: "Vacuum Sealed Storage Bags", specs: "Reusable design, airtight seal, food-grade plastic, 10-pack variety sizes" },
 ];
 
 type ToneModifier = "normal" | "craziness" | "virality" | "humor";
@@ -137,6 +142,7 @@ interface BlogTopic {
 }
 
 const BLOG_TOPICS: BlogTopic[] = [
+  { slug: "how-to-proper-storage-organization-guide", title: "How to Store Collectibles and Accessories: Complete Storage & Organization Guide", category: "HOWTO", excerpt: "Master the art of storing and organizing your collection with proper techniques. Learn preservation methods, airtight storage solutions, and product recommendations for keeping items fresh.", date: "Nov 23, 2024", readTime: "10 min", productIds: [69, 66, 67, 68, 35], isHowTo: true },
   { slug: "how-to-clay-animation-complete-guide", title: "How to Create Clay Animation: Complete Beginner's Guide to Stop Motion", category: "HOWTO", excerpt: "Master clay animation from start to finish. Learn techniques, equipment, and product recommendations for creating stunning stop-motion videos.", date: "Nov 22, 2024", readTime: "14 min", productIds: [63, 64, 14, 16, 24, 7], isHowTo: true },
   { slug: "how-to-build-home-music-studio", title: "How to Build a Home Music Studio: Complete Beginner's Guide", category: "HOWTO", excerpt: "Step-by-step guide to setting up a professional music studio at home. We'll cover everything from microphones to mixing gear.", date: "Nov 21, 2024", readTime: "12 min", productIds: [13, 17, 20, 29, 33, 35], isHowTo: true },
   { slug: "home-studio-audio-setup-guide", title: "Home Studio Audio Setup: Microphones, Monitors & Acoustics", category: "HOWTO", excerpt: "Complete audio guide for home studios. Learn about condenser mics, pop filters, XLR cables, and professional audio interfaces.", date: "Nov 20, 2024", readTime: "10 min", productIds: [13, 29, 33, 35, 17, 20], isHowTo: true },

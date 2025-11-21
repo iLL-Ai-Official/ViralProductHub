@@ -71,6 +71,11 @@ import ninjaStars from '@assets/generated_images/ninja_shuriken_throwing_stars.p
 import brassKnuckles from '@assets/generated_images/brass_knuckles_weapon.png';
 import headgear from '@assets/generated_images/boxing_protective_headgear.png';
 import safetyGlasses from '@assets/generated_images/safety_protective_glasses.png';
+import pistolLighter from '@assets/generated_images/pistol_shaped_gun_lighter.png';
+import waterPipe from '@assets/generated_images/glass_water_pipe_bong.png';
+import smokingPipe from '@assets/generated_images/glass_smoking_pipe.png';
+import rollingPapers from '@assets/generated_images/rolling_papers_tobacco_papers.png';
+import vacuumBags from '@assets/generated_images/vacuum_sealed_storage_bags.png';
 
 const BLOG_POSTS = [
   { id: 1, slug: "why-creators-obsessed-299-drone", title: "Why Creators Are Obsessed With This $299 Drone", category: "GADGETS", excerpt: "The ultimate vlogging companion that's changing how creators capture content. Here's why it went viral.", date: "Nov 19, 2024", readTime: "5 min" },
@@ -260,6 +265,11 @@ const PRODUCTS = [
   { id: 62, image: brassKnuckles, title: "Brass Knuckles Self Defense", price: "$29.99", rating: 4.3, reviews: 765, description: "Gold metallic brass knuckles with palm grip, compact self-defense weapon.", isNew: false, amazonLink: "https://www.amazon.com/s?k=brass+knuckles+self+defense&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
   { id: 63, image: headgear, title: "Boxing Protective Headgear", price: "$59.99", originalPrice: "$79.99", rating: 4.7, reviews: 1567, description: "Black padded boxing headgear with protective padding for combat sports.", isNew: true, amazonLink: "https://www.amazon.com/s?k=boxing+protective+headgear&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
   { id: 64, image: safetyGlasses, title: "Safety Protective Glasses", price: "$9.99", rating: 4.2, reviews: 3421, description: "Clear lens protective eyewear, lab-grade safety glasses with black frames.", isNew: false, amazonLink: "https://www.amazon.com/s?k=safety+protective+glasses&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
+  { id: 65, image: pistolLighter, title: "Pistol Shaped Lighter", price: "$14.99", rating: 4.5, reviews: 2134, description: "Gun shaped lighter with metal construction, black tactical design, windproof flame.", isNew: false, amazonLink: "https://www.amazon.com/s?k=pistol+lighter&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
+  { id: 66, image: waterPipe, title: "Glass Water Pipe", price: "$49.99", originalPrice: "$69.99", rating: 4.6, reviews: 1876, description: "Decorative glass water pipe with multiple chambers, hand-blown design, tobacco use.", isNew: true, amazonLink: "https://www.amazon.com/s?k=glass+water+pipe&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
+  { id: 67, image: smokingPipe, title: "Decorative Glass Smoking Pipe", price: "$24.99", rating: 4.4, reviews: 1567, description: "Colorful artistic glass pipe, hand-blown design, perfect for tobacco and aromatherapy.", isNew: false, amazonLink: "https://www.amazon.com/s?k=glass+smoking+pipe&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
+  { id: 68, image: rollingPapers, title: "Rolling Papers Bundle", price: "$8.99", rating: 4.3, reviews: 3456, description: "Premium rolling papers pack with rolling machine, natural gum, all tobacco use.", isNew: false, amazonLink: "https://www.amazon.com/s?k=rolling+papers&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
+  { id: 69, image: vacuumBags, title: "Vacuum Sealed Storage Bags", price: "$12.99", originalPrice: "$16.99", rating: 4.7, reviews: 4567, description: "Reusable vacuum sealed storage bags, airtight preservation, 10-pack variety set.", isNew: true, amazonLink: "https://www.amazon.com/s?k=vacuum+sealed+bags&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
 ];
 
 export default function Home() {
