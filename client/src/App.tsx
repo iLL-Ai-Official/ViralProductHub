@@ -9,6 +9,9 @@ import PromptGenerator from "@/pages/PromptGenerator";
 import Blog from "@/pages/Blog";
 import ProductDetail from "@/pages/ProductDetail";
 import Search from "@/pages/Search";
+import Signup from "@/pages/Signup";
+import Pricing from "@/pages/Pricing";
+import AdminDashboard from "@/pages/AdminDashboard";
 
 function Router() {
   return (
@@ -17,6 +20,9 @@ function Router() {
       <Route path="/product/:id" component={ProductDetail} />
       <Route path="/blog/:slug" component={Blog} />
       <Route path="/search/:query" component={Search} />
+      <Route path="/signup" component={Signup} />
+      <Route path="/pricing" component={Pricing} />
+      <Route path="/admin/dashboard" component={AdminDashboard} />
       <Route path="/admin/generate" component={PromptGenerator} />
       <Route component={NotFound} />
     </Switch>

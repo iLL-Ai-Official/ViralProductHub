@@ -1,0 +1,260 @@
+import { useEffect, useState } from "react";
+import { useLocation } from "wouter";
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { LogOut, Settings, DollarSign, BarChart3, Link2 } from "lucide-react";
+
+interface User {
+  id: string;
+  username: string;
+  email: string;
+  amazonAssociateId: string;
+  subscriptionTier: string;
+  createdAt: string;
+}
+
+export default function AdminDashboard() {
+  const [, setLocation] = useLocation();
+  const [user, setUser] = useState<User | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [associateId, setAssociateId] = useState("");
+  const [showIdForm, setShowIdForm] = useState(false);
+
+  useEffect(() => {
+    const fetchUser = async () => {
+      try {
+        const res = await fetch("/api/auth/me");
+        if (!res.ok) {
+          setLocation("/login");
+          return;
+        }
+        const data = await res.json();
+        setUser(data);
+        setAssociateId(data.amazonAssociateId || "m3ntallyil0d1-20");
+      } catch (err) {
+        setLocation("/login");
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchUser();
+  }, [setLocation]);
+
+  const handleUpdateAssociateId = async () => {
+    try {
+      const res = await fetch("/api/auth/update-associate-id", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ amazonAssociateId: associateId }),
+      });
+
+      if (res.ok) {
+        setUser(prev => prev ? { ...prev, amazonAssociateId: associateId } : null);
+        setShowIdForm(false);
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  const handleLogout = async () => {
+    await fetch("/api/auth/logout", { method: "POST" });
+    setLocation("/");
+  };
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-black flex items-center justify-center">
+        <div className="text-center">
+          <div className="w-12 h-12 border-4 border-purple-600 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+          <p className="text-zinc-400">Loading dashboard...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!user) return null;
+
+  return (
+    <div className="min-h-screen bg-black">
+      {/* Header */}
+      <div className="border-b border-white/5 bg-black/80 backdrop-blur-xl sticky top-0 z-40">
+        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+          <div>
+            <h1 className="text-2xl font-bold text-white">Admin Dashboard</h1>
+            <p className="text-sm text-zinc-400">Welcome, {user.username}</p>
+          </div>
+          <Button
+            onClick={handleLogout}
+            variant="ghost"
+            className="text-zinc-400 hover:text-red-400"
+            data-testid="button-logout"
+          >
+            <LogOut className="w-4 h-4 mr-2" />
+            Logout
+          </Button>
+        </div>
+      </div>
+
+      <div className="container mx-auto px-4 py-12">
+        <div className="grid md:grid-cols-3 gap-6 mb-12">
+          {/* Plan Card */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="relative"
+            data-testid="card-current-plan"
+          >
+            <div className="absolute -inset-0.5 bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg opacity-30 blur" />
+            <div className="relative bg-black/60 border border-white/10 rounded-lg p-6">
+              <div className="flex items-start justify-between mb-4">
+                <h3 className="text-xl font-bold text-white">Current Plan</h3>
+                <Badge className="bg-purple-600/20 text-purple-400 capitalize">
+                  {user.subscriptionTier}
+                </Badge>
+              </div>
+              <p className="text-3xl font-bold text-white mb-4">
+                {user.subscriptionTier === "free"
+                  ? "$0"
+                  : user.subscriptionTier === "pro"
+                  ? "$49"
+                  : "$99"}
+                <span className="text-sm text-zinc-400">/month</span>
+              </p>
+              <Button
+                onClick={() => setLocation("/pricing")}
+                className="w-full bg-purple-600 hover:bg-purple-700"
+                data-testid="button-upgrade"
+              >
+                Upgrade Plan
+              </Button>
+            </div>
+          </motion.div>
+
+          {/* Earnings Card */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+            className="relative"
+            data-testid="card-earnings"
+          >
+            <div className="absolute -inset-0.5 bg-gradient-to-r from-green-600 to-emerald-600 rounded-lg opacity-30 blur" />
+            <div className="relative bg-black/60 border border-white/10 rounded-lg p-6">
+              <div className="flex items-start justify-between">
+                <div>
+                  <p className="text-zinc-400 text-sm mb-2">Total Earnings</p>
+                  <p className="text-3xl font-bold text-green-400">$0.00</p>
+                  <p className="text-xs text-zinc-500 mt-2">Earnings tracking coming soon</p>
+                </div>
+                <DollarSign className="w-8 h-8 text-green-400" />
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Stats Card */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="relative"
+            data-testid="card-stats"
+          >
+            <div className="absolute -inset-0.5 bg-gradient-to-r from-blue-600 to-cyan-600 rounded-lg opacity-30 blur" />
+            <div className="relative bg-black/60 border border-white/10 rounded-lg p-6">
+              <div className="flex items-start justify-between">
+                <div>
+                  <p className="text-zinc-400 text-sm mb-2">Member Since</p>
+                  <p className="text-lg font-bold text-white">{new Date(user.createdAt).toLocaleDateString()}</p>
+                  <p className="text-xs text-zinc-500 mt-2">Active account</p>
+                </div>
+                <BarChart3 className="w-8 h-8 text-blue-400" />
+              </div>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Associate ID Section */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3 }}
+          className="relative mb-12"
+          data-testid="section-associate-id"
+        >
+          <div className="absolute -inset-0.5 bg-gradient-to-r from-orange-600 to-red-600 rounded-lg opacity-20 blur" />
+          <div className="relative bg-black/60 border border-white/10 rounded-lg p-8">
+            <div className="flex items-start justify-between mb-6">
+              <div>
+                <h3 className="text-2xl font-bold text-white flex items-center gap-2 mb-2">
+                  <Link2 className="w-5 h-5" />
+                  Your Amazon Associate ID
+                </h3>
+                <p className="text-zinc-400">This ID is used in all affiliate links on your products</p>
+              </div>
+              {user.subscriptionTier !== "free" && (
+                <Badge className="bg-blue-600/20 text-blue-400">Custom ID</Badge>
+              )}
+            </div>
+
+            {!showIdForm ? (
+              <div>
+                <div className="bg-black/40 border border-white/5 rounded-lg p-4 mb-4">
+                  <p className="text-white font-mono text-lg">{associateId}</p>
+                </div>
+                {user.subscriptionTier !== "free" && (
+                  <Button
+                    onClick={() => setShowIdForm(true)}
+                    className="bg-purple-600 hover:bg-purple-700"
+                    data-testid="button-edit-id"
+                  >
+                    <Settings className="w-4 h-4 mr-2" />
+                    Edit Associate ID
+                  </Button>
+                )}
+                {user.subscriptionTier === "free" && (
+                  <p className="text-sm text-yellow-600">Upgrade to Pro or Premium to use your custom Associate ID</p>
+                )}
+              </div>
+            ) : (
+              <div className="space-y-4">
+                <input
+                  type="text"
+                  value={associateId}
+                  onChange={(e) => setAssociateId(e.target.value)}
+                  className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white"
+                  placeholder="your-associate-id-12"
+                  data-testid="input-associate-id"
+                />
+                <div className="flex gap-2">
+                  <Button
+                    onClick={handleUpdateAssociateId}
+                    className="flex-1 bg-green-600 hover:bg-green-700"
+                    data-testid="button-save-id"
+                  >
+                    Save Changes
+                  </Button>
+                  <Button
+                    onClick={() => setShowIdForm(false)}
+                    variant="outline"
+                    className="flex-1 border-white/20 text-white hover:bg-white/5"
+                    data-testid="button-cancel-id"
+                  >
+                    Cancel
+                  </Button>
+                </div>
+              </div>
+            )}
+          </div>
+        </motion.div>
+
+        <div className="p-6 bg-blue-900/10 border border-blue-600/20 rounded-lg">
+          <p className="text-blue-300">
+            <strong>Coming Soon:</strong> Full analytics dashboard with conversion tracking, earnings reports, and traffic insights.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
