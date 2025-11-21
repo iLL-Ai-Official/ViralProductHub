@@ -187,6 +187,44 @@ export default function Blog() {
             />
           </div>
 
+          {/* Featured Products Section */}
+          {blog.featuredProducts && (
+            <div className="border-t border-t-white/10 pt-12 mb-12">
+              <h3 className="text-2xl font-bold text-white mb-8">Featured Products in This Guide</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {(() => {
+                  try {
+                    const products = JSON.parse(blog.featuredProducts);
+                    return products.map((product: any) => (
+                      <motion.div
+                        key={product.id}
+                        initial={{ opacity: 0, y: 10 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        className="group relative"
+                      >
+                        <div className="absolute -inset-0.5 bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg opacity-30 group-hover:opacity-60 blur transition duration-300" />
+                        <div className="relative bg-black/60 border border-white/10 rounded-lg p-6 flex flex-col h-full hover:border-purple-600/50 transition">
+                          <h4 className="font-bold text-white mb-2 text-lg">{product.name}</h4>
+                          <p className="text-sm text-zinc-400 mb-4 flex-1">{product.specs}</p>
+                          <Button
+                            onClick={() => window.open(product.link, "_blank")}
+                            className="w-full bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-500 hover:to-purple-600 text-white font-bold rounded-lg py-2"
+                            data-testid={`button-product-${product.id}`}
+                          >
+                            Buy on Amazon →
+                          </Button>
+                        </div>
+                      </motion.div>
+                    ));
+                  } catch (e) {
+                    return null;
+                  }
+                })()}
+              </div>
+            </div>
+          )}
+
           {/* Social Share Section */}
           <div className="border-t border-t-white/10 pt-12">
             <h3 className="text-xl font-bold text-white mb-6">Share this article</h3>

@@ -28,6 +28,7 @@ export const blogs = pgTable("blogs", {
   readTime: text("read_time").notNull(),
   date: text("date").notNull(),
   image: text("image").notNull(),
+  featuredProducts: text("featured_products").notNull().default("[]"), // JSON array of product recommendations
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 

@@ -108,27 +108,49 @@ Make it the most viral, addictive video concept ever. Include all specs in the p
   };
 }
 
-const BLOG_TOPICS = [
-  { slug: "why-creators-obsessed-299-drone", title: "Why Creators Are Obsessed With This $299 Drone", category: "GADGETS", excerpt: "The ultimate vlogging companion that's changing how creators capture content. Here's why it went viral.", date: "Nov 19, 2024", readTime: "5 min" },
-  { slug: "ai-powered-lighting-professional-budget", title: "AI-Powered Lighting Setup: Professional Content on Budget", category: "TECH", excerpt: "We tested the latest AI lights and the results are insane. Content creators are abandoning traditional setups.", date: "Nov 18, 2024", readTime: "8 min" },
-  { slug: "mechanical-keyboard-tiktok-trend", title: "The Mechanical Keyboard Trend That's Exploding on TikTok", category: "VIRAL", excerpt: "RGB keyboards are everywhere. But is the hype justified? We breakdown the best options for streamers.", date: "Nov 17, 2024", readTime: "6 min" },
-  { slug: "sony-vs-apple-headphone-showdown", title: "Sony vs Apple: Headphone Showdown 2024", category: "REVIEWS", excerpt: "Which flagship noise-canceling headphones reign supreme? Our detailed comparison and winner announcement.", date: "Nov 16, 2024", readTime: "7 min" },
-  { slug: "thermal-camera-revealed-home-problems", title: "This Thermal Camera Revealed My Home's Hidden Problems", category: "GADGETS", excerpt: "Thermal imaging isn't just for infrared enthusiasts anymore. See what changed in my home setup.", date: "Nov 15, 2024", readTime: "5 min" },
-  { slug: "gaming-setup-2024-console-comparison", title: "Gaming Setup 2024: The Ultimate Creator Console Comparison", category: "GAMING", excerpt: "PlayStation 5 vs Xbox Series X: Which console wins for streaming? Full specs and performance breakdown.", date: "Nov 14, 2024", readTime: "9 min" },
-  { slug: "ring-lights-creators-under-150", title: "Best Ring Lights for Content Creators Under $150", category: "TECH", excerpt: "Professional ring lighting doesn't have to break the bank. We tested 10 options and ranked them.", date: "Nov 13, 2024", readTime: "6 min" },
-  { slug: "ai-desk-lamp-circadian-rhythm", title: "The AI Desk Lamp That Adapts to Your Circadian Rhythm", category: "INNOVATION", excerpt: "Sleep better with smart lighting tech. Here's how this lamp uses AI to optimize your health.", date: "Nov 12, 2024", readTime: "5 min" },
+interface BlogTopic {
+  slug: string;
+  title: string;
+  category: string;
+  excerpt: string;
+  date: string;
+  readTime: string;
+  productIds: number[]; // Product IDs to recommend in the blog
+  isHowTo?: boolean;
+}
+
+const BLOG_TOPICS: BlogTopic[] = [
+  { slug: "how-to-build-home-music-studio", title: "How to Build a Home Music Studio: Complete Beginner's Guide", category: "HOWTO", excerpt: "Step-by-step guide to setting up a professional music studio at home. We'll cover everything from microphones to mixing gear.", date: "Nov 21, 2024", readTime: "12 min", productIds: [13, 17, 20, 29, 33, 35], isHowTo: true },
+  { slug: "home-studio-audio-setup-guide", title: "Home Studio Audio Setup: Microphones, Monitors & Acoustics", category: "HOWTO", excerpt: "Complete audio guide for home studios. Learn about condenser mics, pop filters, XLR cables, and professional audio interfaces.", date: "Nov 20, 2024", readTime: "10 min", productIds: [13, 29, 33, 35, 17, 20], isHowTo: true },
+  { slug: "podcast-studio-setup-budget-guide", title: "Podcast Studio Setup on a Budget: Professional Results Without Breaking Bank", category: "HOWTO", excerpt: "Create a podcasting studio with minimal budget. Essential gear recommendations and setup tips from industry experts.", date: "Nov 19, 2024", readTime: "9 min", productIds: [13, 17, 29, 33, 18], isHowTo: true },
+  { slug: "streaming-setup-2024-complete-guide", title: "Streaming Setup 2024: Complete Step-by-Step Guide for Beginners", category: "HOWTO", excerpt: "Everything you need to start streaming on Twitch or YouTube. Hardware, software, and tips from professional streamers.", date: "Nov 18, 2024", readTime: "11 min", productIds: [16, 13, 14, 23, 28, 18], isHowTo: true },
+  { slug: "gaming-room-setup-rgb-guide", title: "Gaming Room Setup: RGB Lighting & Ergonomic Guide", category: "HOWTO", excerpt: "Transform your gaming space. Complete setup guide with RGB lighting, gaming chair, peripherals, and optimal desk layout.", date: "Nov 17, 2024", readTime: "10 min", productIds: [27, 32, 21, 12, 56], isHowTo: true },
+  { slug: "content-creator-desk-complete-guide", title: "Content Creator Desk Setup: Tools, Lighting & Layout Guide", category: "HOWTO", excerpt: "Build the perfect creator desk. Includes lighting, microphone setup, monitor layout, and essential accessories.", date: "Nov 16, 2024", readTime: "10 min", productIds: [14, 13, 23, 24, 30, 28], isHowTo: true },
+  { slug: "why-creators-obsessed-299-drone", title: "Why Creators Are Obsessed With This $299 Drone", category: "GADGETS", excerpt: "The ultimate vlogging companion that's changing how creators capture content. Here's why it went viral.", date: "Nov 15, 2024", readTime: "5 min", productIds: [26] },
+  { slug: "ai-powered-lighting-professional-budget", title: "AI-Powered Lighting Setup: Professional Content on Budget", category: "TECH", excerpt: "We tested the latest AI lights and the results are insane. Content creators are abandoning traditional" , date: "Nov 14, 2024", readTime: "8 min", productIds: [14, 24, 23] },
 ];
 
-export async function generateBlogPost(topic: typeof BLOG_TOPICS[0]): Promise<{ title: string; category: string; excerpt: string; content: string; date: string; readTime: string; slug: string; image: string }> {
+export async function generateBlogPost(topic: BlogTopic): Promise<{ title: string; category: string; excerpt: string; content: string; date: string; readTime: string; slug: string; image: string; featuredProducts: string }> {
+  // Get product details for recommendations
+  const productDetails = topic.productIds
+    .map(id => PRODUCTS.find(p => p.id === id))
+    .filter(p => p !== undefined)
+    .map(p => `- ${p!.name}: ${p!.specs}`)
+    .join("\n");
+
+  const isHowTo = topic.isHowTo ? "This is a HOW-TO/GUIDE article. Include specific steps and recommendations." : "";
+
   const completion = await groq.chat.completions.create({
     model: "llama-3.3-70b-versatile",
-    max_tokens: 2000,
+    max_tokens: 2500,
     messages: [
       {
         role: "system",
-        content: `You are an expert tech blogger writing engaging, informative articles for a tech product review site. Write a detailed, well-structured blog post about the given topic. Include real information, actual benefits, and honest takes. Make it engaging and shareable but always truthful.
+        content: `You are an expert tech blogger writing engaging, informative articles for a tech product review site. Write a detailed, well-structured blog post that naturally incorporates the recommended products throughout the content. Include real information, actual benefits, and honest takes. Make it engaging and shareable but always truthful.
 
-Format your response as a single cohesive blog post with multiple paragraphs. Use clear section breaks with simple headers when appropriate. Write in a conversational, engaging tone that appeals to tech enthusiasts and content creators.`,
+Format your response as a single cohesive blog post with multiple paragraphs. Use clear section breaks with simple headers when appropriate. Write in a conversational, engaging tone that appeals to tech enthusiasts and content creators.
+
+IMPORTANT: Throughout the article, mention the recommended products naturally in context. For example, if discussing audio setup, mention the specific microphone models and equipment.`,
       },
       {
         role: "user",
@@ -136,16 +158,32 @@ Format your response as a single cohesive blog post with multiple paragraphs. Us
 
 Category: ${topic.category}
 Brief outline: ${topic.excerpt}
+${isHowTo}
 
-Write a comprehensive 800-1200 word blog post that covers the topic in depth. Make it informative, engaging, and shareable.`,
+Recommended products to feature in this article:
+${productDetails}
+
+Write a comprehensive 1000-1400 word blog post that covers the topic in depth, naturally recommending the featured products where relevant. Make it informative, engaging, and shareable. IMPORTANT: Make sure to mention the products by name throughout the article in relevant sections.`,
       },
     ],
   });
 
   const content = completion.choices[0]?.message?.content || "";
-  
-  // Use placeholder image path - will be generated separately
   const image = `/blog-images/${topic.slug}.png`;
+
+  // Create featured products array with links
+  const featuredProducts = topic.productIds
+    .map(id => {
+      const product = PRODUCTS.find(p => p.id === id);
+      if (!product) return null;
+      return {
+        id: product.id,
+        name: product.name,
+        specs: product.specs,
+        link: `https://www.amazon.com/s?k=${encodeURIComponent(product.name)}&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl`,
+      };
+    })
+    .filter(p => p !== null);
 
   return {
     title: topic.title,
@@ -156,6 +194,7 @@ Write a comprehensive 800-1200 word blog post that covers the topic in depth. Ma
     readTime: topic.readTime,
     slug: topic.slug,
     image: image,
+    featuredProducts: JSON.stringify(featuredProducts),
   };
 }
 

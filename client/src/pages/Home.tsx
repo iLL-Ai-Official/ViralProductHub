@@ -552,6 +552,7 @@ export default function Home() {
                 viewport={{ once: true }}
                 transition={{ delay: (index % 8) * 0.05 }}
                 className="group relative cursor-pointer"
+                onClick={() => setLocation(`/blog/${post.slug || post.id}`)}
                 data-testid={`card-blog-${post.id}`}
               >
                 <div className="absolute -inset-0.5 bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg opacity-20 group-hover:opacity-40 blur transition duration-300" />
