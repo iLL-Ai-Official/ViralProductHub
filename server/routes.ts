@@ -1,10 +1,120 @@
-import type { Express } from "express";
+import type { Express, Request, Response, NextFunction } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { generateSora2Prompt, getProductList, generateBlogPost, getBlogTopics } from "./groq-service";
 import { insertPromptSchema, insertBlogSchema } from "@shared/schema";
+import bcrypt from "bcrypt";
+
+declare global {
+  namespace Express {
+    interface Request {
+      userId?: string;
+    }
+  }
+}
+
+const authMiddleware = async (req: Request, res: Response, next: NextFunction) => {
+  const userId = req.session?.userId;
+  if (!userId) {
+    return res.status(401).json({ message: "Not authenticated" });
+  }
+  req.userId = userId;
+  next();
+};
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Auth: Signup
+  app.post("/api/auth/signup", async (req, res) => {
+    try {
+      const { username, password, email } = req.body;
+      
+      if (!username || !password) {
+        return res.status(400).json({ message: "Username and password required" });
+      }
+
+      const existing = await storage.getUserByUsername(username);
+      if (existing) {
+        return res.status(400).json({ message: "Username already taken" });
+      }
+
+      const hashedPassword = await bcrypt.hash(password, 10);
+      const user = await storage.createUser({
+        username,
+        password: hashedPassword,
+        email: email || undefined,
+      });
+
+      req.session!.userId = user.id;
+      res.json({ success: true, message: "Account created" });
+    } catch (error) {
+      res.status(500).json({ message: "Signup failed" });
+    }
+  });
+
+  // Auth: Login
+  app.post("/api/auth/login", async (req, res) => {
+    try {
+      const { username, password } = req.body;
+
+      const user = await storage.getUserByUsername(username);
+      if (!user) {
+        return res.status(401).json({ message: "Invalid credentials" });
+      }
+
+      const valid = await bcrypt.compare(password, user.password);
+      if (!valid) {
+        return res.status(401).json({ message: "Invalid credentials" });
+      }
+
+      req.session!.userId = user.id;
+      res.json({ success: true, message: "Logged in" });
+    } catch (error) {
+      res.status(500).json({ message: "Login failed" });
+    }
+  });
+
+  // Auth: Get current user
+  app.get("/api/auth/me", authMiddleware, async (req, res) => {
+    try {
+      const user = await storage.getUser(req.userId!);
+      if (!user) {
+        return res.status(404).json({ message: "User not found" });
+      }
+      res.json({
+        id: user.id,
+        username: user.username,
+        email: user.email,
+        amazonAssociateId: user.amazonAssociateId,
+        subscriptionTier: user.subscriptionTier,
+        createdAt: user.createdAt,
+      });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch user" });
+    }
+  });
+
+  // Auth: Update Associate ID
+  app.post("/api/auth/update-associate-id", authMiddleware, async (req, res) => {
+    try {
+      const { amazonAssociateId } = req.body;
+      if (!amazonAssociateId) {
+        return res.status(400).json({ message: "Associate ID required" });
+      }
+
+      await storage.updateUser(req.userId!, { amazonAssociateId });
+      res.json({ success: true, message: "Associate ID updated" });
+    } catch (error) {
+      res.status(500).json({ message: "Update failed" });
+    }
+  });
+
+  // Auth: Logout
+  app.post("/api/auth/logout", (req, res) => {
+    req.session!.destroy((err) => {
+      if (err) return res.status(500).json({ message: "Logout failed" });
+      res.json({ success: true, message: "Logged out" });
+    });
+  });
   // Generate Sora 2 prompt for a random product
   app.post("/api/generate-prompt", async (req, res) => {
     try {
