@@ -17,18 +17,10 @@ const PRODUCTS = [
   { id: 10, name: "AR Smart Glasses", specs: "Holographic display, gesture control, 8-hour battery, 1080p resolution" },
 ];
 
-export async function generateSora2Prompt(productId?: number): Promise<{ product: string; specs: string; prompt: string }> {
-  const product = productId 
-    ? PRODUCTS.find(p => p.id === productId) || PRODUCTS[Math.floor(Math.random() * PRODUCTS.length)]
-    : PRODUCTS[Math.floor(Math.random() * PRODUCTS.length)];
+type ToneModifier = "normal" | "craziness" | "virality" | "humor";
 
-  const completion = await groq.chat.completions.create({
-    model: "llama-3.3-70b-versatile",
-    max_tokens: 500,
-    messages: [
-      {
-        role: "system",
-        content: `You are a creative director for viral AI-generated videos using Sora 2. Create INSANELY VIRAL, over-the-top video prompts that would make people stop scrolling. 
+function buildSystemPrompt(tone: ToneModifier): string {
+  const basePrompt = `You are a creative director for viral AI-generated videos using Sora 2. Create INSANELY VIRAL, over-the-top video prompts that would make people stop scrolling. 
 
 Be WILD and CREATIVE:
 - Include cinematic camera movements
@@ -40,7 +32,54 @@ Be WILD and CREATIVE:
 - Make it humorous or absurd when appropriate
 - Always include the full product specs in the description
 
-Return ONLY the video prompt, nothing else. Make it vivid and detailed enough for Sora 2 to render an incredible video.`,
+Return ONLY the video prompt, nothing else. Make it vivid and detailed enough for Sora 2 to render an incredible video.`;
+
+  const toneModifiers: Record<ToneModifier, string> = {
+    normal: basePrompt,
+    craziness: basePrompt + `
+
+AMPLIFIED FOR MAXIMUM CRAZINESS:
+- Make it completely UNHINGED and over-the-top
+- Include absurd, impossible scenarios
+- Add chaotic energy with unpredictable moments
+- Include surreal, mind-bending visuals
+- Go completely wild with the concept - ignore realistic constraints
+- Make it so crazy people will share it just to see the madness`,
+    virality: basePrompt + `
+
+AMPLIFIED FOR MAXIMUM VIRALITY:
+- Focus on moments that make people want to share and comment
+- Include shocking plot twists and reveals
+- Add suspenseful builds that make people keep watching
+- Include trending elements and cultural references
+- Make every second count - short, punchy, memorable moments
+- Create "jaw-drop" moments that generate engagement`,
+    humor: basePrompt + `
+
+AMPLIFIED FOR MAXIMUM HUMOR:
+- Make it funny and comedic
+- Include absurd visual gags and wordplay
+- Add satirical takes on the product
+- Include unexpected comedic timing and punchlines
+- Make people laugh out loud with the concept
+- Use exaggeration and irony to create comedy`,
+  };
+
+  return toneModifiers[tone];
+}
+
+export async function generateSora2Prompt(productId?: number, tone: ToneModifier = "normal"): Promise<{ product: string; specs: string; prompt: string }> {
+  const product = productId 
+    ? PRODUCTS.find(p => p.id === productId) || PRODUCTS[Math.floor(Math.random() * PRODUCTS.length)]
+    : PRODUCTS[Math.floor(Math.random() * PRODUCTS.length)];
+
+  const completion = await groq.chat.completions.create({
+    model: "llama-3.3-70b-versatile",
+    max_tokens: 500,
+    messages: [
+      {
+        role: "system",
+        content: buildSystemPrompt(tone),
       },
       {
         role: "user",

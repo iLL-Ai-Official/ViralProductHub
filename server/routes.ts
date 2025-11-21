@@ -8,8 +8,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Generate Sora 2 prompt for a random product
   app.post("/api/generate-prompt", async (req, res) => {
     try {
-      const { productId } = req.body;
-      const result = await generateSora2Prompt(productId);
+      const { productId, tone } = req.body;
+      const result = await generateSora2Prompt(productId, tone || "normal");
       
       // Save to storage
       const prompt = await storage.createPrompt({

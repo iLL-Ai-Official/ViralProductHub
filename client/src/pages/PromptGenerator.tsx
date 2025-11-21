@@ -17,13 +17,14 @@ export default function PromptGenerator() {
   const [selectedPrompt, setSelectedPrompt] = useState<GeneratedPrompt | null>(null);
   const [copied, setCopied] = useState(false);
   const [searchInput, setSearchInput] = useState("");
+  const [currentProductId, setCurrentProductId] = useState<number | undefined>(undefined);
 
   const generateMutation = useMutation({
-    mutationFn: async (productId?: number) => {
+    mutationFn: async ({ productId, tone = "normal" }: { productId?: number; tone?: string }) => {
       const response = await fetch("/api/generate-prompt", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ productId }),
+        body: JSON.stringify({ productId, tone }),
       });
       const data = await response.json();
       return data.data;
@@ -64,16 +65,22 @@ export default function PromptGenerator() {
     
     const productId = parseInt(searchInput);
     if (!isNaN(productId)) {
-      generateMutation.mutate(productId);
+      setCurrentProductId(productId);
+      generateMutation.mutate({ productId });
     } else {
       const foundProduct = products?.find((p: any) => 
         p.name.toLowerCase().includes(searchInput.toLowerCase())
       );
       if (foundProduct) {
-        generateMutation.mutate(foundProduct.id);
+        setCurrentProductId(foundProduct.id);
+        generateMutation.mutate({ productId: foundProduct.id });
         setSearchInput("");
       }
     }
+  };
+
+  const regenerateWithTone = (tone: "craziness" | "virality" | "humor") => {
+    generateMutation.mutate({ productId: currentProductId, tone });
   };
 
   const filteredProducts = products?.filter((p: any) =>
@@ -158,7 +165,10 @@ export default function PromptGenerator() {
                 <p className="text-sm text-zinc-400">Or choose from popular products:</p>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                   <Button
-                    onClick={() => generateMutation.mutate(undefined)}
+                    onClick={() => {
+                      setCurrentProductId(undefined);
+                      generateMutation.mutate({ productId: undefined });
+                    }}
                     className="bg-primary hover:bg-primary/90 text-white"
                     disabled={generateMutation.isPending}
                     data-testid="button-random"
@@ -178,7 +188,10 @@ export default function PromptGenerator() {
                   {products?.slice(0, 5).map((product: any) => (
                     <Button
                       key={product.id}
-                      onClick={() => generateMutation.mutate(product.id)}
+                      onClick={() => {
+                        setCurrentProductId(product.id);
+                        generateMutation.mutate({ productId: product.id });
+                      }}
                       variant="outline"
                       className="text-sm border-white/20 hover:bg-white/10"
                       disabled={generateMutation.isPending}
@@ -228,10 +241,42 @@ export default function PromptGenerator() {
                     </div>
                   </div>
 
+                  {/* Tone Modifier Buttons */}
+                  <div className="space-y-2">
+                    <p className="text-sm text-zinc-400">Adjust the vibe:</p>
+                    <div className="grid grid-cols-3 gap-2">
+                      <Button
+                        onClick={() => regenerateWithTone("craziness")}
+                        className="bg-orange-900/30 hover:bg-orange-900/50 border border-orange-500/30 text-orange-300 text-sm"
+                        disabled={generateMutation.isPending}
+                        data-testid="button-tone-craziness"
+                      >
+                        🎢 Craziness
+                      </Button>
+                      <Button
+                        onClick={() => regenerateWithTone("virality")}
+                        className="bg-rose-900/30 hover:bg-rose-900/50 border border-rose-500/30 text-rose-300 text-sm"
+                        disabled={generateMutation.isPending}
+                        data-testid="button-tone-virality"
+                      >
+                        🚀 Virality
+                      </Button>
+                      <Button
+                        onClick={() => regenerateWithTone("humor")}
+                        className="bg-yellow-900/30 hover:bg-yellow-900/50 border border-yellow-500/30 text-yellow-300 text-sm"
+                        disabled={generateMutation.isPending}
+                        data-testid="button-tone-humor"
+                      >
+                        😂 Humor
+                      </Button>
+                    </div>
+                  </div>
+
                   {/* Copy Button */}
                   <Button
                     onClick={() => copyToClipboard(selectedPrompt.videoPrompt)}
                     className="w-full bg-white/10 hover:bg-white/20 border border-white/20"
+                    data-testid="button-copy-prompt"
                   >
                     <Copy className="w-4 h-4 mr-2" />
                     {copied ? "Copied!" : "Copy Prompt"}
