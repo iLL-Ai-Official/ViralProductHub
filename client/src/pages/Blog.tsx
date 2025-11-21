@@ -15,6 +15,7 @@ interface BlogPost {
   date: string;
   readTime: string;
   image: string;
+  featuredProducts: string;
 }
 
 export default function Blog() {
