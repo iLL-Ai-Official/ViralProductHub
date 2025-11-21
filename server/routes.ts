@@ -9,9 +9,8 @@ import Stripe from "stripe";
 
 declare global {
   namespace Express {
-    interface Request {
+    interface SessionData {
       userId?: string;
-      session?: Session & { userId?: string };
     }
   }
 }
