@@ -48,7 +48,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get prompt history
   app.get("/api/prompts", async (req, res) => {
     try {
-      const limit = req.query.limit ? parseInt(req.query.limit as string) : 50;
+      const requestedLimit = req.query.limit ? parseInt(req.query.limit as string) : 50;
+      const limit = Math.min(Math.max(1, requestedLimit), 100);
       const prompts = await storage.listPrompts(limit);
       res.json({
         success: true,

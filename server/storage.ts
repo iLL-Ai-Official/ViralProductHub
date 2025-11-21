@@ -44,11 +44,12 @@ export class DatabaseStorage implements IStorage {
   }
 
   async listPrompts(limit: number = 50): Promise<Prompt[]> {
+    const safeLimit = Math.min(Math.max(1, limit), 100);
     return await db
       .select()
       .from(prompts)
       .orderBy(desc(prompts.createdAt))
-      .limit(limit);
+      .limit(safeLimit);
   }
 }
 
