@@ -1,4 +1,4 @@
-import { users, prompts, type User, type InsertUser, type Prompt, type InsertPrompt } from "@shared/schema";
+import { users, prompts, blogs, type User, type InsertUser, type Prompt, type InsertPrompt, type Blog, type InsertBlog } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc } from "drizzle-orm";
 
@@ -9,6 +9,9 @@ export interface IStorage {
   createPrompt(prompt: InsertPrompt): Promise<Prompt>;
   getPrompt(id: string): Promise<Prompt | undefined>;
   listPrompts(limit?: number): Promise<Prompt[]>;
+  createBlog(blog: InsertBlog): Promise<Blog>;
+  getBlog(slug: string): Promise<Blog | undefined>;
+  listBlogs(limit?: number): Promise<Blog[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -49,6 +52,28 @@ export class DatabaseStorage implements IStorage {
       .select()
       .from(prompts)
       .orderBy(desc(prompts.createdAt))
+      .limit(safeLimit);
+  }
+
+  async createBlog(insertBlog: InsertBlog): Promise<Blog> {
+    const [blog] = await db
+      .insert(blogs)
+      .values(insertBlog)
+      .returning();
+    return blog;
+  }
+
+  async getBlog(slug: string): Promise<Blog | undefined> {
+    const [blog] = await db.select().from(blogs).where(eq(blogs.slug, slug));
+    return blog || undefined;
+  }
+
+  async listBlogs(limit: number = 50): Promise<Blog[]> {
+    const safeLimit = Math.min(Math.max(1, limit), 100);
+    return await db
+      .select()
+      .from(blogs)
+      .orderBy(desc(blogs.createdAt))
       .limit(safeLimit);
   }
 }

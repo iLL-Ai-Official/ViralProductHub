@@ -119,7 +119,7 @@ const BLOG_TOPICS = [
   { slug: "ai-desk-lamp-circadian-rhythm", title: "The AI Desk Lamp That Adapts to Your Circadian Rhythm", category: "INNOVATION", excerpt: "Sleep better with smart lighting tech. Here's how this lamp uses AI to optimize your health.", date: "Nov 12, 2024", readTime: "5 min" },
 ];
 
-export async function generateBlogPost(topic: typeof BLOG_TOPICS[0]): Promise<{ title: string; category: string; excerpt: string; content: string; date: string; readTime: string; slug: string }> {
+export async function generateBlogPost(topic: typeof BLOG_TOPICS[0]): Promise<{ title: string; category: string; excerpt: string; content: string; date: string; readTime: string; slug: string; image: string }> {
   const completion = await groq.chat.completions.create({
     model: "llama-3.3-70b-versatile",
     max_tokens: 2000,
@@ -143,6 +143,9 @@ Write a comprehensive 800-1200 word blog post that covers the topic in depth. Ma
   });
 
   const content = completion.choices[0]?.message?.content || "";
+  
+  // Use placeholder image path - will be generated separately
+  const image = `/blog-images/${topic.slug}.png`;
 
   return {
     title: topic.title,
@@ -152,6 +155,7 @@ Write a comprehensive 800-1200 word blog post that covers the topic in depth. Ma
     date: topic.date,
     readTime: topic.readTime,
     slug: topic.slug,
+    image: image,
   };
 }
 

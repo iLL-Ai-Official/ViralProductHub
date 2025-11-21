@@ -27,6 +27,7 @@ export const blogs = pgTable("blogs", {
   content: text("content").notNull(),
   readTime: text("read_time").notNull(),
   date: text("date").notNull(),
+  image: text("image").notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 

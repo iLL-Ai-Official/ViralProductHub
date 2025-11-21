@@ -1,8 +1,8 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { generateSora2Prompt, getProductList } from "./groq-service";
-import { insertPromptSchema } from "@shared/schema";
+import { generateSora2Prompt, getProductList, generateBlogPost, getBlogTopics } from "./groq-service";
+import { insertPromptSchema, insertBlogSchema } from "@shared/schema";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Generate Sora 2 prompt for a random product
@@ -81,6 +81,46 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({
         success: false,
         error: "Failed to fetch prompt",
+      });
+    }
+  });
+
+  // Get all blogs
+  app.get("/api/blogs", async (req, res) => {
+    try {
+      const requestedLimit = req.query.limit ? parseInt(req.query.limit as string) : 50;
+      const limit = Math.min(Math.max(1, requestedLimit), 100);
+      const blogList = await storage.listBlogs(limit);
+      res.json({
+        success: true,
+        data: blogList,
+      });
+    } catch (error) {
+      res.status(500).json({
+        success: false,
+        error: "Failed to fetch blogs",
+      });
+    }
+  });
+
+  // Get specific blog by slug
+  app.get("/api/blogs/:slug", async (req, res) => {
+    try {
+      const blog = await storage.getBlog(req.params.slug);
+      if (!blog) {
+        return res.status(404).json({
+          success: false,
+          error: "Blog not found",
+        });
+      }
+      res.json({
+        success: true,
+        data: blog,
+      });
+    } catch (error) {
+      res.status(500).json({
+        success: false,
+        error: "Failed to fetch blog",
       });
     }
   });

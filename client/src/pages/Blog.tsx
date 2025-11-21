@@ -1,0 +1,239 @@
+import { useEffect, useState } from "react";
+import { useRoute, useLocation } from "wouter";
+import { motion } from "framer-motion";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { ArrowLeft } from "lucide-react";
+
+interface BlogPost {
+  id: string;
+  slug: string;
+  title: string;
+  category: string;
+  excerpt: string;
+  content: string;
+  date: string;
+  readTime: string;
+  image: string;
+}
+
+export default function Blog() {
+  const [, params] = useRoute("/blog/:slug");
+  const [, setLocation] = useLocation();
+  const [blog, setBlog] = useState<BlogPost | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  const slug = params?.slug;
+
+  useEffect(() => {
+    if (!slug) return;
+
+    const fetchBlog = async () => {
+      try {
+        const response = await fetch(`/api/blogs/${slug}`);
+        if (!response.ok) throw new Error("Blog not found");
+        const data = await response.json();
+        setBlog(data.data);
+
+        // Update meta tags for social sharing
+        document.title = `${data.data.title} | The Best Stuff To Buy`;
+        updateMetaTags(data.data);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Failed to load blog");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchBlog();
+  }, [slug]);
+
+  const updateMetaTags = (post: BlogPost) => {
+    // Update Open Graph tags
+    let ogTitle = document.querySelector('meta[property="og:title"]');
+    if (!ogTitle) {
+      ogTitle = document.createElement("meta");
+      ogTitle.setAttribute("property", "og:title");
+      document.head.appendChild(ogTitle);
+    }
+    ogTitle.setAttribute("content", post.title);
+
+    let ogDescription = document.querySelector('meta[property="og:description"]');
+    if (!ogDescription) {
+      ogDescription = document.createElement("meta");
+      ogDescription.setAttribute("property", "og:description");
+      document.head.appendChild(ogDescription);
+    }
+    ogDescription.setAttribute("content", post.excerpt);
+
+    let ogImage = document.querySelector('meta[property="og:image"]');
+    if (!ogImage) {
+      ogImage = document.createElement("meta");
+      ogImage.setAttribute("property", "og:image");
+      document.head.appendChild(ogImage);
+    }
+    ogImage.setAttribute("content", window.location.origin + post.image);
+
+    // Update Twitter tags
+    let twitterTitle = document.querySelector('meta[name="twitter:title"]');
+    if (!twitterTitle) {
+      twitterTitle = document.createElement("meta");
+      twitterTitle.setAttribute("name", "twitter:title");
+      document.head.appendChild(twitterTitle);
+    }
+    twitterTitle.setAttribute("content", post.title);
+
+    let twitterDescription = document.querySelector('meta[name="twitter:description"]');
+    if (!twitterDescription) {
+      twitterDescription = document.createElement("meta");
+      twitterDescription.setAttribute("name", "twitter:description");
+      document.head.appendChild(twitterDescription);
+    }
+    twitterDescription.setAttribute("content", post.excerpt);
+
+    let twitterImage = document.querySelector('meta[name="twitter:image"]');
+    if (!twitterImage) {
+      twitterImage = document.createElement("meta");
+      twitterImage.setAttribute("name", "twitter:image");
+      document.head.appendChild(twitterImage);
+    }
+    twitterImage.setAttribute("content", window.location.origin + post.image);
+  };
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-black">
+        <div className="text-center">
+          <div className="w-12 h-12 border-4 border-purple-600 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+          <p className="text-zinc-400">Loading article...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (error || !blog) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center bg-black px-4">
+        <h1 className="text-4xl font-bold text-white mb-4">Article Not Found</h1>
+        <p className="text-zinc-400 mb-8">{error || "The article you're looking for doesn't exist."}</p>
+        <Button onClick={() => setLocation("/")} className="bg-purple-600 hover:bg-purple-700">
+          <ArrowLeft className="w-4 h-4 mr-2" />
+          Back to Home
+        </Button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-black">
+      {/* Header with back button */}
+      <div className="border-b border-white/5 sticky top-0 z-40 bg-black/80 backdrop-blur-xl">
+        <div className="container mx-auto px-4 py-4">
+          <Button
+            variant="ghost"
+            onClick={() => setLocation("/")}
+            className="text-zinc-400 hover:text-white"
+            data-testid="button-back-to-home"
+          >
+            <ArrowLeft className="w-4 h-4 mr-2" />
+            Back
+          </Button>
+        </div>
+      </div>
+
+      <article className="container mx-auto px-4 py-20 max-w-3xl">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+        >
+          {/* Meta Info */}
+          <div className="flex items-center gap-4 mb-6 text-sm text-zinc-400">
+            <Badge className="bg-purple-600/20 text-purple-400 border-purple-600/50">
+              {blog.category}
+            </Badge>
+            <span>{blog.date}</span>
+            <span>•</span>
+            <span>{blog.readTime} read</span>
+          </div>
+
+          {/* Title */}
+          <h1 className="text-5xl md:text-6xl font-bold font-[family-name:--font-display] text-white mb-8 leading-tight">
+            {blog.title}
+          </h1>
+
+          {/* Featured Image */}
+          <div className="mb-12 rounded-xl overflow-hidden border border-white/10">
+            <img
+              src={blog.image}
+              alt={blog.title}
+              className="w-full h-96 object-cover"
+              data-testid={`image-blog-featured-${blog.slug}`}
+            />
+          </div>
+
+          {/* Content */}
+          <div className="prose prose-invert max-w-none mb-12">
+            <div
+              className="text-zinc-300 leading-relaxed space-y-6 text-lg"
+              dangerouslySetInnerHTML={{
+                __html: blog.content
+                  .split("\n\n")
+                  .map((para) => `<p>${para}</p>`)
+                  .join(""),
+              }}
+              data-testid={`text-blog-content-${blog.slug}`}
+            />
+          </div>
+
+          {/* Social Share Section */}
+          <div className="border-t border-t-white/10 pt-12">
+            <h3 className="text-xl font-bold text-white mb-6">Share this article</h3>
+            <div className="flex gap-4 flex-wrap">
+              <Button
+                onClick={() => {
+                  const url = window.location.href;
+                  const text = `Check out: ${blog.title}`;
+                  window.open(
+                    `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`,
+                    "_blank"
+                  );
+                }}
+                className="bg-zinc-800 hover:bg-zinc-700 text-white"
+                data-testid="button-share-twitter"
+              >
+                Share on Twitter
+              </Button>
+              <Button
+                onClick={() => {
+                  const url = window.location.href;
+                  window.open(
+                    `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`,
+                    "_blank"
+                  );
+                }}
+                className="bg-zinc-800 hover:bg-zinc-700 text-white"
+                data-testid="button-share-facebook"
+              >
+                Share on Facebook
+              </Button>
+              <Button
+                onClick={() => {
+                  const url = window.location.href;
+                  navigator.clipboard.writeText(url).then(() => {
+                    alert("Link copied to clipboard!");
+                  });
+                }}
+                className="bg-purple-600 hover:bg-purple-700 text-white"
+                data-testid="button-copy-link"
+              >
+                Copy Link
+              </Button>
+            </div>
+          </div>
+        </motion.div>
+      </article>
+    </div>
+  );
+}
