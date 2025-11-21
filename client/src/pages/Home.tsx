@@ -3,7 +3,7 @@ import { ProductCard } from "@/components/ProductCard";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ChevronRight, Sparkles, Zap } from "lucide-react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 
 // Import all unique product images
 import heroBg from '@assets/generated_images/abstract_neon_ai_network_background.png';
@@ -273,6 +273,8 @@ const PRODUCTS = [
 ];
 
 export default function Home() {
+  const [, setLocation] = useLocation();
+  
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       {/* Navigation Overlay */}
