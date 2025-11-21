@@ -99,7 +99,15 @@ Make it the most viral, addictive video concept ever. Include all specs in the p
     ],
   });
 
-  const prompt = completion.choices[0]?.message?.content || "";
+  const basePrompt = completion.choices[0]?.message?.content || "";
+  
+  // Add disclaimer with perfect on-screen text
+  const disclaimer = `\n\n[IMPORTANT: Include these text overlays on screen with PERFECT SPELLING]:
+- At the bottom of the video: "⚠️ Disclaimer: This video contains AI-generated content created using Sora 2."
+- At the very end (final 2 seconds): "As an Amazon Associate I earn from qualifying purchases"
+- Ensure all text is clearly visible, properly spelled, and easy to read with professional formatting.`;
+  
+  const prompt = basePrompt + disclaimer;
 
   return {
     product: product.name,

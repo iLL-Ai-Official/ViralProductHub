@@ -57,6 +57,11 @@ import hotSwapKeyboard from '@assets/generated_images/hot-swap_rgb_keyboard.png'
 import wirelessCharger from '@assets/generated_images/multi-device_wireless_charger.png';
 import headphones from '@assets/generated_images/premium_noise_canceling_headphones.png';
 import securityCamera from '@assets/generated_images/smart_security_camera_4k.png';
+import compoundBow from '@assets/generated_images/compound_bow_archery_equipment.png';
+import arrowsBundle from '@assets/generated_images/archery_arrows_bundle_set.png';
+import bbGun from '@assets/generated_images/tactical_bb_gun_air_rifle.png';
+import superSoaker from '@assets/generated_images/super_soaker_water_blaster_gun.png';
+import nerfGun from '@assets/generated_images/nerf_foam_dart_blaster_gun.png';
 
 const BLOG_POSTS = [
   { id: 1, slug: "why-creators-obsessed-299-drone", title: "Why Creators Are Obsessed With This $299 Drone", category: "GADGETS", excerpt: "The ultimate vlogging companion that's changing how creators capture content. Here's why it went viral.", date: "Nov 19, 2024", readTime: "5 min" },
@@ -232,6 +237,11 @@ const PRODUCTS = [
   { id: 48, image: wirelessCharger, title: "Multi-Device Wireless Charger", price: "$49.99", rating: 4.5, reviews: 2567, description: "Fast wireless charging pad with multiple device positions.", isNew: false, amazonLink: "https://www.amazon.com/s?k=wireless+charger+multi&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
   { id: 49, image: headphones, title: "Premium Noise Canceling Headphones", price: "$349.99", originalPrice: "$449.99", rating: 4.8, reviews: 3456, description: "Over-ear headphones with premium noise cancellation technology.", isNew: true, amazonLink: "https://www.amazon.com/s?k=noise+canceling+headphones&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
   { id: 50, image: securityCamera, title: "Smart Security Camera 4K", price: "$199.99", rating: 4.7, reviews: 2345, description: "4K security camera with night vision and motion detection.", isNew: false, amazonLink: "https://www.amazon.com/s?k=security+camera+4k&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
+  { id: 51, image: compoundBow, title: "Professional Compound Bow", price: "$349.99", originalPrice: "$449.99", rating: 4.8, reviews: 1876, description: "Carbon fiber compound bow with precision alignment and 70lb draw power.", isNew: true, amazonLink: "https://www.amazon.com/s?k=compound+bow+archery&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
+  { id: 52, image: arrowsBundle, title: "Carbon Fiber Arrows Bundle", price: "$79.99", rating: 4.7, reviews: 1234, description: "Professional carbon fiber arrows with fletching, 12-pack with quiver.", isNew: false, amazonLink: "https://www.amazon.com/s?k=carbon+arrows+archery&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
+  { id: 53, image: bbGun, title: "Tactical Airsoft BB Gun", price: "$199.99", originalPrice: "$249.99", rating: 4.6, reviews: 987, description: "Military-spec airsoft rifle with scope mount, 400 FPS velocity.", isNew: true, amazonLink: "https://www.amazon.com/s?k=airsoft+bb+gun+rifle&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
+  { id: 54, image: superSoaker, title: "Super Soaker 3000 Pro", price: "$79.99", originalPrice: "$99.99", rating: 4.5, reviews: 2456, description: "High-capacity water blaster with 3-liter tank and rapid-fire pump action.", isNew: true, amazonLink: "https://www.amazon.com/s?k=super+soaker+water+gun&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
+  { id: 55, image: nerfGun, title: "Nerf Elite Blaster Series", price: "$49.99", rating: 4.4, reviews: 3421, description: "High-performance foam dart blaster with 85-foot range and 50-dart cartridge.", isNew: false, amazonLink: "https://www.amazon.com/s?k=nerf+gun+blaster&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
 ];
 
 export default function Home() {
