@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
-import { Copy, Zap } from "lucide-react";
+import { Copy, Zap, Search } from "lucide-react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 
 interface GeneratedPrompt {
@@ -16,6 +16,7 @@ interface GeneratedPrompt {
 export default function PromptGenerator() {
   const [selectedPrompt, setSelectedPrompt] = useState<GeneratedPrompt | null>(null);
   const [copied, setCopied] = useState(false);
+  const [searchInput, setSearchInput] = useState("");
 
   const generateMutation = useMutation({
     mutationFn: async (productId?: number) => {
@@ -57,6 +58,31 @@ export default function PromptGenerator() {
     setTimeout(() => setCopied(false), 2000);
   };
 
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!searchInput.trim()) return;
+    
+    const productId = parseInt(searchInput);
+    if (!isNaN(productId)) {
+      generateMutation.mutate(productId);
+    } else {
+      const foundProduct = products?.find((p: any) => 
+        p.name.toLowerCase().includes(searchInput.toLowerCase())
+      );
+      if (foundProduct) {
+        generateMutation.mutate(foundProduct.id);
+        setSearchInput("");
+      }
+    }
+  };
+
+  const filteredProducts = products?.filter((p: any) =>
+    searchInput.trim() === "" 
+      ? false 
+      : p.name.toLowerCase().includes(searchInput.toLowerCase()) ||
+        p.id.toString().includes(searchInput)
+  ) || [];
+
   return (
     <div className="min-h-screen bg-background text-foreground pt-20 pb-10">
       <div className="container mx-auto px-4 max-w-6xl">
@@ -84,35 +110,84 @@ export default function PromptGenerator() {
               className="glass-card rounded-xl p-6 space-y-4"
             >
               <h2 className="text-2xl font-bold">Choose a Product</h2>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                <Button
-                  onClick={() => generateMutation.mutate(undefined)}
-                  className="bg-primary hover:bg-primary/90 text-white"
-                  disabled={generateMutation.isPending}
-                >
-                  {generateMutation.isPending ? (
-                    <>
-                      <Spinner className="w-4 h-4 mr-2" />
-                      Generating...
-                    </>
-                  ) : (
-                    <>
-                      <Zap className="w-4 h-4 mr-2" />
-                      Random
-                    </>
-                  )}
-                </Button>
-                {products?.slice(0, 5).map((product: any) => (
+              
+              {/* Search Input */}
+              <form onSubmit={handleSearch} className="relative">
+                <div className="flex gap-2">
+                  <div className="flex-1 relative">
+                    <input
+                      type="text"
+                      placeholder="Search product name or enter ID..."
+                      value={searchInput}
+                      onChange={(e) => setSearchInput(e.target.value)}
+                      className="w-full bg-white/5 border border-white/20 rounded-lg px-4 py-3 text-white placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary/50"
+                      data-testid="input-product-search"
+                    />
+                    {filteredProducts.length > 0 && (
+                      <div className="absolute top-full left-0 right-0 mt-2 bg-black border border-white/20 rounded-lg overflow-hidden z-10 max-h-48 overflow-y-auto">
+                        {filteredProducts.slice(0, 8).map((product: any) => (
+                          <button
+                            key={product.id}
+                            type="button"
+                            onClick={() => {
+                              generateMutation.mutate(product.id);
+                              setSearchInput("");
+                            }}
+                            className="w-full text-left px-4 py-2 text-white hover:bg-white/10 border-b border-white/5 last:border-b-0 text-sm transition-colors"
+                          >
+                            <span className="font-semibold">{product.name}</span>
+                            <span className="text-xs text-zinc-500 ml-2">#{product.id}</span>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
                   <Button
-                    key={product.id}
-                    onClick={() => generateMutation.mutate(product.id)}
-                    variant="outline"
-                    className="text-sm border-white/20 hover:bg-white/10"
-                    disabled={generateMutation.isPending}
+                    type="submit"
+                    className="bg-primary hover:bg-primary/90 text-white"
+                    disabled={generateMutation.isPending || !searchInput.trim()}
+                    data-testid="button-search"
                   >
-                    {product.name.split(" ")[0]}
+                    <Search className="w-4 h-4" />
                   </Button>
-                ))}
+                </div>
+              </form>
+
+              {/* Quick Select Buttons */}
+              <div className="space-y-2">
+                <p className="text-sm text-zinc-400">Or choose from popular products:</p>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                  <Button
+                    onClick={() => generateMutation.mutate(undefined)}
+                    className="bg-primary hover:bg-primary/90 text-white"
+                    disabled={generateMutation.isPending}
+                    data-testid="button-random"
+                  >
+                    {generateMutation.isPending ? (
+                      <>
+                        <Spinner className="w-4 h-4 mr-2" />
+                        Generating...
+                      </>
+                    ) : (
+                      <>
+                        <Zap className="w-4 h-4 mr-2" />
+                        Random
+                      </>
+                    )}
+                  </Button>
+                  {products?.slice(0, 5).map((product: any) => (
+                    <Button
+                      key={product.id}
+                      onClick={() => generateMutation.mutate(product.id)}
+                      variant="outline"
+                      className="text-sm border-white/20 hover:bg-white/10"
+                      disabled={generateMutation.isPending}
+                      data-testid={`button-product-${product.id}`}
+                    >
+                      {product.name.split(" ")[0]}
+                    </Button>
+                  ))}
+                </div>
               </div>
             </motion.div>
 
