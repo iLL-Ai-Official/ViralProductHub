@@ -1,0 +1,197 @@
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Spinner } from "@/components/ui/spinner";
+import { Copy, Zap } from "lucide-react";
+import { useMutation, useQuery } from "@tanstack/react-query";
+
+interface GeneratedPrompt {
+  id: string;
+  productName: string;
+  productSpecs: string;
+  videoPrompt: string;
+}
+
+export default function PromptGenerator() {
+  const [selectedPrompt, setSelectedPrompt] = useState<GeneratedPrompt | null>(null);
+  const [copied, setCopied] = useState(false);
+
+  const generateMutation = useMutation({
+    mutationFn: async (productId?: number) => {
+      const response = await fetch("/api/generate-prompt", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ productId }),
+      });
+      const data = await response.json();
+      return data.data;
+    },
+    onSuccess: (data) => {
+      setSelectedPrompt(data);
+    },
+  });
+
+  const { data: products } = useQuery({
+    queryKey: ["products"],
+    queryFn: async () => {
+      const response = await fetch("/api/products");
+      const data = await response.json();
+      return data.data;
+    },
+  });
+
+  const { data: promptHistory } = useQuery({
+    queryKey: ["prompts"],
+    queryFn: async () => {
+      const response = await fetch("/api/prompts?limit=10");
+      const data = await response.json();
+      return data.data;
+    },
+  });
+
+  const copyToClipboard = (text: string) => {
+    navigator.clipboard.writeText(text);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  return (
+    <div className="min-h-screen bg-background text-foreground pt-20 pb-10">
+      <div className="container mx-auto px-4 max-w-6xl">
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="mb-12"
+        >
+          <h1 className="text-5xl font-bold font-[family-name:--font-display] mb-4">
+            <span className="text-primary">SORA 2</span> Prompt Generator
+          </h1>
+          <p className="text-xl text-zinc-400">
+            Generate insanely viral video prompts for our products using AI
+          </p>
+        </motion.div>
+
+        <div className="grid lg:grid-cols-3 gap-8">
+          {/* Main Generator */}
+          <div className="lg:col-span-2 space-y-6">
+            {/* Product Selector */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="glass-card rounded-xl p-6 space-y-4"
+            >
+              <h2 className="text-2xl font-bold">Choose a Product</h2>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                <Button
+                  onClick={() => generateMutation.mutate()}
+                  className="bg-primary hover:bg-primary/90 text-white"
+                  disabled={generateMutation.isPending}
+                >
+                  {generateMutation.isPending ? (
+                    <>
+                      <Spinner className="w-4 h-4 mr-2" />
+                      Generating...
+                    </>
+                  ) : (
+                    <>
+                      <Zap className="w-4 h-4 mr-2" />
+                      Random
+                    </>
+                  )}
+                </Button>
+                {products?.slice(0, 5).map((product: any) => (
+                  <Button
+                    key={product.id}
+                    onClick={() => generateMutation.mutate(product.id)}
+                    variant="outline"
+                    className="text-sm border-white/20 hover:bg-white/10"
+                    disabled={generateMutation.isPending}
+                  >
+                    {product.name.split(" ")[0]}
+                  </Button>
+                ))}
+              </div>
+            </motion.div>
+
+            {/* Generated Prompt Display */}
+            {selectedPrompt && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="glass-card rounded-xl p-6 space-y-4"
+              >
+                <div className="space-y-4">
+                  {/* Product Name */}
+                  <div className="border-b border-white/10 pb-4">
+                    <p className="text-sm text-zinc-400 mb-1">PRODUCT</p>
+                    <h3 className="text-2xl font-bold text-primary">
+                      {selectedPrompt.productName}
+                    </h3>
+                  </div>
+
+                  {/* Product Specs */}
+                  <div className="bg-black/40 rounded-lg p-4">
+                    <p className="text-sm text-zinc-400 mb-2">FULL SPECS</p>
+                    <p className="text-white leading-relaxed">
+                      {selectedPrompt.productSpecs}
+                    </p>
+                  </div>
+
+                  {/* Video Prompt */}
+                  <div className="bg-black/40 rounded-lg p-4 space-y-3">
+                    <p className="text-sm text-zinc-400 mb-2">SORA 2 VIDEO PROMPT</p>
+                    <p className="text-white leading-relaxed">
+                      {selectedPrompt.videoPrompt}
+                    </p>
+
+                    {/* AI Disclosure */}
+                    <div className="text-xs text-zinc-500 pt-3 border-t border-white/10 italic">
+                      ⚠️ Disclaimer: This video contains AI-generated content created using Sora 2
+                    </div>
+                  </div>
+
+                  {/* Copy Button */}
+                  <Button
+                    onClick={() => copyToClipboard(selectedPrompt.videoPrompt)}
+                    className="w-full bg-white/10 hover:bg-white/20 border border-white/20"
+                  >
+                    <Copy className="w-4 h-4 mr-2" />
+                    {copied ? "Copied!" : "Copy Prompt"}
+                  </Button>
+                </div>
+              </motion.div>
+            )}
+          </div>
+
+          {/* Sidebar - History */}
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            className="glass-card rounded-xl p-6 h-fit"
+          >
+            <h2 className="text-xl font-bold mb-4">Recent Prompts</h2>
+            <div className="space-y-3 max-h-96 overflow-y-auto">
+              {promptHistory?.map((prompt: any) => (
+                <motion.button
+                  key={prompt.id}
+                  onClick={() => setSelectedPrompt(prompt)}
+                  whileHover={{ x: 4 }}
+                  className="w-full text-left p-3 rounded-lg bg-white/5 hover:bg-white/10 transition-colors"
+                >
+                  <p className="font-semibold text-sm text-white truncate">
+                    {prompt.productName}
+                  </p>
+                  <p className="text-xs text-zinc-500 truncate">
+                    {prompt.videoPrompt.substring(0, 50)}...
+                  </p>
+                </motion.button>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </div>
+  );
+}

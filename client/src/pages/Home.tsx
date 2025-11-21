@@ -157,11 +157,12 @@ export default function Home() {
               The viral gadgets breaking the internet. Curated from the most viewed AI-generated content.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <Button size="lg" className="bg-primary hover:bg-primary/90 text-white px-8 py-6 text-lg rounded-full shadow-[0_0_20px_rgba(139,92,246,0.4)]">
+              <Button size="lg" className="bg-primary hover:bg-primary/90 text-white px-8 py-6 text-lg rounded-full shadow-[0_0_20px_rgba(139,92,246,0.4)]" onClick={() => window.location.href = '#products'}>
                 Shop The Collection
               </Button>
-              <Button variant="outline" size="lg" className="border-white/20 text-white hover:bg-white/10 px-8 py-6 text-lg rounded-full backdrop-blur-sm">
-                View Viral Videos <ChevronRight className="ml-2 w-5 h-5" />
+              <Button size="lg" className="bg-white/10 hover:bg-white/20 border border-white/20 text-white px-8 py-6 text-lg rounded-full backdrop-blur-sm" onClick={() => window.location.href = '/generate'}>
+                <Sparkles className="w-5 h-5 mr-2" />
+                Generate Prompts
               </Button>
             </div>
           </motion.div>
