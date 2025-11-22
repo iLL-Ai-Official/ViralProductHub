@@ -357,12 +357,19 @@ export default function Home() {
             </div>
           </form>
 
-          <Link href="/admin/generate">
-            <Button variant="ghost" size="sm" className="text-zinc-400 hover:text-primary hover:bg-white/5 gap-2">
-              <Zap className="w-4 h-4" />
-              <span className="hidden sm:inline">Admin Tools</span>
-            </Button>
-          </Link>
+          <div className="flex items-center gap-2">
+            <Link href="/how-to-guides">
+              <Button variant="ghost" size="sm" className="text-zinc-400 hover:text-pink-400 hover:bg-white/5 gap-2">
+                <span className="hidden sm:inline">How-To Guides</span>
+              </Button>
+            </Link>
+            <Link href="/admin/generate">
+              <Button variant="ghost" size="sm" className="text-zinc-400 hover:text-primary hover:bg-white/5 gap-2">
+                <Zap className="w-4 h-4" />
+                <span className="hidden sm:inline">Admin Tools</span>
+              </Button>
+            </Link>
+          </div>
         </div>
       </nav>
 
@@ -517,6 +524,44 @@ export default function Home() {
               </Button>
             </Link>
             <p className="text-zinc-400 text-sm mt-4">Offer valid while supplies last. Prices subject to change.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* How To Guides Promo Section */}
+      <section className="relative py-20 bg-gradient-to-r from-purple-950 via-black to-pink-950 border-y border-purple-900/30 overflow-hidden">
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute -top-20 -left-20 w-96 h-96 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl animate-pulse" />
+          <div className="absolute -bottom-20 -right-20 w-96 h-96 bg-pink-500 rounded-full mix-blend-multiply filter blur-3xl animate-pulse" />
+        </div>
+
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="max-w-3xl mx-auto text-center">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
+              <Badge className="mb-4 bg-purple-600/20 hover:bg-purple-600/30 text-purple-400 px-4 py-2 border border-purple-600/50 rounded-full text-sm uppercase tracking-widest font-bold">
+                🛠️ Step-by-Step Builds
+              </Badge>
+              <h2 className="text-5xl md:text-6xl font-bold font-[family-name:--font-display] mb-6 text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-purple-600 drop-shadow-[0_0_20px_rgba(168,85,247,0.4)]">
+                Learn How To Build With Our Products
+              </h2>
+              <p className="text-xl text-zinc-300 mb-8 leading-relaxed">
+                Professional setup guides with safety warnings. Learn to build a gaming battlestation, content creator setup, smart home, recording studio, and more. <strong>All guides include AI-generated instructions with disclaimers.</strong>
+              </p>
+              <Link href="/how-to-guides">
+                <Button 
+                  size="lg" 
+                  className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold px-12 py-6 text-lg rounded-full shadow-[0_0_30px_rgba(168,85,247,0.4)]"
+                  data-testid="button-view-how-to"
+                >
+                  Explore Build Guides →
+                </Button>
+              </Link>
+            </motion.div>
           </div>
         </div>
       </section>

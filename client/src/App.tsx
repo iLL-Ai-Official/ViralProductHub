@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import BlackFriday from "@/pages/BlackFriday";
+import HowToGuides from "@/pages/HowToGuides";
 import PromptGenerator from "@/pages/PromptGenerator";
 import Blog from "@/pages/Blog";
 import ProductDetail from "@/pages/ProductDetail";
@@ -21,6 +22,7 @@ function Router() {
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/black-friday" component={BlackFriday} />
+      <Route path="/how-to-guides" component={HowToGuides} />
       <Route path="/product/:id" component={ProductDetail} />
       <Route path="/blog/:slug" component={Blog} />
       <Route path="/search/:query" component={Search} />
