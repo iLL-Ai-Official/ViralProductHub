@@ -7,6 +7,10 @@ const groq = new Groq({
 // Perplexity API for dynamic product discovery
 async function searchProductsWithPerplexity(userQuery: string): Promise<{ name: string; specs: string }[]> {
   try {
+    if (!process.env.PERPLEXITY_API_KEY) {
+      throw new Error('PERPLEXITY_API_KEY is not configured. Please add your Perplexity API key to enable dynamic product discovery.');
+    }
+
     const response = await fetch('https://api.perplexity.ai/chat/completions', {
       method: 'POST',
       headers: {
@@ -32,6 +36,11 @@ async function searchProductsWithPerplexity(userQuery: string): Promise<{ name: 
       }),
     });
 
+    if (!response.ok) {
+      const text = await response.text();
+      throw new Error(`Perplexity API error: ${response.status} - ${text.substring(0, 100)}`);
+    }
+
     const data = await response.json();
     const content = data.choices[0]?.message?.content || '[]';
     
@@ -43,7 +52,7 @@ async function searchProductsWithPerplexity(userQuery: string): Promise<{ name: 
     return Array.isArray(products) ? products : [];
   } catch (error) {
     console.error('Perplexity search error:', error);
-    return [];
+    throw error;
   }
 }
 
