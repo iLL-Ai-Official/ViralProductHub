@@ -126,7 +126,7 @@ export default function PromptGenerator() {
           className="mb-12"
         >
           <h1 className="text-5xl font-bold font-[family-name:--font-display] mb-4">
-            <span className="text-primary">SORA 2</span> Prompt Generator
+            Prompt Generator for <a href="https://sora.chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-primary hover:text-primary/80 transition-colors">Sora 2</a>
           </h1>
           <p className="text-xl text-zinc-400">
             Generate insanely viral video prompts for our products using AI

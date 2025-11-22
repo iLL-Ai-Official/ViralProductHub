@@ -4,45 +4,28 @@ const groq = new Groq({
   apiKey: process.env.GROQ_API_KEY,
 });
 
-// Perplexity API for dynamic product discovery
-async function searchProductsWithPerplexity(userQuery: string): Promise<{ name: string; specs: string }[]> {
+// Groq web search for dynamic product discovery using compound model
+async function searchProductsWithGroq(userQuery: string): Promise<{ name: string; specs: string }[]> {
   try {
-    if (!process.env.PERPLEXITY_API_KEY) {
-      throw new Error('PERPLEXITY_API_KEY is not configured. Please add your Perplexity API key to enable dynamic product discovery.');
-    }
-
-    const response = await fetch('https://api.perplexity.ai/chat/completions', {
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${process.env.PERPLEXITY_API_KEY}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        model: 'llama-3.1-sonar-small-128k-online',
-        messages: [
-          {
-            role: 'system',
-            content: 'You are a product research assistant. Find popular, trending products based on user queries. Return ONLY a JSON array with objects containing "name" and "specs" fields. Example: [{"name":"Product Name","specs":"Feature 1, Feature 2, Feature 3"}]',
-          },
-          {
-            role: 'user',
-            content: `Find 3-5 popular products that match this description: "${userQuery}". Return only valid JSON array, no other text.`,
-          },
-        ],
-        max_tokens: 1000,
-        temperature: 0.2,
-        top_p: 0.9,
-        search_recency_filter: 'month',
-      }),
+    const completion = await groq.chat.completions.create({
+      model: "groq/compound",
+      messages: [
+        {
+          role: "user",
+          content: `Find 3-5 popular trending products that match this description: "${userQuery}". For each product, provide its name and key specifications. Return ONLY a JSON array with objects containing "name" and "specs" fields. Example: [{"name":"Product Name","specs":"Feature 1, Feature 2, Feature 3"}]. Return only the JSON array, nothing else.`,
+        }
+      ],
+      temperature: 0.7,
+      max_completion_tokens: 1024,
+      top_p: 1,
+      compound_custom: {
+        tools: {
+          enabled_tools: ["web_search"]
+        }
+      }
     });
 
-    if (!response.ok) {
-      const text = await response.text();
-      throw new Error(`Perplexity API error: ${response.status} - ${text.substring(0, 100)}`);
-    }
-
-    const data = await response.json();
-    const content = data.choices[0]?.message?.content || '[]';
+    const content = completion.choices[0]?.message?.content || '[]';
     
     // Extract JSON from response
     const jsonMatch = content.match(/\[[\s\S]*\]/);
@@ -51,7 +34,7 @@ async function searchProductsWithPerplexity(userQuery: string): Promise<{ name: 
     const products = JSON.parse(jsonMatch[0]);
     return Array.isArray(products) ? products : [];
   } catch (error) {
-    console.error('Perplexity search error:', error);
+    console.error('Groq web search error:', error);
     throw error;
   }
 }
@@ -287,8 +270,8 @@ export async function generateSora2PromptWithDynamicProducts(
   userProductQuery: string,
   tone: ToneModifier = "normal"
 ): Promise<{ product: string; specs: string; prompt: string; foundProducts: number }> {
-  // Search for products based on user input using Perplexity
-  const foundProducts = await searchProductsWithPerplexity(userProductQuery);
+  // Search for products based on user input using Groq's web search
+  const foundProducts = await searchProductsWithGroq(userProductQuery);
   
   if (foundProducts.length === 0) {
     throw new Error(`No products found matching "${userProductQuery}". Please try a different description.`);
