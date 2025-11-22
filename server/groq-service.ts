@@ -1,8 +1,54 @@
 import Groq from "groq-sdk";
+import fs from "fs";
+import path from "path";
 
 const groq = new Groq({
   apiKey: process.env.GROQ_API_KEY,
 });
+
+// Path to discovered products file
+const DISCOVERED_PRODUCTS_PATH = path.join(process.cwd(), "server", "discovered-products.json");
+
+function loadDiscoveredProducts(): any[] {
+  try {
+    if (fs.existsSync(DISCOVERED_PRODUCTS_PATH)) {
+      const data = fs.readFileSync(DISCOVERED_PRODUCTS_PATH, "utf-8");
+      return JSON.parse(data);
+    }
+  } catch (error) {
+    console.error("Error loading discovered products:", error);
+  }
+  return [];
+}
+
+function saveDiscoveredProduct(product: { name: string; specs: string }): void {
+  try {
+    const discovered = loadDiscoveredProducts();
+    
+    // Check if product already exists
+    const exists = discovered.some(p => p.name.toLowerCase() === product.name.toLowerCase());
+    if (exists) return;
+    
+    // Add new product with auto-increment ID
+    const newId = Math.max(...discovered.map(p => p.id || 0), 100) + 1;
+    const newProduct = {
+      id: newId,
+      name: product.name,
+      specs: product.specs,
+      discoveredAt: new Date().toISOString(),
+    };
+    
+    discovered.push(newProduct);
+    fs.writeFileSync(DISCOVERED_PRODUCTS_PATH, JSON.stringify(discovered, null, 2));
+  } catch (error) {
+    console.error("Error saving discovered product:", error);
+  }
+}
+
+export function getAllProducts(): any[] {
+  const discovered = loadDiscoveredProducts();
+  return [...PRODUCTS, ...discovered];
+}
 
 // Groq web search for dynamic product discovery using compound model
 async function searchProductsWithGroq(userQuery: string): Promise<{ name: string; specs: string }[]> {
@@ -262,7 +308,7 @@ export function getBlogTopics() {
 }
 
 export function getProductList() {
-  return PRODUCTS;
+  return getAllProducts();
 }
 
 // NEW: Generate prompt with dynamically discovered products
@@ -279,6 +325,9 @@ export async function generateSora2PromptWithDynamicProducts(
   
   // Pick the first matching product
   const product = foundProducts[0];
+
+  // AUTO-SAVE DISCOVERED PRODUCT TO CATALOG
+  saveDiscoveredProduct(product);
 
   const completion = await groq.chat.completions.create({
     model: "llama-3.3-70b-versatile",

@@ -58,8 +58,18 @@ export default function PromptGenerator() {
     },
   });
 
-  // Use itsiLL.store products from shared data
-  const products = PRODUCTS;
+  // Fetch products from API (includes discovered products from Amazon)
+  const { data: productsData } = useQuery({
+    queryKey: ["products"],
+    queryFn: async () => {
+      const response = await fetch("/api/products");
+      const data = await response.json();
+      return data.data;
+    },
+    staleTime: 60000, // Revalidate every minute to get newly discovered products
+  });
+  
+  const products = productsData || PRODUCTS;
 
   const { data: promptHistory } = useQuery({
     queryKey: ["prompts"],
@@ -85,8 +95,8 @@ export default function PromptGenerator() {
       setCurrentProductId(productId);
       generateMutation.mutate({ productId });
     } else {
-      const foundProduct = products.find((p) => 
-        p.title.toLowerCase().includes(searchInput.toLowerCase())
+      const foundProduct = products?.find((p: any) => 
+        (p.title || p.name)?.toLowerCase().includes(searchInput.toLowerCase())
       );
       if (foundProduct) {
         setCurrentProductId(foundProduct.id);
@@ -104,12 +114,12 @@ export default function PromptGenerator() {
     }
   };
 
-  const filteredProducts = products.filter((p) =>
+  const filteredProducts = products?.filter((p: any) =>
     searchInput.trim() === "" 
       ? false 
-      : p.title.toLowerCase().includes(searchInput.toLowerCase()) ||
+      : (p.title || p.name)?.toLowerCase().includes(searchInput.toLowerCase()) ||
         p.id.toString().includes(searchInput)
-  );
+  ) || [];
 
   return (
     <div className="min-h-screen bg-background text-foreground pt-20 pb-10 relative overflow-hidden">
@@ -191,7 +201,7 @@ export default function PromptGenerator() {
                     />
                     {filteredProducts.length > 0 && (
                       <div className="absolute top-full left-0 right-0 mt-2 bg-black border border-white/20 rounded-lg overflow-hidden z-10 max-h-48 overflow-y-auto">
-                        {filteredProducts.slice(0, 8).map((product) => (
+                        {filteredProducts.slice(0, 8).map((product: any) => (
                           <button
                             key={product.id}
                             type="button"
@@ -202,7 +212,7 @@ export default function PromptGenerator() {
                             }}
                             className="w-full text-left px-4 py-2 text-white hover:bg-white/10 border-b border-white/5 last:border-b-0 text-sm transition-colors"
                           >
-                            <span className="font-semibold">{product.title}</span>
+                            <span className="font-semibold">{product.title || product.name}</span>
                             <span className="text-xs text-zinc-500 ml-2">#{product.id}</span>
                           </button>
                         ))}
@@ -245,7 +255,7 @@ export default function PromptGenerator() {
                       </>
                     )}
                   </Button>
-                  {products.slice(0, 5).map((product) => (
+                  {products?.slice(0, 5).map((product: any) => (
                     <Button
                       key={product.id}
                       onClick={() => {
@@ -257,7 +267,7 @@ export default function PromptGenerator() {
                       disabled={generateMutation.isPending}
                       data-testid={`button-product-${product.id}`}
                     >
-                      {product.title.split(" ")[0]}
+                      {(product.title || product.name).split(" ")[0]}
                     </Button>
                   ))}
                 </div>
