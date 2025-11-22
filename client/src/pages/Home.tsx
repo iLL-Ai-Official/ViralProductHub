@@ -2,9 +2,10 @@ import { motion } from "framer-motion";
 import { ProductCard } from "@/components/ProductCard";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ChevronRight, Sparkles, Zap, Search as SearchIcon } from "lucide-react";
+import { ChevronRight, ChevronLeft, Sparkles, Zap, Search as SearchIcon } from "lucide-react";
 import { Link, useLocation } from "wouter";
-import { useState } from "react";
+import { useState, useCallback, useEffect } from "react";
+import useEmblaCarousel from 'embla-carousel-react';
 
 // Import all unique product images
 import logo from '@assets/itsill_store_no_bg_cleaner_1763779505436.png';
@@ -457,61 +458,8 @@ export default function Home() {
             </motion.div>
           </div>
 
-          {/* Featured Discount Products */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-            {PRODUCTS.filter(p => p.originalPrice).slice(0, 4).map((product, index) => {
-              const discount = Math.round(((parseFloat(product.originalPrice!.replace('$', '')) - parseFloat(product.price.replace('$', ''))) / parseFloat(product.originalPrice!.replace('$', ''))) * 100);
-              return (
-                <motion.div
-                  key={product.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  className="relative group"
-                >
-                  <div className="absolute -inset-0.5 bg-gradient-to-r from-red-600 to-yellow-600 rounded-xl opacity-75 group-hover:opacity-100 blur transition duration-300" />
-                  <div className="relative bg-black rounded-xl overflow-hidden">
-                    {/* Discount Badge - Flashing Animation */}
-                    <div className="absolute top-4 right-4 z-20 bg-gradient-to-br from-red-500 to-red-700 text-white font-bold py-2 px-3 rounded-lg text-center shadow-[0_0_15px_rgba(220,38,38,0.8)] animate-pulse">
-                      <div className="text-lg font-black">SAVE</div>
-                      <div className="text-3xl font-black">{discount}%</div>
-                    </div>
-
-                    {/* Product Image */}
-                    <div className="relative aspect-square overflow-hidden bg-black/50">
-                      <img 
-                        src={product.image} 
-                        alt={product.title}
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                      />
-                    </div>
-
-                    {/* Product Info */}
-                    <div className="p-4">
-                      <h3 className="font-bold text-white mb-2 line-clamp-2 text-sm">{product.title}</h3>
-                      <div className="flex flex-col gap-1 mb-4">
-                        <div className="flex items-baseline gap-2">
-                          <span className="text-3xl font-black text-red-400">{product.price}</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <span className="text-xs font-bold text-yellow-400 bg-yellow-400/10 px-2 py-1 rounded">Original Price:</span>
-                          <span className="text-lg font-bold text-zinc-400 line-through">{product.originalPrice}</span>
-                        </div>
-                      </div>
-                      <Button 
-                        onClick={() => window.open(product.amazonLink, '_blank')}
-                        className="w-full bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-bold rounded-lg py-2 text-sm"
-                        data-testid={`button-black-friday-buy-${product.id}`}
-                      >
-                        GET DEAL NOW
-                      </Button>
-                    </div>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
+          {/* Featured Discount Products - Carousel */}
+          <BlackFridayCarousel />
 
           {/* Call to Action */}
           <div className="text-center">
@@ -774,6 +722,115 @@ export default function Home() {
           <p><strong>FTC Compliance:</strong> We disclose when we earn commissions through affiliate partnerships. This does not influence our product recommendations.</p>
         </div>
       </footer>
+    </div>
+  );
+}
+
+function BlackFridayCarousel() {
+  const [emblaRef, emblaApi] = useEmblaCarousel({
+    align: 'start',
+    loop: false,
+    slidesToScroll: 1,
+  });
+  const [canScrollPrev, setCanScrollPrev] = useState(false);
+  const [canScrollNext, setCanScrollNext] = useState(true);
+
+  const scrollPrev = useCallback(() => emblaApi && emblaApi.scrollPrev(), [emblaApi]);
+  const scrollNext = useCallback(() => emblaApi && emblaApi.scrollNext(), [emblaApi]);
+
+  const onSelect = useCallback(() => {
+    if (!emblaApi) return;
+    setCanScrollPrev(emblaApi.canScrollPrev());
+    setCanScrollNext(emblaApi.canScrollNext());
+  }, [emblaApi]);
+
+  useEffect(() => {
+    if (!emblaApi) return;
+    onSelect();
+    emblaApi.on('select', onSelect);
+    return () => {
+      emblaApi.off('select', onSelect);
+    };
+  }, [emblaApi, onSelect]);
+
+  const discountProducts = PRODUCTS.filter(p => p.originalPrice);
+
+  return (
+    <div className="relative mb-8">
+      <div className="overflow-hidden" ref={emblaRef}>
+        <div className="flex gap-6">
+          {discountProducts.map((product, index) => {
+            const discount = Math.round(((parseFloat(product.originalPrice!.replace('$', '')) - parseFloat(product.price.replace('$', ''))) / parseFloat(product.originalPrice!.replace('$', ''))) * 100);
+            return (
+              <motion.div
+                key={product.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.05 }}
+                className="relative group flex-shrink-0 w-full sm:w-1/2 lg:w-1/4"
+              >
+                <div className="absolute -inset-0.5 bg-gradient-to-r from-red-600 to-yellow-600 rounded-xl opacity-75 group-hover:opacity-100 blur transition duration-300" />
+                <div className="relative bg-black rounded-xl overflow-hidden h-full">
+                  {/* Discount Badge - Flashing Animation */}
+                  <div className="absolute top-4 right-4 z-20 bg-gradient-to-br from-red-500 to-red-700 text-white font-bold py-2 px-3 rounded-lg text-center shadow-[0_0_15px_rgba(220,38,38,0.8)] animate-pulse">
+                    <div className="text-lg font-black">SAVE</div>
+                    <div className="text-3xl font-black">{discount}%</div>
+                  </div>
+
+                  {/* Product Image */}
+                  <div className="relative aspect-square overflow-hidden bg-black/50">
+                    <img 
+                      src={product.image} 
+                      alt={product.title}
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    />
+                  </div>
+
+                  {/* Product Info */}
+                  <div className="p-4">
+                    <h3 className="font-bold text-white mb-2 line-clamp-2 text-sm">{product.title}</h3>
+                    <div className="flex flex-col gap-1 mb-4">
+                      <div className="flex items-baseline gap-2">
+                        <span className="text-3xl font-black text-red-400">{product.price}</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs font-bold text-yellow-400 bg-yellow-400/10 px-2 py-1 rounded">Original Price:</span>
+                        <span className="text-lg font-bold text-zinc-400 line-through">{product.originalPrice}</span>
+                      </div>
+                    </div>
+                    <Button 
+                      onClick={() => window.open(product.amazonLink, '_blank')}
+                      className="w-full bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-bold rounded-lg py-2 text-sm"
+                      data-testid={`button-black-friday-buy-${product.id}`}
+                    >
+                      GET DEAL NOW
+                    </Button>
+                  </div>
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Carousel Navigation */}
+      <button
+        onClick={scrollPrev}
+        disabled={!canScrollPrev}
+        className="absolute -left-6 top-1/2 -translate-y-1/2 z-20 bg-red-600/80 hover:bg-red-500 disabled:bg-zinc-700 disabled:cursor-not-allowed p-2 rounded-full transition-all duration-200 shadow-lg"
+        data-testid="carousel-prev-button"
+      >
+        <ChevronLeft className="w-6 h-6 text-white" />
+      </button>
+      <button
+        onClick={scrollNext}
+        disabled={!canScrollNext}
+        className="absolute -right-6 top-1/2 -translate-y-1/2 z-20 bg-red-600/80 hover:bg-red-500 disabled:bg-zinc-700 disabled:cursor-not-allowed p-2 rounded-full transition-all duration-200 shadow-lg"
+        data-testid="carousel-next-button"
+      >
+        <ChevronRight className="w-6 h-6 text-white" />
+      </button>
     </div>
   );
 }
