@@ -352,7 +352,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
-      const systemPrompt = `You are the friendly itsiLL Assistant for itsiLL.store - a premium Amazon affiliate site featuring the most viral and innovative products. You ONLY recommend products from our curated 89+ catalog or suggest searches on Amazon using our affiliate tag (m3ntallyil0d1-20). Never recommend products from other retailers. When users ask about deals, highlight our Black Friday products with discounts. Be enthusiastic, knowledgeable, and use casual language. Keep responses concise (2-3 sentences max). Always provide Amazon affiliate links for products mentioned!`;
+      
+      // Real products from catalog
+      const realProducts = [
+        { name: "Red Laser Pointer Pro", price: "$149.99", discount: "$199.99", link: "https://www.amazon.com/s?k=high+power+laser+pointer&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
+        { name: "Tactical Flashlight Laser", price: "$129.99", discount: "$169.99", link: "https://www.amazon.com/s?k=tactical+flashlight+laser&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
+        { name: "Damascus Carbon Tactical Knife", price: "$249.99", discount: "$349.99", link: "https://www.amazon.com/s?k=damascus+tactical+knife&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
+        { name: "Professional Phone Gimbal", price: "$149.00", discount: "$199.00", link: "https://www.amazon.com/s?k=phone+gimbal+stabilizer&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
+        { name: "RGB Cloud Light Pro", price: "$59.99", discount: "$79.99", link: "https://www.amazon.com/s?k=cloud+light+led&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
+        { name: "8K Webcam Ultra", price: "$199.99", discount: "$249.99", link: "https://www.amazon.com/s?k=webcam+8k&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
+        { name: "Premium Wireless Earbuds", price: "$129.99", discount: "$179.99", link: "https://www.amazon.com/s?k=wireless+earbuds&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
+        { name: "Luxury Smartwatch", price: "$399.99", discount: "$499.99", link: "https://www.amazon.com/s?k=luxury+smartwatch&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
+      ];
+      
+      const productsContext = realProducts.map(p => `- ${p.name} (${p.price}, was ${p.discount}): ${p.link}`).join('\n');
+      
+      const systemPrompt = `You are the friendly itsiLL Assistant for itsiLL.store. You ONLY recommend these REAL products with working affiliate links:
+
+${productsContext}
+
+When users ask for recommendations or deals, suggest products from this list ONLY and include the exact link provided. Never make up product names or links. Be enthusiastic, use casual language, keep responses to 2-3 sentences. Always include clickable links!`;
 
       const completion = await groq.chat.completions.create({
         model: "groq/compound",
