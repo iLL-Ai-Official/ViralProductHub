@@ -10,6 +10,29 @@ interface Message {
   timestamp: Date;
 }
 
+// Parse text and convert URLs to clickable links
+function parseLinksInText(text: string) {
+  const urlRegex = /(https?:\/\/[^\s]+)/g;
+  const parts = text.split(urlRegex);
+  
+  return parts.map((part, index) => {
+    if (urlRegex.test(part)) {
+      return (
+        <a
+          key={index}
+          href={part}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-cyan-400 hover:text-cyan-300 underline break-words"
+        >
+          {part}
+        </a>
+      );
+    }
+    return <span key={index}>{part}</span>;
+  });
+}
+
 export function ChatAssistant() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
@@ -145,7 +168,9 @@ export function ChatAssistant() {
                         : 'bg-white/10 text-zinc-200 rounded-bl-none border border-white/10'
                     }`}
                   >
-                    <p className="text-sm leading-relaxed break-words">{msg.text}</p>
+                    <p className="text-sm leading-relaxed break-words">
+                      {msg.sender === 'assistant' ? parseLinksInText(msg.text) : msg.text}
+                    </p>
                   </div>
                 </motion.div>
               ))}
