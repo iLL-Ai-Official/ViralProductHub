@@ -508,13 +508,14 @@ export default function Home() {
 
           {/* Call to Action */}
           <div className="text-center">
-            <Button 
-              size="lg" 
-              onClick={() => document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' })}
-              className="bg-gradient-to-r from-red-600 to-yellow-600 hover:from-red-500 hover:to-yellow-500 text-black font-bold px-12 py-6 text-lg rounded-full shadow-[0_0_30px_rgba(220,38,38,0.4)]"
-            >
-              VIEW ALL BLACK FRIDAY DEALS ⬇️
-            </Button>
+            <Link href="/black-friday">
+              <Button 
+                size="lg" 
+                className="bg-gradient-to-r from-red-600 to-yellow-600 hover:from-red-500 hover:to-yellow-500 text-black font-bold px-12 py-6 text-lg rounded-full shadow-[0_0_30px_rgba(220,38,38,0.4)]"
+              >
+                VIEW ALL BLACK FRIDAY DEALS ⬇️
+              </Button>
+            </Link>
             <p className="text-zinc-400 text-sm mt-4">Offer valid while supplies last. Prices subject to change.</p>
           </div>
         </div>
