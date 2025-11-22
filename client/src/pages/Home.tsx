@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { ProductCard } from "@/components/ProductCard";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { ChatAssistant } from "@/components/ChatAssistant";
 import { ChevronRight, ChevronLeft, Sparkles, Zap, Search as SearchIcon } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { useState, useCallback, useEffect } from "react";
@@ -327,6 +328,8 @@ export default function Home() {
   
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
+      {/* Chat Assistant */}
+      <ChatAssistant />
       {/* Navigation Overlay */}
       <nav className="fixed top-0 w-full z-50 border-b border-white/5 bg-black/50 backdrop-blur-md">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between gap-4">

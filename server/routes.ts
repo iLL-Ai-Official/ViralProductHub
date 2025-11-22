@@ -6,6 +6,7 @@ import { generateSora2Prompt, getProductList, generateBlogPost, getBlogTopics, g
 import { insertPromptSchema, insertBlogSchema } from "@shared/schema";
 import bcrypt from "bcrypt";
 import Stripe from "stripe";
+import Groq from "groq-sdk";
 
 declare global {
   namespace Express {
@@ -338,6 +339,37 @@ export async function registerRoutes(app: Express): Promise<Server> {
         success: false,
         error: "Failed to fetch blog",
       });
+    }
+  });
+
+  // Chat Assistant
+  app.post("/api/chat", async (req, res) => {
+    try {
+      const { message } = req.body;
+      
+      if (!message || typeof message !== 'string') {
+        return res.status(400).json({ reply: "Please provide a valid message" });
+      }
+
+      const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
+      const systemPrompt = `You are the friendly itsiLL Assistant for itsiLL.store - a premium Amazon affiliate site featuring the most viral and innovative products. You help users discover amazing products, answer questions about tech gadgets, lifestyle items, and give recommendations. Be enthusiastic, knowledgeable, and use casual language. Keep responses concise (2-3 sentences max). You have access to our catalog of 89+ premium products including tech gadgets, gaming gear, smart home devices, and more. Be helpful and encourage users to browse our products!`;
+
+      const completion = await groq.chat.completions.create({
+        model: "mixtral-8x7b-32768",
+        messages: [
+          { role: "system", content: systemPrompt },
+          { role: "user", content: message }
+        ],
+        temperature: 0.7,
+        max_completion_tokens: 256,
+        top_p: 1,
+      });
+
+      const reply = completion.choices[0]?.message?.content || "I'm having trouble understanding. Can you rephrase?";
+      res.json({ reply });
+    } catch (error) {
+      console.error('Chat error:', error);
+      res.status(500).json({ reply: "Sorry, I'm having trouble right now. Try again later!" });
     }
   });
 
