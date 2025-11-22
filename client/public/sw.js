@@ -1,5 +1,6 @@
-// Auto-increment version on each build - forces cache refresh
-const CACHE_VERSION = Date.now();
+// Static version string - update manually on each deployment to force cache refresh
+// Format: YYYYMMDD-NNN (date + sequential number)
+const CACHE_VERSION = "20251122-001";
 const CACHE_NAME = `itsill-store-v${CACHE_VERSION}`;
 const STATIC_CACHE = `${CACHE_NAME}-static`;
 const DYNAMIC_CACHE = `${CACHE_NAME}-dynamic`;
@@ -29,8 +30,9 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((cacheNames) => {
       return Promise.all(
         cacheNames.map((cacheName) => {
-          // Delete all caches that don't match current version
-          if (!cacheName.startsWith(`itsill-store-v${CACHE_VERSION}`)) {
+          // Delete all caches that don't exactly match current version
+          // Use exact match to ensure proper cleanup (not startsWith)
+          if (cacheName !== STATIC_CACHE && cacheName !== DYNAMIC_CACHE) {
             console.log('Deleting old cache:', cacheName);
             return caches.delete(cacheName);
           }
@@ -52,25 +54,9 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Network-first strategy for API calls
+  // Network-only strategy for API calls - never cache API responses
   if (url.pathname.startsWith('/api/')) {
-    event.respondWith(
-      fetch(request)
-        .then((response) => {
-          // Clone and cache successful responses
-          if (response && response.status === 200) {
-            const responseClone = response.clone();
-            caches.open(DYNAMIC_CACHE).then((cache) => {
-              cache.put(request, responseClone);
-            });
-          }
-          return response;
-        })
-        .catch(() => {
-          // Fallback to cache if network fails
-          return caches.match(request);
-        })
-    );
+    event.respondWith(fetch(request));
     return;
   }
 
