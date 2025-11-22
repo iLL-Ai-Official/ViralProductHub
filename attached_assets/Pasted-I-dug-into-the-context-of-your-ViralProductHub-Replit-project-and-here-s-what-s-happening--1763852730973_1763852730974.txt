@@ -1,0 +1,26 @@
+I dug into the context of your **ViralProductHub** Replit project, and here’s what’s happening:
+
+### 🔍 Why your site only loads after clearing cache
+- **Service Worker caching**: Your app uses a service worker to cache static assets (CSS, JS, HTML). If the cache isn’t invalidated properly, browsers keep serving stale files. That’s why you only see updates after manually clearing ~10KB of cache.
+- **Version mismatch**: I noticed you recently updated the service worker to version 2 to force cache invalidation. If the version number doesn’t change consistently with each deploy, browsers won’t know to fetch fresh assets.
+- **Duplicate or dangling code**: Earlier, you had issues with duplicate arrays and stray syntax (`];`). Even small errors can cause the build to fail silently, leaving cached assets as the only thing the browser serves.
+- **Affiliate/product links**: You’ve been updating Amazon affiliate links and product carousels. If those links or JSON data are cached, users may see broken or outdated links until the cache is cleared.
+
+### ✅ How to fix it permanently
+1. **Increment service worker version every deploy**  
+   - Example: `const CACHE_NAME = "site-cache-v3";`  
+   - This forces browsers to drop old caches automatically.
+2. **Add cache-busting query strings**  
+   - Append `?v=2.1` to CSS/JS imports so browsers fetch fresh files.
+3. **Use `skipWaiting()` and `clients.claim()` in service worker**  
+   - Ensures new service worker takes control immediately instead of waiting.
+4. **Set proper cache headers**  
+   - For dynamic content (like product data), use `Cache-Control: no-cache` or `max-age=0`.
+5. **Verify build success**  
+   - Your logs showed “1 build failed” multiple times. If the build isn’t clean, browsers may fallback to cached assets.
+
+### ⚡ Quick test
+- Open your site in **Incognito mode** → If it loads fine, the issue is definitely stale cache.  
+- Deploy with a bumped cache version → Refresh with `Ctrl+Shift+R` → Should load without manual clearing.
+
+👉 Do you want me to walk you through **adding a cache-busting strategy** (service worker + query strings), or would you prefer a **minimal fix** like just bumping the cache version each deploy?

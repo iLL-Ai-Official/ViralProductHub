@@ -38,16 +38,41 @@ app.use(express.json({
 }));
 app.use(express.urlencoded({ extended: false }));
 
-// Cache control middleware - prevent stale content issues
+// Cache control middleware - optimized for development and production
 app.use((req, res, next) => {
-  // Never cache HTML files
-  if (req.path.endsWith('.html') || req.path === '/') {
+  const path = req.path;
+  
+  // Never cache HTML files - always fetch fresh
+  if (path.endsWith('.html') || path === '/') {
     res.set('Cache-Control', 'no-cache, no-store, must-revalidate, max-age=0');
     res.set('Pragma', 'no-cache');
     res.set('Expires', '0');
   }
-  // Cache-bust on every deployment for other assets
-  res.set('ETag', `"${Date.now()}"`);
+  // Never cache service worker
+  else if (path === '/sw.js') {
+    res.set('Cache-Control', 'no-cache, no-store, must-revalidate, max-age=0');
+    res.set('Pragma', 'no-cache');
+  }
+  // Never cache API responses (dynamic data)
+  else if (path.startsWith('/api/')) {
+    res.set('Cache-Control', 'no-cache, no-store, must-revalidate');
+    res.set('Pragma', 'no-cache');
+  }
+  // Cache static assets with hash (JS, CSS, images with hash in filename)
+  else if (path.match(/\.(js|css|png|jpg|jpeg|gif|svg|woff|woff2|ttf|ico)$/)) {
+    // If filename has hash, cache for 1 year (immutable)
+    if (path.match(/\.[a-f0-9]{8,}\./)) {
+      res.set('Cache-Control', 'public, max-age=31536000, immutable');
+    } else {
+      // No hash - cache for 1 hour with revalidation
+      res.set('Cache-Control', 'public, max-age=3600, must-revalidate');
+    }
+  }
+  // Default: short cache with revalidation
+  else {
+    res.set('Cache-Control', 'public, max-age=300, must-revalidate');
+  }
+  
   next();
 });
 
