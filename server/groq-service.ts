@@ -4,6 +4,49 @@ const groq = new Groq({
   apiKey: process.env.GROQ_API_KEY,
 });
 
+// Perplexity API for dynamic product discovery
+async function searchProductsWithPerplexity(userQuery: string): Promise<{ name: string; specs: string }[]> {
+  try {
+    const response = await fetch('https://api.perplexity.ai/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${process.env.PERPLEXITY_API_KEY}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        model: 'llama-3.1-sonar-small-128k-online',
+        messages: [
+          {
+            role: 'system',
+            content: 'You are a product research assistant. Find popular, trending products based on user queries. Return ONLY a JSON array with objects containing "name" and "specs" fields. Example: [{"name":"Product Name","specs":"Feature 1, Feature 2, Feature 3"}]',
+          },
+          {
+            role: 'user',
+            content: `Find 3-5 popular products that match this description: "${userQuery}". Return only valid JSON array, no other text.`,
+          },
+        ],
+        max_tokens: 1000,
+        temperature: 0.2,
+        top_p: 0.9,
+        search_recency_filter: 'month',
+      }),
+    });
+
+    const data = await response.json();
+    const content = data.choices[0]?.message?.content || '[]';
+    
+    // Extract JSON from response
+    const jsonMatch = content.match(/\[[\s\S]*\]/);
+    if (!jsonMatch) return [];
+    
+    const products = JSON.parse(jsonMatch[0]);
+    return Array.isArray(products) ? products : [];
+  } catch (error) {
+    console.error('Perplexity search error:', error);
+    return [];
+  }
+}
+
 const PRODUCTS = [
   { id: 1, name: "Damascus Carbon Tactical Knife", specs: "Premium Damascus steel, carbon fiber handle, 3.5\" blade, professional edge retention" },
   { id: 2, name: "Adjustable Flamethrower Torch", specs: "Professional grade, adjustable flame control, 10ft range, portable design" },
@@ -228,4 +271,56 @@ export function getBlogTopics() {
 
 export function getProductList() {
   return PRODUCTS;
+}
+
+// NEW: Generate prompt with dynamically discovered products
+export async function generateSora2PromptWithDynamicProducts(
+  userProductQuery: string,
+  tone: ToneModifier = "normal"
+): Promise<{ product: string; specs: string; prompt: string; foundProducts: number }> {
+  // Search for products based on user input using Perplexity
+  const foundProducts = await searchProductsWithPerplexity(userProductQuery);
+  
+  if (foundProducts.length === 0) {
+    throw new Error(`No products found matching "${userProductQuery}". Please try a different description.`);
+  }
+  
+  // Pick the first matching product
+  const product = foundProducts[0];
+
+  const completion = await groq.chat.completions.create({
+    model: "llama-3.3-70b-versatile",
+    max_tokens: 500,
+    messages: [
+      {
+        role: "system",
+        content: buildSystemPrompt(tone),
+      },
+      {
+        role: "user",
+        content: `Create a CRAZY VIRAL Sora 2 video prompt for this product: ${product.name}
+        
+Product Specifications: ${product.specs}
+
+Make it the most viral, addictive video concept ever. Include all specs in the prompt. Be WILD.`,
+      },
+    ],
+  });
+
+  const basePrompt = completion.choices[0]?.message?.content || "";
+  
+  // Add disclaimer with perfect on-screen text
+  const disclaimer = `\n\n[IMPORTANT: Include these text overlays on screen with PERFECT SPELLING]:
+- At the bottom of the video: "⚠️ Disclaimer: This video contains AI-generated content created using Sora 2."
+- At the very end (final 2 seconds): "As an Amazon Associate I earn from qualifying purchases"
+- Ensure all text is clearly visible, properly spelled, and easy to read with professional formatting.`;
+  
+  const prompt = basePrompt + disclaimer;
+
+  return {
+    product: product.name,
+    specs: product.specs,
+    prompt: prompt,
+    foundProducts: foundProducts.length,
+  };
 }
