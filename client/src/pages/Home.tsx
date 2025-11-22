@@ -7,6 +7,7 @@ import { Link, useLocation } from "wouter";
 import { useState } from "react";
 
 // Import all unique product images
+import logo from '@assets/generated_images/graffiti_style_itsill.store_logo.png';
 import heroBg from '@assets/generated_images/abstract_neon_ai_network_background.png';
 import damascusKnife from '@assets/generated_images/damascus_carbon_tactical_knife.png';
 import flamethrower from '@assets/generated_images/adjustable_flamethrower_torch.png';
@@ -328,11 +329,9 @@ export default function Home() {
       {/* Navigation Overlay */}
       <nav className="fixed top-0 w-full z-50 border-b border-white/5 bg-black/50 backdrop-blur-md">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center shadow-[0_0_15px_rgba(139,92,246,0.5)]">
-              <Sparkles className="w-5 h-5 text-white" />
-            </div>
-            <span className="text-xl font-bold font-[family-name:--font-display] tracking-wider">
+          <div className="flex items-center gap-3">
+            <img src={logo} alt="itsiLL.store" className="h-10 w-10" />
+            <span className="text-xl font-bold font-[family-name:--font-display] tracking-wider hidden sm:inline">
               itsiLL<span className="text-primary">.store</span>
             </span>
           </div>
