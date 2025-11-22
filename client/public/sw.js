@@ -1,4 +1,4 @@
-const CACHE_NAME = 'viralsora-v1';
+const CACHE_NAME = 'viralsora-v2';
 const urlsToCache = [
   '/',
   '/index.html',
