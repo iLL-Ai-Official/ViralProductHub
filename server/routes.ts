@@ -355,8 +355,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       // Real products from catalog
       const realProducts = [
-        { name: "Red Laser Pointer Pro", price: "$149.99", discount: "$199.99", link: "https://www.amazon.com/s?k=high+power+laser+pointer&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
-        { name: "Tactical Flashlight Laser", price: "$129.99", discount: "$169.99", link: "https://www.amazon.com/s?k=tactical+flashlight+laser&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
+        { name: "Red Laser Pointer Pro", price: "$29.99", discount: "$49.99", link: "https://www.amazon.com/s?k=high+power+laser+pointer&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
+        { name: "Tactical Flashlight Laser", price: "$39.99", discount: "$59.99", link: "https://www.amazon.com/s?k=tactical+flashlight+laser&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
         { name: "Damascus Carbon Tactical Knife", price: "$249.99", discount: "$349.99", link: "https://www.amazon.com/s?k=damascus+tactical+knife&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
         { name: "Professional Phone Gimbal", price: "$149.00", discount: "$199.00", link: "https://www.amazon.com/s?k=phone+gimbal+stabilizer&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
         { name: "RGB Cloud Light Pro", price: "$59.99", discount: "$79.99", link: "https://www.amazon.com/s?k=cloud+light+led&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
