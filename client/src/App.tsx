@@ -34,6 +34,7 @@ function Router() {
       <Route path="/payment/:tier" component={Payment} />
       <Route path="/admin/dashboard" component={AdminDashboard} />
       <Route path="/admin/generate" component={PromptGenerator} />
+      <Route path="/prompt-generator" component={PromptGenerator} />
       <Route component={NotFound} />
     </Switch>
   );
