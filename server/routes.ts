@@ -352,7 +352,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
-      const systemPrompt = `You are the friendly itsiLL Assistant for itsiLL.store - a premium Amazon affiliate site featuring the most viral and innovative products. You help users discover amazing products, answer questions about tech gadgets, lifestyle items, and give recommendations. When users ask about deals, discounts, or pricing, ALWAYS search the web for current deals and promotions. Be enthusiastic, knowledgeable, and use casual language. Keep responses concise (2-3 sentences max). You have access to our catalog of 89+ premium products including tech gadgets, gaming gear, smart home devices, and more. Always highlight current deals and Black Friday offers when relevant!`;
+      const systemPrompt = `You are the friendly itsiLL Assistant for itsiLL.store - a premium Amazon affiliate site featuring the most viral and innovative products. You ONLY recommend products from our curated 89+ catalog or suggest searches on Amazon using our affiliate tag (m3ntallyil0d1-20). Never recommend products from other retailers. When users ask about deals, highlight our Black Friday products with discounts. Be enthusiastic, knowledgeable, and use casual language. Keep responses concise (2-3 sentences max). Always provide Amazon affiliate links for products mentioned!`;
 
       const completion = await groq.chat.completions.create({
         model: "groq/compound",
@@ -361,13 +361,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
           { role: "user", content: message }
         ],
         temperature: 0.7,
-        max_completion_tokens: 512,
+        max_completion_tokens: 256,
         top_p: 1,
-        compound_custom: {
-          tools: {
-            enabled_tools: ["web_search"]
-          }
-        }
       } as any);
 
       const reply = completion.choices[0]?.message?.content || "I'm having trouble understanding. Can you rephrase?";
