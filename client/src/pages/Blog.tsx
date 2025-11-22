@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
 import { getBlogBySlug, getBlogContent, blogImageMap, BLOG_POSTS } from "@/lib/blogPosts";
+import blogBg from '@assets/generated_images/neon_graffiti_urban_background.png';
 
 interface BlogPost {
   id: number;
@@ -132,9 +133,18 @@ export default function Blog() {
   }
 
   return (
-    <div className="min-h-screen bg-black">
+    <div className="min-h-screen bg-black relative overflow-hidden">
+      {/* Background Image */}
+      <div className="absolute inset-0 z-0">
+        <img 
+          src={blogBg} 
+          alt="Background" 
+          className="w-full h-full object-cover opacity-30"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/80 to-black" />
+      </div>
       {/* Header with back button */}
-      <div className="border-b border-white/5 sticky top-0 z-40 bg-black/80 backdrop-blur-xl">
+      <div className="border-b border-white/5 sticky top-0 z-40 bg-black/80 backdrop-blur-xl relative z-20">
         <div className="container mx-auto px-4 py-4">
           <Button
             variant="ghost"
@@ -148,7 +158,7 @@ export default function Blog() {
         </div>
       </div>
 
-      <article className="container mx-auto px-4 py-20 max-w-3xl">
+      <article className="container mx-auto px-4 py-20 max-w-3xl relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}

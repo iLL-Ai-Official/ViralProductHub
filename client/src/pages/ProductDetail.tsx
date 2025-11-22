@@ -139,8 +139,17 @@ export default function ProductDetail() {
   }
 
   return (
-    <div className="min-h-screen bg-background text-foreground pt-20 pb-20">
-      <div className="container mx-auto px-4">
+    <div className="min-h-screen bg-background text-foreground pt-20 pb-20 relative overflow-hidden">
+      {/* Background Image */}
+      <div className="absolute inset-0 z-0">
+        <img 
+          src={productBg} 
+          alt="Background" 
+          className="w-full h-full object-cover opacity-40"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/70 to-background" />
+      </div>
+      <div className="container mx-auto px-4 relative z-10">
         <Button 
           variant="ghost" 
           onClick={() => setLocation("/")} 

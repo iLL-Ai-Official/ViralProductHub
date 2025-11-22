@@ -3,6 +3,7 @@ import { useLocation } from "wouter";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ChevronLeft } from "lucide-react";
+import signupBg from '@assets/generated_images/flowing_neon_light_background.png';
 
 export default function Signup() {
   const [, setLocation] = useLocation();
@@ -38,8 +39,17 @@ export default function Signup() {
   };
 
   return (
-    <div className="min-h-screen bg-black flex flex-col">
-      <div className="border-b border-white/5 bg-black/80 backdrop-blur-xl">
+    <div className="min-h-screen bg-black flex flex-col relative overflow-hidden">
+      {/* Background Image */}
+      <div className="absolute inset-0 z-0">
+        <img 
+          src={signupBg} 
+          alt="Background" 
+          className="w-full h-full object-cover opacity-30"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/80 to-black" />
+      </div>
+      <div className="border-b border-white/5 bg-black/80 backdrop-blur-xl relative z-20">
         <div className="container mx-auto px-4 py-4">
           <Button
             variant="ghost"
@@ -53,7 +63,7 @@ export default function Signup() {
         </div>
       </div>
 
-      <div className="flex-1 flex items-center justify-center px-4">
+      <div className="flex-1 flex items-center justify-center px-4 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}

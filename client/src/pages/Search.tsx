@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { ArrowLeft, Search as SearchIcon } from "lucide-react";
 import { useState, useEffect } from "react";
 import { combinedSearch } from "@/lib/search";
+import searchBg from '@assets/generated_images/neon_cyan_magenta_tech_background.png';
 
 export default function Search() {
   const [, params] = useRoute("/search/:query");
@@ -31,9 +32,18 @@ export default function Search() {
   };
 
   return (
-    <div className="min-h-screen bg-black">
+    <div className="min-h-screen bg-black relative overflow-hidden">
+      {/* Background Image */}
+      <div className="absolute inset-0 z-0">
+        <img 
+          src={searchBg} 
+          alt="Background" 
+          className="w-full h-full object-cover opacity-30"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/80 to-black" />
+      </div>
       {/* Header */}
-      <div className="border-b border-white/5 sticky top-0 z-40 bg-black/80 backdrop-blur-xl">
+      <div className="border-b border-white/5 sticky top-0 z-40 bg-black/80 backdrop-blur-xl relative z-20">
         <div className="container mx-auto px-4 py-4">
           <Button
             variant="ghost"
@@ -66,7 +76,7 @@ export default function Search() {
       </div>
 
       {/* Results */}
-      <div className="container mx-auto px-4 py-20">
+      <div className="container mx-auto px-4 py-20 relative z-10">
         <h1 className="text-4xl font-bold text-white mb-2">
           Search Results for "{query}"
         </h1>
