@@ -7,7 +7,7 @@ import { Link, useLocation } from "wouter";
 import { useState } from "react";
 
 // Import all unique product images
-import logo from '@assets/generated_images/graffiti_text_cutout_transparent_png.png';
+import logo from '@assets/itsill_store_no_bg_cleaner_1763779505436.png';
 import heroBg from '@assets/generated_images/abstract_neon_ai_network_background.png';
 import damascusKnife from '@assets/generated_images/damascus_carbon_tactical_knife.png';
 import flamethrower from '@assets/generated_images/adjustable_flamethrower_torch.png';
