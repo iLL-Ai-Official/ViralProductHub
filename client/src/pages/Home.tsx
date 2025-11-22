@@ -333,7 +333,7 @@ export default function Home() {
               <Sparkles className="w-5 h-5 text-white" />
             </div>
             <span className="text-xl font-bold font-[family-name:--font-display] tracking-wider">
-              THE BEST<span className="text-primary">STUFF</span>
+              itsiLL<span className="text-primary">.store</span>
             </span>
           </div>
 
@@ -387,14 +387,14 @@ export default function Home() {
             transition={{ duration: 0.8 }}
           >
             <Badge className="mb-6 bg-white/10 hover:bg-white/20 text-white px-4 py-2 backdrop-blur-sm border border-white/10 rounded-full text-sm uppercase tracking-widest">
-              As Seen In The Simulation
+              Amazon Affiliate Deals
             </Badge>
             <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold font-[family-name:--font-display] mb-6 leading-none tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-zinc-500 drop-shadow-[0_0_30px_rgba(255,255,255,0.3)]">
-              FUTURE TECH <br/>
-              <span className="text-primary drop-shadow-[0_0_30px_rgba(139,92,246,0.6)]">TODAY</span>
+              THE ILLEST <br/>
+              <span className="text-primary drop-shadow-[0_0_30px_rgba(139,92,246,0.6)]">PRODUCTS</span>
             </h1>
             <p className="text-xl md:text-2xl text-zinc-400 mb-10 max-w-2xl mx-auto leading-relaxed">
-              The viral gadgets breaking the internet. Curated from the most viewed AI-generated content.
+              The hottest products on Amazon. Curated viral gadgets with AI-generated Sora 2 prompts.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <Button size="lg" className="bg-primary hover:bg-primary/90 text-white px-8 py-6 text-lg rounded-full shadow-[0_0_20px_rgba(139,92,246,0.4)]" onClick={() => document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' })}>
