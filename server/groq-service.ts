@@ -119,7 +119,7 @@ const PRODUCTS = [
   { id: 69, name: "Vacuum Sealed Storage Bags", specs: "Reusable design, airtight seal, food-grade plastic, 10-pack variety sizes", amazonLink: generateAmazonLink("Vacuum Sealed Storage Bags") },
 ];
 
-type ToneModifier = "normal" | "craziness" | "virality" | "humor";
+type ToneModifier = "normal" | "craziness" | "virality" | "humor" | "satisfying" | "pov" | "transformation" | "unboxing" | "problem-solution";
 
 function buildSystemPrompt(tone: ToneModifier): string {
   const basePrompt = `You are a creative director for viral AI-generated videos using Sora 2. Create ENGAGING, creative video prompts showcasing REAL product features and capabilities.
@@ -172,6 +172,61 @@ AMPLIFIED FOR MAXIMUM HUMOR:
 - Create humor from practical, honest product demonstrations
 - Use timing and editing for comedic effect
 - Keep all humor grounded in what the product actually does`,
+    satisfying: basePrompt + `
+
+SATISFYING STYLE - ASMR/RELAXING FORMAT:
+- Show smooth, deliberate movements and close-ups
+- Focus on satisfying textures, sounds, and tactile elements
+- Use slow-motion shots for dramatic effect
+- Include product details and mechanisms in action
+- Create calming background music or ambient sounds
+- Emphasize the pleasure of using this product
+- Show peaceful, meditative product interactions
+- Build visual satisfaction through precise movements`,
+    pov: basePrompt + `
+
+FIRST-PERSON POV STYLE:
+- Shoot from the user's perspective as if they're holding/using the product
+- Use hand movements and first-person camera angles
+- Show the product through the user's eyes
+- Include immersive point-of-view shots
+- Make viewers feel like they're experiencing the product directly
+- Include perspective shifts and interactive-style elements
+- Create an immersive, "you are there" experience
+- Show how naturally the product integrates into daily use`,
+    transformation: basePrompt + `
+
+TRANSFORMATION/BEFORE-AFTER STYLE:
+- Show a clear "before" state and "after" state
+- Highlight the dramatic change the product creates
+- Use split-screen or transition effects to show transformation
+- Demonstrate the product solving a specific problem
+- Make the improvement visually obvious and compelling
+- Show the journey from problem to solution
+- Use satisfying transition moments
+- Emphasize the positive impact the product has`,
+    unboxing: basePrompt + `
+
+UNBOXING EXPERIENCE STYLE:
+- Start with the product unopened/packaged
+- Reveal the unboxing process step-by-step
+- Show packaging design, protection, and presentation
+- Highlight what's included and how it's organized
+- Showcase the first moment of product discovery
+- Use close-ups of packaging, details, and accessories
+- Build excitement through the reveal process
+- Include the tactile experience of opening and exploring`,
+    "problem-solution": basePrompt + `
+
+PROBLEM-SOLUTION STYLE:
+- Open by clearly showing a real problem or pain point
+- Demonstrate the struggle or frustration in relatable terms
+- Introduce the product as the solution
+- Show step-by-step how the product solves the problem
+- Highlight the relief and improvement after using it
+- Focus on practical, tangible benefits
+- Make the solution feel obvious and necessary
+- End with satisfied user experiencing the benefit`,
   };
 
   return toneModifiers[tone];

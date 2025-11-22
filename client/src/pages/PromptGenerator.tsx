@@ -106,7 +106,7 @@ export default function PromptGenerator() {
     }
   };
 
-  const regenerateWithTone = (tone: "craziness" | "virality" | "humor") => {
+  const regenerateWithTone = (tone: "craziness" | "virality" | "humor" | "satisfying" | "pov" | "transformation" | "unboxing" | "problem-solution") => {
     if (activeTab === "describe" && productDescription) {
       dynamicGenerateMutation.mutate({ description: productDescription, tone });
     } else {
@@ -361,10 +361,50 @@ export default function PromptGenerator() {
                     </div>
                   </div>
 
-                  {/* Tone Modifier Buttons */}
+                  {/* Prompt Styles */}
                   <div className="space-y-2">
-                    <p className="text-sm text-zinc-400">Adjust the vibe:</p>
+                    <p className="text-sm text-zinc-400">Try different video styles:</p>
                     <div className="grid grid-cols-3 gap-2">
+                      <Button
+                        onClick={() => regenerateWithTone("satisfying")}
+                        className="bg-blue-900/30 hover:bg-blue-900/50 border border-blue-500/30 text-blue-300 text-sm"
+                        disabled={generateMutation.isPending}
+                        data-testid="button-style-satisfying"
+                      >
+                        ✨ Satisfying
+                      </Button>
+                      <Button
+                        onClick={() => regenerateWithTone("pov")}
+                        className="bg-purple-900/30 hover:bg-purple-900/50 border border-purple-500/30 text-purple-300 text-sm"
+                        disabled={generateMutation.isPending}
+                        data-testid="button-style-pov"
+                      >
+                        👁️ POV
+                      </Button>
+                      <Button
+                        onClick={() => regenerateWithTone("transformation")}
+                        className="bg-cyan-900/30 hover:bg-cyan-900/50 border border-cyan-500/30 text-cyan-300 text-sm"
+                        disabled={generateMutation.isPending}
+                        data-testid="button-style-transformation"
+                      >
+                        🔄 Transform
+                      </Button>
+                      <Button
+                        onClick={() => regenerateWithTone("unboxing")}
+                        className="bg-amber-900/30 hover:bg-amber-900/50 border border-amber-500/30 text-amber-300 text-sm"
+                        disabled={generateMutation.isPending}
+                        data-testid="button-style-unboxing"
+                      >
+                        📦 Unboxing
+                      </Button>
+                      <Button
+                        onClick={() => regenerateWithTone("problem-solution")}
+                        className="bg-green-900/30 hover:bg-green-900/50 border border-green-500/30 text-green-300 text-sm"
+                        disabled={generateMutation.isPending}
+                        data-testid="button-style-problem-solution"
+                      >
+                        💡 Problem→Solution
+                      </Button>
                       <Button
                         onClick={() => regenerateWithTone("craziness")}
                         className="bg-orange-900/30 hover:bg-orange-900/50 border border-orange-500/30 text-orange-300 text-sm"
@@ -373,6 +413,9 @@ export default function PromptGenerator() {
                       >
                         🎢 Craziness
                       </Button>
+                    </div>
+                    <p className="text-xs text-zinc-500 mt-2">Or keep the energy high:</p>
+                    <div className="grid grid-cols-2 gap-2">
                       <Button
                         onClick={() => regenerateWithTone("virality")}
                         className="bg-rose-900/30 hover:bg-rose-900/50 border border-rose-500/30 text-rose-300 text-sm"
