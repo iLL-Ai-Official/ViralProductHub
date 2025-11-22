@@ -9,6 +9,12 @@ const groq = new Groq({
 // Path to discovered products file
 const DISCOVERED_PRODUCTS_PATH = path.join(process.cwd(), "server", "discovered-products.json");
 
+// Generate Amazon affiliate link
+function generateAmazonLink(productName: string): string {
+  const searchQuery = encodeURIComponent(productName);
+  return `https://www.amazon.com/s?k=${searchQuery}&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl`;
+}
+
 function loadDiscoveredProducts(): any[] {
   try {
     if (fs.existsSync(DISCOVERED_PRODUCTS_PATH)) {
@@ -29,12 +35,13 @@ function saveDiscoveredProduct(product: { name: string; specs: string }): void {
     const exists = discovered.some(p => p.name.toLowerCase() === product.name.toLowerCase());
     if (exists) return;
     
-    // Add new product with auto-increment ID
+    // Add new product with auto-increment ID and Amazon link
     const newId = Math.max(...discovered.map(p => p.id || 0), 100) + 1;
     const newProduct = {
       id: newId,
       name: product.name,
       specs: product.specs,
+      amazonLink: generateAmazonLink(product.name),
       discoveredAt: new Date().toISOString(),
     };
     
@@ -86,30 +93,30 @@ async function searchProductsWithGroq(userQuery: string): Promise<{ name: string
 }
 
 const PRODUCTS = [
-  { id: 1, name: "Damascus Carbon Tactical Knife", specs: "Premium Damascus steel, carbon fiber handle, 3.5\" blade, professional edge retention" },
-  { id: 2, name: "Adjustable Flamethrower Torch", specs: "Professional grade, adjustable flame control, 10ft range, portable design" },
-  { id: 3, name: "Red Laser Pointer Pro", specs: "Industrial-grade, 500m range, pinpoint accuracy, waterproof, 5mW power" },
-  { id: 4, name: "Pearl Handle Luxury Knife", specs: "Mother-of-pearl inlay, Damascus blade, vintage style, 4\" blade" },
-  { id: 5, name: "Tactical Flashlight Laser", specs: "Military-grade, integrated red laser, 1000 lumens, aluminum body" },
-  { id: 6, name: "Levitating Moon Lamp Pro", specs: "Magnetic suspension, 3D printed lunar surface, 360° rotation, USB powered" },
-  { id: 7, name: "Professional Phone Gimbal", specs: "3-axis stabilization, AI tracking, 30-min battery, 4K compatible" },
-  { id: 8, name: "Smart Temperature Mug", specs: "Digital display, maintains 40-60°C, 400ml capacity, wireless charging" },
-  { id: 9, name: "RGB Cloud Light Pro", specs: "Sound-reactive LEDs, 16 color modes, 500W power, smart app control" },
-  { id: 10, name: "AR Smart Glasses", specs: "Holographic display, gesture control, 8-hour battery, 1080p resolution" },
-  { id: 56, name: "Professional Martial Arts Nunchucks", specs: "Black wooden sticks, professional chain link, training weapon, durable construction" },
-  { id: 57, name: "Tactical Combat Dagger", specs: "Sharp blade, black tactical handle, professional combat blade, utility knife" },
-  { id: 58, name: "Net Gun Launcher", specs: "Projectile launcher, extends 20 feet, bright tactical design, outdoor range" },
-  { id: 59, name: "Suction Cup Wall Climber", specs: "Adhesive suction hands, colorful design, climbs smooth surfaces, reusable" },
-  { id: 60, name: "Flying Boomerang Toy", specs: "Aerodynamic design, returns to thrower, 50-foot flight range, red and yellow colors" },
-  { id: 61, name: "Ninja Shuriken Throwing Stars", specs: "Metal star throwing weapons, 6-piece set, leather pouch included, professional grade" },
-  { id: 62, name: "Brass Knuckles Self Defense", specs: "Gold metallic finish, palm grip design, compact pocket size, self-defense weapon" },
-  { id: 63, name: "Boxing Protective Headgear", specs: "Black padded protection, adjustable sizing, foam padding, combat sports approved" },
-  { id: 64, name: "Safety Protective Glasses", specs: "Clear transparent lens, black frame, lab-grade protection, impact resistant" },
-  { id: 65, name: "Pistol Shaped Lighter", specs: "Metal construction, tactical black design, windproof flame, 3 inch long" },
-  { id: 66, name: "Glass Water Pipe", specs: "Hand-blown glass, multiple chambers, 10 inch height, decorative design" },
-  { id: 67, name: "Decorative Glass Smoking Pipe", specs: "Artistic hand-blown design, colorful patterns, 4 inch length, tobacco use" },
-  { id: 68, name: "Rolling Papers Bundle", specs: "Premium natural gum, includes rolling machine, multiple packs, all tobacco use" },
-  { id: 69, name: "Vacuum Sealed Storage Bags", specs: "Reusable design, airtight seal, food-grade plastic, 10-pack variety sizes" },
+  { id: 1, name: "Damascus Carbon Tactical Knife", specs: "Premium Damascus steel, carbon fiber handle, 3.5\" blade, professional edge retention", amazonLink: generateAmazonLink("Damascus Carbon Tactical Knife") },
+  { id: 2, name: "Adjustable Flamethrower Torch", specs: "Professional grade, adjustable flame control, 10ft range, portable design", amazonLink: generateAmazonLink("Adjustable Flamethrower Torch") },
+  { id: 3, name: "Red Laser Pointer Pro", specs: "Industrial-grade, 500m range, pinpoint accuracy, waterproof, 5mW power", amazonLink: generateAmazonLink("Red Laser Pointer Pro") },
+  { id: 4, name: "Pearl Handle Luxury Knife", specs: "Mother-of-pearl inlay, Damascus blade, vintage style, 4\" blade", amazonLink: generateAmazonLink("Pearl Handle Luxury Knife") },
+  { id: 5, name: "Tactical Flashlight Laser", specs: "Military-grade, integrated red laser, 1000 lumens, aluminum body", amazonLink: generateAmazonLink("Tactical Flashlight Laser") },
+  { id: 6, name: "Levitating Moon Lamp Pro", specs: "Magnetic suspension, 3D printed lunar surface, 360° rotation, USB powered", amazonLink: generateAmazonLink("Levitating Moon Lamp Pro") },
+  { id: 7, name: "Professional Phone Gimbal", specs: "3-axis stabilization, AI tracking, 30-min battery, 4K compatible", amazonLink: generateAmazonLink("Professional Phone Gimbal") },
+  { id: 8, name: "Smart Temperature Mug", specs: "Digital display, maintains 40-60°C, 400ml capacity, wireless charging", amazonLink: generateAmazonLink("Smart Temperature Mug") },
+  { id: 9, name: "RGB Cloud Light Pro", specs: "Sound-reactive LEDs, 16 color modes, 500W power, smart app control", amazonLink: generateAmazonLink("RGB Cloud Light Pro") },
+  { id: 10, name: "AR Smart Glasses", specs: "Holographic display, gesture control, 8-hour battery, 1080p resolution", amazonLink: generateAmazonLink("AR Smart Glasses") },
+  { id: 56, name: "Professional Martial Arts Nunchucks", specs: "Black wooden sticks, professional chain link, training weapon, durable construction", amazonLink: generateAmazonLink("Professional Martial Arts Nunchucks") },
+  { id: 57, name: "Tactical Combat Dagger", specs: "Sharp blade, black tactical handle, professional combat blade, utility knife", amazonLink: generateAmazonLink("Tactical Combat Dagger") },
+  { id: 58, name: "Net Gun Launcher", specs: "Projectile launcher, extends 20 feet, bright tactical design, outdoor range", amazonLink: generateAmazonLink("Net Gun Launcher") },
+  { id: 59, name: "Suction Cup Wall Climber", specs: "Adhesive suction hands, colorful design, climbs smooth surfaces, reusable", amazonLink: generateAmazonLink("Suction Cup Wall Climber") },
+  { id: 60, name: "Flying Boomerang Toy", specs: "Aerodynamic design, returns to thrower, 50-foot flight range, red and yellow colors", amazonLink: generateAmazonLink("Flying Boomerang Toy") },
+  { id: 61, name: "Ninja Shuriken Throwing Stars", specs: "Metal star throwing weapons, 6-piece set, leather pouch included, professional grade", amazonLink: generateAmazonLink("Ninja Shuriken Throwing Stars") },
+  { id: 62, name: "Brass Knuckles Self Defense", specs: "Gold metallic finish, palm grip design, compact pocket size, self-defense weapon", amazonLink: generateAmazonLink("Brass Knuckles Self Defense") },
+  { id: 63, name: "Boxing Protective Headgear", specs: "Black padded protection, adjustable sizing, foam padding, combat sports approved", amazonLink: generateAmazonLink("Boxing Protective Headgear") },
+  { id: 64, name: "Safety Protective Glasses", specs: "Clear transparent lens, black frame, lab-grade protection, impact resistant", amazonLink: generateAmazonLink("Safety Protective Glasses") },
+  { id: 65, name: "Pistol Shaped Lighter", specs: "Metal construction, tactical black design, windproof flame, 3 inch long", amazonLink: generateAmazonLink("Pistol Shaped Lighter") },
+  { id: 66, name: "Glass Water Pipe", specs: "Hand-blown glass, multiple chambers, 10 inch height, decorative design", amazonLink: generateAmazonLink("Glass Water Pipe") },
+  { id: 67, name: "Decorative Glass Smoking Pipe", specs: "Artistic hand-blown design, colorful patterns, 4 inch length, tobacco use", amazonLink: generateAmazonLink("Decorative Glass Smoking Pipe") },
+  { id: 68, name: "Rolling Papers Bundle", specs: "Premium natural gum, includes rolling machine, multiple packs, all tobacco use", amazonLink: generateAmazonLink("Rolling Papers Bundle") },
+  { id: 69, name: "Vacuum Sealed Storage Bags", specs: "Reusable design, airtight seal, food-grade plastic, 10-pack variety sizes", amazonLink: generateAmazonLink("Vacuum Sealed Storage Bags") },
 ];
 
 type ToneModifier = "normal" | "craziness" | "virality" | "humor";
