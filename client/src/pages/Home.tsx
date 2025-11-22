@@ -224,8 +224,6 @@ const PREMIUM_BRANDS = [
   { id: 112, title: "iPad Pro 12.9 2024", price: "$1,099.00", originalPrice: "$1,299.00", rating: 4.8, reviews: 4321, description: "Powerful tablet with M2 chip and stunning display.", isNew: true, amazonLink: "https://www.amazon.com/s?k=ipad+pro+12+9+2024&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
 ];
 
-];
-
 export default function Home() {
   const [, setLocation] = useLocation();
   const [searchInput, setSearchInput] = useState("");
