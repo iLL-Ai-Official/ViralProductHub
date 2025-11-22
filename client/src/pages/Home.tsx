@@ -8,7 +8,7 @@ import { useState } from "react";
 
 // Import all unique product images
 import logo from '@assets/itsill_store_no_bg_cleaner_1763779505436.png';
-import heroBg from '@assets/generated_images/abstract_neon_ai_network_background.png';
+import heroBg from '@assets/generated_images/neon_cyan_magenta_tech_background.png';
 import damascusKnife from '@assets/generated_images/damascus_carbon_tactical_knife.png';
 import flamethrower from '@assets/generated_images/adjustable_flamethrower_torch.png';
 import laserPointer from '@assets/generated_images/red_laser_pointer_pro.png';
@@ -373,9 +373,9 @@ export default function Home() {
           <img 
             src={heroBg} 
             alt="Background" 
-            className="w-full h-full object-cover opacity-60"
+            className="w-full h-full object-cover opacity-80"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/60 to-background" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/50 to-background" />
         </div>
 
         {/* Hero Content */}

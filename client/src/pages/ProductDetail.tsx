@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { motion } from "framer-motion";
 import { getRelatedProducts } from "@/lib/search";
+import productBg from '@assets/generated_images/flowing_neon_light_background.png';
 
 // Import all product images
 import damascusKnife from '@assets/generated_images/damascus_carbon_tactical_knife.png';
