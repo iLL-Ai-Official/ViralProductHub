@@ -6,6 +6,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { Copy, Zap, Search } from "lucide-react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import promptBg from '@assets/generated_images/neon_graffiti_urban_background.png';
+import { PRODUCTS } from "@/data/products";
 
 interface GeneratedPrompt {
   id: string;
@@ -57,15 +58,8 @@ export default function PromptGenerator() {
     },
   });
 
-  const { data: products } = useQuery({
-    queryKey: ["products"],
-    queryFn: async () => {
-      const response = await fetch("/api/products");
-      const data = await response.json();
-      return data.data;
-    },
-    staleTime: Infinity,
-  });
+  // Use itsiLL.store products from shared data
+  const products = PRODUCTS;
 
   const { data: promptHistory } = useQuery({
     queryKey: ["prompts"],
@@ -91,8 +85,8 @@ export default function PromptGenerator() {
       setCurrentProductId(productId);
       generateMutation.mutate({ productId });
     } else {
-      const foundProduct = products?.find((p: any) => 
-        p.name.toLowerCase().includes(searchInput.toLowerCase())
+      const foundProduct = products.find((p) => 
+        p.title.toLowerCase().includes(searchInput.toLowerCase())
       );
       if (foundProduct) {
         setCurrentProductId(foundProduct.id);
@@ -110,12 +104,12 @@ export default function PromptGenerator() {
     }
   };
 
-  const filteredProducts = products?.filter((p: any) =>
+  const filteredProducts = products.filter((p) =>
     searchInput.trim() === "" 
       ? false 
-      : p.name.toLowerCase().includes(searchInput.toLowerCase()) ||
+      : p.title.toLowerCase().includes(searchInput.toLowerCase()) ||
         p.id.toString().includes(searchInput)
-  ) || [];
+  );
 
   return (
     <div className="min-h-screen bg-background text-foreground pt-20 pb-10 relative overflow-hidden">
@@ -197,17 +191,18 @@ export default function PromptGenerator() {
                     />
                     {filteredProducts.length > 0 && (
                       <div className="absolute top-full left-0 right-0 mt-2 bg-black border border-white/20 rounded-lg overflow-hidden z-10 max-h-48 overflow-y-auto">
-                        {filteredProducts.slice(0, 8).map((product: any) => (
+                        {filteredProducts.slice(0, 8).map((product) => (
                           <button
                             key={product.id}
                             type="button"
                             onClick={() => {
-                              generateMutation.mutate(product.id);
+                              setCurrentProductId(product.id);
+                              generateMutation.mutate({ productId: product.id });
                               setSearchInput("");
                             }}
                             className="w-full text-left px-4 py-2 text-white hover:bg-white/10 border-b border-white/5 last:border-b-0 text-sm transition-colors"
                           >
-                            <span className="font-semibold">{product.name}</span>
+                            <span className="font-semibold">{product.title}</span>
                             <span className="text-xs text-zinc-500 ml-2">#{product.id}</span>
                           </button>
                         ))}
@@ -250,7 +245,7 @@ export default function PromptGenerator() {
                       </>
                     )}
                   </Button>
-                  {products?.slice(0, 5).map((product: any) => (
+                  {products.slice(0, 5).map((product) => (
                     <Button
                       key={product.id}
                       onClick={() => {
@@ -262,7 +257,7 @@ export default function PromptGenerator() {
                       disabled={generateMutation.isPending}
                       data-testid={`button-product-${product.id}`}
                     >
-                      {product.name.split(" ")[0]}
+                      {product.title.split(" ")[0]}
                     </Button>
                   ))}
                 </div>
@@ -273,7 +268,7 @@ export default function PromptGenerator() {
               {/* Describe Tab */}
               {activeTab === "describe" && (
               <div className="space-y-4">
-                <p className="text-sm text-zinc-400">Describe any product you want a viral video prompt for, and we'll find it using AI web search.</p>
+                <p className="text-sm text-zinc-400">Describe any product from itsiLL.store or anywhere on Amazon, and we'll find it using AI web search and generate a viral prompt.</p>
                 <form
                   onSubmit={(e) => {
                     e.preventDefault();
