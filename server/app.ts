@@ -38,6 +38,19 @@ app.use(express.json({
 }));
 app.use(express.urlencoded({ extended: false }));
 
+// Cache control middleware - prevent stale content issues
+app.use((req, res, next) => {
+  // Never cache HTML files
+  if (req.path.endsWith('.html') || req.path === '/') {
+    res.set('Cache-Control', 'no-cache, no-store, must-revalidate, max-age=0');
+    res.set('Pragma', 'no-cache');
+    res.set('Expires', '0');
+  }
+  // Cache-bust on every deployment for other assets
+  res.set('ETag', `"${Date.now()}"`);
+  next();
+});
+
 // Session middleware
 app.use(
   session({
