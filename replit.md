@@ -73,6 +73,63 @@
 - GitHub-style version control
 - Environment variable management
 - Service worker (PWA)
+- **Advanced cache-busting strategy** (prevents stale content issues)
+
+---
+
+## Cache-Busting Strategy 🔄
+
+**Problem Solved**: Site was only loading properly after manually clearing browser cache (~10KB), causing users to see outdated content.
+
+### Implementation
+
+**Service Worker (`client/public/sw.js`)**
+- Static build-time version string (format: `YYYYMMDD-###`)
+- Network-only for API calls (never cached, always fresh)
+- Cache-first for static assets with offline fallback
+- Automatic cleanup of old caches on deployment
+
+**Server Cache Headers (`server/app.ts`)**
+- HTML files: `no-cache, no-store` (always fresh)
+- Service worker: `no-cache` (critical for updates)
+- API responses: `no-cache` (dynamic data)
+- Hashed assets: `max-age=31536000, immutable` (1 year)
+- Unhashed assets: `max-age=3600, must-revalidate` (1 hour)
+
+**Vite Build**
+- Automatic content hashing for JS/CSS bundles
+- Format: `main-B3f5c1e8.js` (hyphenated hash)
+- Enables long-term caching of static assets
+
+### Deployment Process ⚠️ IMPORTANT
+
+**Before each deployment, increment the service worker version:**
+
+1. Open `client/public/sw.js`
+2. Update `CACHE_VERSION` line:
+   ```javascript
+   const CACHE_VERSION = "20251122-001"; // ← Increment this
+   ```
+3. Format: `YYYYMMDD-NNN` (date + 3-digit sequential number)
+4. Example progression:
+   - `20251122-001` → `20251122-002` (same day)
+   - `20251122-001` → `20251123-001` (next day)
+
+**Why This Matters**: The version string ensures all browsers receive the same cache version per deployment. Without incrementing, users may continue seeing old cached content.
+
+### Testing Cache Headers
+
+After deployment, verify with curl:
+```bash
+# HTML (should be no-cache)
+curl -I http://localhost:5000/ | grep Cache-Control
+
+# Service worker (should be no-cache)
+curl -I http://localhost:5000/sw.js | grep Cache-Control
+
+# API (should be no-cache)
+curl -I http://localhost:5000/api/products | grep Cache-Control
+```
 
 ---
 
