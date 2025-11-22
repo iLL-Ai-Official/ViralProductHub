@@ -353,25 +353,36 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
       
-      // Real products from catalog
+      // Real products from catalog - link to product detail pages on site
       const realProducts = [
-        { name: "Red Laser Pointer Pro", price: "$29.99", discount: "$49.99", link: "https://www.amazon.com/s?k=high+power+laser+pointer&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
-        { name: "Tactical Flashlight Laser", price: "$39.99", discount: "$59.99", link: "https://www.amazon.com/s?k=tactical+flashlight+laser&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
-        { name: "Damascus Carbon Tactical Knife", price: "$249.99", discount: "$349.99", link: "https://www.amazon.com/s?k=damascus+tactical+knife&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
-        { name: "Professional Phone Gimbal", price: "$149.00", discount: "$199.00", link: "https://www.amazon.com/s?k=phone+gimbal+stabilizer&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
-        { name: "RGB Cloud Light Pro", price: "$59.99", discount: "$79.99", link: "https://www.amazon.com/s?k=cloud+light+led&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
-        { name: "8K Webcam Ultra", price: "$199.99", discount: "$249.99", link: "https://www.amazon.com/s?k=webcam+8k&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
-        { name: "Premium Wireless Earbuds", price: "$129.99", discount: "$179.99", link: "https://www.amazon.com/s?k=wireless+earbuds&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
-        { name: "Luxury Smartwatch", price: "$399.99", discount: "$499.99", link: "https://www.amazon.com/s?k=luxury+smartwatch&linkCode=ll2&tag=m3ntallyil0d1-20&language=en_US&ref_=as_li_ss_tl" },
+        { id: 3, name: "Red Laser Pointer Pro", price: "$29.99", discount: "$49.99" },
+        { id: 5, name: "Tactical Flashlight Laser", price: "$39.99", discount: "$59.99" },
+        { id: 1, name: "Damascus Carbon Tactical Knife", price: "$249.99", discount: "$349.99" },
+        { id: 7, name: "Professional Phone Gimbal", price: "$149.00", discount: "$199.00" },
+        { id: 9, name: "RGB Cloud Light Pro", price: "$59.99", discount: "$79.99" },
+        { id: 16, name: "8K Webcam Ultra", price: "$199.99", discount: "$249.99" },
+        { id: 38, name: "Premium Wireless Earbuds", price: "$129.99", discount: "$179.99" },
+        { id: 44, name: "Luxury Smartwatch", price: "$399.99", discount: "$499.99" },
+        { id: 6, name: "Levitating Moon Lamp Pro", price: "$89.99", discount: "$129.99" },
+        { id: 12, name: "RGB Mechanical Keyboard", price: "$159.99", discount: "$199.99" },
+        { id: 26, name: "Mini 4K Drone Pro", price: "$299.00" },
+        { id: 10, name: "AR Smart Glasses", price: "$599.99", discount: "$799.99" },
       ];
       
-      const productsContext = realProducts.map(p => `- ${p.name} (${p.price}, was ${p.discount}): ${p.link}`).join('\n');
+      const productsContext = realProducts.map(p => {
+        const priceInfo = p.discount ? `${p.price}, was ${p.discount}` : p.price;
+        return `- ${p.name} (${priceInfo}): /product/${p.id}`;
+      }).join('\n');
       
-      const systemPrompt = `You are the friendly itsiLL Assistant for itsiLL.store. You ONLY recommend these REAL products with working affiliate links:
+      const systemPrompt = `You are the friendly itsiLL Assistant for itsiLL.store. You ONLY recommend these REAL products from our catalog:
 
 ${productsContext}
 
-When users ask for recommendations or deals, suggest products from this list ONLY and include the exact link provided. Never make up product names or links. Be enthusiastic, use casual language, keep responses to 2-3 sentences. Always include clickable links!`;
+IMPORTANT: When recommending products, format links as markdown: [Product Name](/product/id)
+
+Example response: "Check out the [Red Laser Pointer Pro](/product/3) for just $29.99!"
+
+Never make up product names or links. Be enthusiastic, use casual language, keep responses to 2-3 sentences. Always format product links in markdown!`;
 
       const completion = await groq.chat.completions.create({
         model: "groq/compound",

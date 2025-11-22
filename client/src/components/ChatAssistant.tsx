@@ -10,27 +10,69 @@ interface Message {
   timestamp: Date;
 }
 
-// Parse text and convert URLs to clickable links
+// Parse text and convert URLs/markdown links to clickable links
 function parseLinksInText(text: string) {
-  const urlRegex = /(https?:\/\/[^\s]+)/g;
-  const parts = text.split(urlRegex);
-  
-  return parts.map((part, index) => {
-    if (urlRegex.test(part)) {
-      return (
-        <a
-          key={index}
-          href={part}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-cyan-400 hover:text-cyan-300 underline break-words"
-        >
-          {part}
-        </a>
-      );
+  // First, handle markdown-style links: [text](url)
+  const markdownLinkRegex = /\[([^\]]+)\]\(([^)]+)\)/g;
+  const parts: React.ReactNode[] = [];
+  let lastIndex = 0;
+  let match;
+
+  while ((match = markdownLinkRegex.exec(text)) !== null) {
+    // Add text before the link
+    if (match.index > lastIndex) {
+      const beforeText = text.substring(lastIndex, match.index);
+      parts.push(<span key={`text-${lastIndex}`}>{beforeText}</span>);
     }
-    return <span key={index}>{part}</span>;
-  });
+
+    const linkText = match[1];
+    const linkUrl = match[2];
+    
+    // Determine if it's an internal or external link
+    const isInternal = linkUrl.startsWith('/');
+    
+    parts.push(
+      <a
+        key={`link-${match.index}`}
+        href={linkUrl}
+        {...(isInternal ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+        className="text-cyan-400 hover:text-cyan-300 underline break-words"
+      >
+        {linkText}
+      </a>
+    );
+
+    lastIndex = match.index + match[0].length;
+  }
+
+  // Add remaining text
+  if (lastIndex < text.length) {
+    const remainingText = text.substring(lastIndex);
+    
+    // Also handle plain URLs in the remaining text
+    const urlRegex = /(https?:\/\/[^\s]+)/g;
+    const urlParts = remainingText.split(urlRegex);
+    
+    urlParts.forEach((part, index) => {
+      if (urlRegex.test(part)) {
+        parts.push(
+          <a
+            key={`url-${lastIndex}-${index}`}
+            href={part}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-cyan-400 hover:text-cyan-300 underline break-words"
+          >
+            {part}
+          </a>
+        );
+      } else {
+        parts.push(<span key={`span-${lastIndex}-${index}`}>{part}</span>);
+      }
+    });
+  }
+
+  return parts.length > 0 ? parts : text;
 }
 
 export function ChatAssistant() {

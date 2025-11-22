@@ -30,7 +30,8 @@
 ✅ 36 comprehensive blog posts with 3 images each  
 ✅ Full-text search (products + blogs)  
 ✅ Related products/blogs recommendations  
-✅ AI Sora 2 video prompt generator  
+✅ AI Sora 2 video prompt generator with 9 styles (Satisfying, POV, Transform, Unboxing, Problem-Solution, Craziness, Virality, Humor, Normal)  
+✅ AI chat assistant with direct product links (links to `/product/{id}` pages)  
 ✅ Black Friday & Premium Brand Picks sections  
 ✅ Professional logo & SEO meta tags  
 ✅ Mobile-responsive design  
