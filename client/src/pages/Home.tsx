@@ -730,13 +730,15 @@ export default function Home() {
           </div>
 
           <div className="text-center mt-12">
-            <Button 
-              size="lg" 
-              className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold px-12 py-6 rounded-full text-lg"
-              data-testid="button-view-all-blogs"
-            >
-              View All 100+ Articles →
-            </Button>
+            <Link href="/blog">
+              <Button 
+                size="lg" 
+                className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold px-12 py-6 rounded-full text-lg"
+                data-testid="button-view-all-blogs"
+              >
+                View All 100+ Articles →
+              </Button>
+            </Link>
           </div>
         </div>
       </section>
