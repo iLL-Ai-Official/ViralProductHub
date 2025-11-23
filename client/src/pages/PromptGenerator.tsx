@@ -20,8 +20,6 @@ export default function PromptGenerator() {
   const [copied, setCopied] = useState(false);
   const [searchInput, setSearchInput] = useState("");
   const [currentProductId, setCurrentProductId] = useState<number | undefined>(undefined);
-  const [productDescription, setProductDescription] = useState("");
-  const [activeTab, setActiveTab] = useState<"browse" | "describe">("browse");
 
   const generateMutation = useMutation({
     mutationFn: async ({ productId, tone = "normal" }: { productId?: number; tone?: string }) => {
@@ -38,25 +36,6 @@ export default function PromptGenerator() {
     },
   });
 
-  const dynamicGenerateMutation = useMutation({
-    mutationFn: async ({ description, tone = "normal" }: { description: string; tone?: string }) => {
-      const response = await fetch("/api/generate-prompt-dynamic", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ productDescription: description, tone }),
-      });
-      if (!response.ok) {
-        const error = await response.json();
-        throw new Error(error.error || "Failed to generate prompt");
-      }
-      const data = await response.json();
-      return data.data;
-    },
-    onSuccess: (data) => {
-      setSelectedPrompt(data);
-      setProductDescription("");
-    },
-  });
 
   // Fetch products from API (includes discovered products from Amazon)
   const { data: productsData } = useQuery({
@@ -107,11 +86,7 @@ export default function PromptGenerator() {
   };
 
   const regenerateWithTone = (tone: "craziness" | "virality" | "humor" | "satisfying" | "pov" | "transformation" | "unboxing" | "problem-solution") => {
-    if (activeTab === "describe" && productDescription) {
-      dynamicGenerateMutation.mutate({ description: productDescription, tone });
-    } else {
-      generateMutation.mutate({ productId: currentProductId, tone });
-    }
+    generateMutation.mutate({ productId: currentProductId, tone });
   };
 
   const filteredProducts = products?.filter((p: any) =>
@@ -156,37 +131,11 @@ export default function PromptGenerator() {
               animate={{ opacity: 1, y: 0 }}
               className="glass-card rounded-xl p-6 space-y-4"
             >
-              <div className="flex items-center justify-between mb-4">
-                <h2 className="text-2xl font-bold">Find a Product</h2>
-                <div className="flex gap-2 bg-white/5 p-1 rounded-lg border border-white/10">
-                  <button
-                    onClick={() => setActiveTab("browse")}
-                    className={`px-4 py-2 rounded text-sm font-medium transition-all ${
-                      activeTab === "browse"
-                        ? "bg-primary text-white"
-                        : "text-zinc-400 hover:text-white"
-                    }`}
-                    data-testid="tab-browse"
-                  >
-                    Browse
-                  </button>
-                  <button
-                    onClick={() => setActiveTab("describe")}
-                    className={`px-4 py-2 rounded text-sm font-medium transition-all ${
-                      activeTab === "describe"
-                        ? "bg-primary text-white"
-                        : "text-zinc-400 hover:text-white"
-                    }`}
-                    data-testid="tab-describe"
-                  >
-                    Describe
-                  </button>
-                </div>
+              <div className="mb-4">
+                <h2 className="text-2xl font-bold">Browse Products</h2>
+                <p className="text-sm text-zinc-400 mt-2">Select from our curated catalog of 89 products to generate viral video prompts</p>
               </div>
 
-              {/* Browse Tab */}
-              {activeTab === "browse" && (
-              <>
               {/* Search Input */}
               <form onSubmit={handleSearch} className="relative">
                 <div className="flex gap-2">
@@ -272,56 +221,7 @@ export default function PromptGenerator() {
                   ))}
                 </div>
               </div>
-              </>
-              )}
 
-              {/* Describe Tab */}
-              {activeTab === "describe" && (
-              <div className="space-y-4">
-                <p className="text-sm text-zinc-400">Describe any product from itsiLL.store or anywhere on Amazon, and we'll find it using AI web search and generate a viral prompt.</p>
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    if (productDescription.trim()) {
-                      dynamicGenerateMutation.mutate({ description: productDescription });
-                    }
-                  }}
-                  className="space-y-3"
-                >
-                  <textarea
-                    placeholder="Example: A waterproof Bluetooth speaker for travel, compact with 30-hour battery life..."
-                    value={productDescription}
-                    onChange={(e) => setProductDescription(e.target.value)}
-                    className="w-full bg-white/5 border border-white/20 rounded-lg px-4 py-3 text-white placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary/50 resize-none"
-                    rows={4}
-                    data-testid="textarea-product-description"
-                  />
-                  <Button
-                    type="submit"
-                    className="w-full bg-primary hover:bg-primary/90 text-white"
-                    disabled={dynamicGenerateMutation.isPending || !productDescription.trim()}
-                    data-testid="button-generate-from-description"
-                  >
-                    {dynamicGenerateMutation.isPending ? (
-                      <>
-                        <Spinner className="w-4 h-4 mr-2" />
-                        Searching & Generating...
-                      </>
-                    ) : (
-                      <>
-                        <Zap className="w-4 h-4 mr-2" />
-                        Generate Prompt
-                      </>
-                    )}
-                  </Button>
-                </form>
-                {dynamicGenerateMutation.isError && (
-                  <div className="bg-red-900/20 border border-red-500/30 text-red-300 rounded-lg p-3 text-sm">
-                    {(dynamicGenerateMutation.error as Error)?.message || "Failed to generate prompt. Make sure PERPLEXITY_API_KEY is configured."}
-                  </div>
-                )}
-              </div>
-              )}
             </motion.div>
 
             {/* Generated Prompt Display */}

@@ -373,57 +373,10 @@ export function getProductList() {
   return getAllProducts();
 }
 
-// NEW: Generate prompt with dynamically discovered products
-export async function generateSora2PromptWithDynamicProducts(
-  userProductQuery: string,
-  tone: ToneModifier = "normal"
-): Promise<{ product: string; specs: string; prompt: string; foundProducts: number }> {
-  // Search for products based on user input using Groq's web search
-  const foundProducts = await searchProductsWithGroq(userProductQuery);
-  
-  if (foundProducts.length === 0) {
-    throw new Error(`No products found matching "${userProductQuery}". Please try a different description.`);
-  }
-  
-  // Pick the first matching product
-  const product = foundProducts[0];
-
-  // AUTO-SAVE DISCOVERED PRODUCT TO CATALOG
-  saveDiscoveredProduct(product);
-
-  const completion = await groq.chat.completions.create({
-    model: "llama-3.3-70b-versatile",
-    max_tokens: 500,
-    messages: [
-      {
-        role: "system",
-        content: buildSystemPrompt(tone),
-      },
-      {
-        role: "user",
-        content: `Create a CRAZY VIRAL Sora 2 video prompt for this product: ${product.name}
-        
-Product Specifications: ${product.specs}
-
-Make it the most viral, addictive video concept ever. Include all specs in the prompt. Be WILD.`,
-      },
-    ],
-  });
-
-  const basePrompt = completion.choices[0]?.message?.content || "";
-  
-  // Add disclaimer with perfect on-screen text
-  const disclaimer = `\n\n[IMPORTANT: Include these text overlays on screen with PERFECT SPELLING]:
-- At the bottom of the video: "⚠️ Disclaimer: This video contains AI-generated content created using Sora 2."
-- At the very end (final 2 seconds): "As an Amazon Associate I earn from qualifying purchases"
-- Ensure all text is clearly visible, properly spelled, and easy to read with professional formatting.`;
-  
-  const prompt = basePrompt + disclaimer;
-
-  return {
-    product: product.name,
-    specs: product.specs,
-    prompt: prompt,
-    foundProducts: foundProducts.length,
-  };
-}
+// DISABLED: Dynamic product discovery is disabled to ensure prompts ONLY use curated products
+// export async function generateSora2PromptWithDynamicProducts(
+//   userProductQuery: string,
+//   tone: ToneModifier = "normal"
+// ): Promise<{ product: string; specs: string; prompt: string; foundProducts: number }> {
+//   throw new Error("Dynamic product search is disabled. Please use the Browse tab to select from our curated catalog of 89 products.");
+// }

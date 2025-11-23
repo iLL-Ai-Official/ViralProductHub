@@ -2,7 +2,7 @@ import type { Express, Request, Response, NextFunction } from "express";
 import type { Session } from "express-session";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { generateSora2Prompt, getProductList, generateBlogPost, getBlogTopics, generateSora2PromptWithDynamicProducts } from "./groq-service";
+import { generateSora2Prompt, getProductList, generateBlogPost, getBlogTopics } from "./groq-service";
 import { insertPromptSchema, insertBlogSchema } from "@shared/schema";
 import bcrypt from "bcrypt";
 import Stripe from "stripe";
@@ -214,44 +214,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Generate Sora 2 prompt with dynamic product discovery
+  // Generate Sora 2 prompt with dynamic product discovery - DISABLED
+  // Only curated products from our catalog are allowed
   app.post("/api/generate-prompt-dynamic", async (req, res) => {
-    try {
-      const { productDescription, tone } = req.body;
-      if (!productDescription || !productDescription.trim()) {
-        return res.status(400).json({
-          success: false,
-          error: "Product description is required",
-        });
-      }
-
-      const result = await generateSora2PromptWithDynamicProducts(productDescription, tone || "normal");
-      
-      // Save to storage
-      const prompt = await storage.createPrompt({
-        productId: "dynamic",
-        productName: result.product,
-        productSpecs: result.specs,
-        videoPrompt: result.prompt,
-      });
-
-      res.json({
-        success: true,
-        data: {
-          id: prompt.id,
-          productName: prompt.productName,
-          productSpecs: prompt.productSpecs,
-          videoPrompt: prompt.videoPrompt,
-          foundProducts: result.foundProducts,
-        },
-      });
-    } catch (error) {
-      console.error("Error generating dynamic prompt:", error);
-      res.status(500).json({
-        success: false,
-        error: error instanceof Error ? error.message : "Failed to generate prompt with dynamic discovery",
-      });
-    }
+    res.status(400).json({
+      success: false,
+      error: "Dynamic product search is disabled. Please select from our curated catalog of 89 products using the Browse tab.",
+    });
   });
 
   // Get all products
