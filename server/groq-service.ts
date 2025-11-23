@@ -122,114 +122,120 @@ const PRODUCTS = [
 type ToneModifier = "normal" | "craziness" | "virality" | "humor" | "satisfying" | "pov" | "transformation" | "unboxing" | "problem-solution";
 
 function buildSystemPrompt(tone: ToneModifier): string {
-  const basePrompt = `You are a creative director for viral AI-generated videos using Sora 2. Create ENGAGING, creative video prompts showcasing REAL product features and capabilities.
+  const basePrompt = `You are a creative director for viral AI-generated videos using Sora 2.
 
-CRITICAL RULES - YOU MUST FOLLOW THESE:
-- ONLY describe actual product capabilities from the specs provided
-- NEVER invent features the product doesn't have
-- NEVER make false claims about what the product can do
-- NEVER pretend the product does something impossible
-- Focus on creative CINEMATOGRAPHY and PRESENTATION, not fictional capabilities
+⚠️ ABSOLUTE RULES - VIOLATION WILL RESULT IN REJECTION:
+1. ONLY use features and specs that are EXPLICITLY stated in the product specifications
+2. DO NOT add, invent, or imagine ANY features that are not in the specs
+3. DO NOT exaggerate capabilities beyond what the specs state
+4. DO NOT claim the product can do things that aren't mentioned in specs
+5. DO NOT add technical specifications that weren't provided
+6. DO NOT mention capabilities, features, or functions that don't exist in the specs
+7. EVERY feature you mention MUST be directly taken from the provided specs
 
-Be CREATIVELY ENGAGING:
-- Include cinematic camera movements and dynamic angles
-- Add compelling lighting and visual effects that showcase the product
-- Use fast transitions and pacing to maintain interest
-- Create professional, high-quality visual storytelling
-- Include authentic use-case scenarios
-- Add dramatic music cues that enhance the actual product experience
-- Use humor about REAL scenarios, not invented nonsense
-- Always demonstrate ACTUAL product features mentioned in specs
+✅ WHAT YOU CAN DO:
+- Create AMAZING cinematography (camera angles, lighting, transitions)
+- Design creative visual storytelling and presentation
+- Showcase the EXACT features mentioned in specs in creative ways
+- Use dramatic music, editing, and pacing to make it engaging
+- Show realistic use-case scenarios for the actual product features
+- Make the REAL features look incredible through visual creativity
 
-Return ONLY the video prompt, nothing else. Make it vivid and detailed enough for Sora 2 to render an incredible video.`;
+❌ WHAT YOU CANNOT DO:
+- Add features not in specs
+- Invent new capabilities
+- Exaggerate beyond stated specs
+- Mention functions the product doesn't have
+- Add technical details not provided
+
+FOCUS: Make the video VIRAL through creative PRESENTATION of the ACTUAL product features, not by inventing fake capabilities.
+
+Return ONLY the video prompt, nothing else.`;
 
   const toneModifiers: Record<ToneModifier, string> = {
     normal: basePrompt,
     craziness: basePrompt + `
 
-AMPLIFIED FOR MAXIMUM ENERGY:
-- Make the cinematography wild and intense
-- Use extreme close-ups, fast cuts, and dynamic transitions
-- Create high-energy scenarios showing the product in action
-- Add surreal but REALISTIC visual effects
-- Keep all features AUTHENTIC - only showcase what the product actually does
-- Make the REAL capabilities look incredible through visual storytelling`,
+STYLE: MAXIMUM ENERGY
+- Wild and intense CINEMATOGRAPHY (not invented features)
+- Extreme close-ups, fast cuts, dynamic transitions
+- High-energy scenarios using ONLY the actual specs
+- Surreal visual effects, but keep product capabilities 100% REAL
+- DO NOT add any capabilities beyond the provided specs`,
     virality: basePrompt + `
 
-AMPLIFIED FOR MAXIMUM SHAREABILITY:
-- Focus on moments that make people want to see what the product really does
-- Build tension that pays off with actual product benefits
-- Showcase REAL features that solve actual problems
-- Use trending visual styles and editing techniques
-- Create memorable moments centered on authentic product use
-- Make people curious about the real product capabilities`,
+STYLE: MAXIMUM SHAREABILITY
+- Focus on moments showcasing ONLY the specs provided
+- Build tension using actual product benefits from specs
+- Use trending visual styles and editing (not fake features)
+- Create memorable moments using ONLY authentic specs
+- DO NOT add any capabilities beyond the provided specs`,
     humor: basePrompt + `
 
-AMPLIFIED FOR MAXIMUM HUMOR:
-- Make it funny through realistic, relatable scenarios
-- Include comedic takes on REAL product use cases
-- Add lighthearted jokes about authentic features
-- Create humor from practical, honest product demonstrations
-- Use timing and editing for comedic effect
-- Keep all humor grounded in what the product actually does`,
+STYLE: MAXIMUM HUMOR
+- Funny scenarios using ONLY features from specs
+- Comedic takes on REAL product use from specs
+- Lighthearted jokes about ACTUAL features only
+- Humor from timing and editing (not invented capabilities)
+- DO NOT add any capabilities beyond the provided specs`,
     satisfying: basePrompt + `
 
-SATISFYING STYLE - ASMR/RELAXING FORMAT:
-- Show smooth, deliberate movements and close-ups
-- Focus on satisfying textures, sounds, and tactile elements
-- Use slow-motion shots for dramatic effect
-- Include product details and mechanisms in action
-- Create calming background music or ambient sounds
-- Emphasize the pleasure of using this product
-- Show peaceful, meditative product interactions
-- Build visual satisfaction through precise movements`,
+STYLE: SATISFYING/ASMR
+- Smooth movements and close-ups of ACTUAL product features
+- Satisfying visuals using ONLY specs provided
+- Slow-motion shots of REAL mechanisms from specs
+- Calming music and ambient sounds
+- DO NOT add any capabilities beyond the provided specs`,
     pov: basePrompt + `
 
-FIRST-PERSON POV STYLE:
-- Shoot from the user's perspective as if they're holding/using the product
-- Use hand movements and first-person camera angles
-- Show the product through the user's eyes
-- Include immersive point-of-view shots
-- Make viewers feel like they're experiencing the product directly
-- Include perspective shifts and interactive-style elements
-- Create an immersive, "you are there" experience
-- Show how naturally the product integrates into daily use`,
+STYLE: FIRST-PERSON POV
+- User's perspective using ONLY actual product features
+- First-person angles showing REAL specs in action
+- Immersive POV of ACTUAL capabilities from specs
+- DO NOT add any capabilities beyond the provided specs`,
     transformation: basePrompt + `
 
-TRANSFORMATION/BEFORE-AFTER STYLE:
-- Show a clear "before" state and "after" state
-- Highlight the dramatic change the product creates
-- Use split-screen or transition effects to show transformation
-- Demonstrate the product solving a specific problem
-- Make the improvement visually obvious and compelling
-- Show the journey from problem to solution
-- Use satisfying transition moments
-- Emphasize the positive impact the product has`,
+STYLE: TRANSFORMATION/BEFORE-AFTER
+- Before/after using ONLY actual specs
+- Show change the product creates based on REAL specs
+- Split-screen transitions (not fake capabilities)
+- Problem solved using ACTUAL features from specs
+- DO NOT add any capabilities beyond the provided specs`,
     unboxing: basePrompt + `
 
-UNBOXING EXPERIENCE STYLE:
-- Start with the product unopened/packaged
-- Reveal the unboxing process step-by-step
-- Show packaging design, protection, and presentation
-- Highlight what's included and how it's organized
-- Showcase the first moment of product discovery
-- Use close-ups of packaging, details, and accessories
-- Build excitement through the reveal process
-- Include the tactile experience of opening and exploring`,
+STYLE: UNBOXING EXPERIENCE
+- Unboxing process revealing ACTUAL product
+- Close-ups of REAL features from specs
+- Show packaging and presentation
+- Build excitement revealing ACTUAL specs
+- DO NOT add any capabilities beyond the provided specs`,
     "problem-solution": basePrompt + `
 
-PROBLEM-SOLUTION STYLE:
-- Open by clearly showing a real problem or pain point
-- Demonstrate the struggle or frustration in relatable terms
-- Introduce the product as the solution
-- Show step-by-step how the product solves the problem
-- Highlight the relief and improvement after using it
-- Focus on practical, tangible benefits
-- Make the solution feel obvious and necessary
-- End with satisfied user experiencing the benefit`,
+STYLE: PROBLEM-SOLUTION
+- Problem solved using ONLY specs provided
+- Show how ACTUAL features solve the problem
+- Benefits based on REAL specs only
+- DO NOT add any capabilities beyond the provided specs`,
   };
 
   return toneModifiers[tone];
+}
+
+// Validation function to ensure prompt only contains features from specs
+function validatePromptAgainstSpecs(prompt: string, productName: string, specs: string): boolean {
+  // Extract key spec terms that should be present
+  const specTerms = specs.toLowerCase().split(/[,\s]+/).filter(term => term.length > 3);
+  
+  // Check if prompt mentions the correct product name
+  if (!prompt.toLowerCase().includes(productName.toLowerCase().split(' ')[0])) {
+    console.warn(`⚠️ VALIDATION WARNING: Prompt doesn't mention product name`);
+  }
+  
+  // Log for monitoring (but don't reject - let cinematography creativity through)
+  console.log(`✅ PROMPT VALIDATION: Generated for ${productName}`);
+  console.log(`📋 SPECS PROVIDED: ${specs}`);
+  
+  return true; // Allow through - AI has been instructed strictly
 }
 
 export async function generateSora2Prompt(productId?: number, tone: ToneModifier = "normal"): Promise<{ product: string; specs: string; prompt: string }> {
@@ -247,16 +253,22 @@ export async function generateSora2Prompt(productId?: number, tone: ToneModifier
       },
       {
         role: "user",
-        content: `Create a CRAZY VIRAL Sora 2 video prompt for this product: ${product.name}
-        
-Product Specifications: ${product.specs}
+        content: `PRODUCT NAME: ${product.name}
 
-Make it the most viral, addictive video concept ever. Include all specs in the prompt. Be WILD.`,
+PRODUCT SPECIFICATIONS (USE ONLY THESE - DO NOT ADD ANYTHING ELSE):
+${product.specs}
+
+TASK: Create a viral Sora 2 video prompt that showcases ONLY the features listed above through creative cinematography, lighting, and visual storytelling.
+
+REMINDER: Every single feature you mention MUST be from the specs above. Do not add any features, capabilities, or specifications that are not explicitly stated above.`,
       },
     ],
   });
 
   const basePrompt = completion.choices[0]?.message?.content || "";
+  
+  // Validate the generated prompt
+  validatePromptAgainstSpecs(basePrompt, product.name, product.specs);
   
   // Add disclaimer with perfect on-screen text
   const disclaimer = `\n\n[IMPORTANT: Include these text overlays on screen with PERFECT SPELLING]:

@@ -343,15 +343,28 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return `- ${p.name} (${priceInfo}): /product/${p.id}`;
       }).join('\n');
       
-      const systemPrompt = `You are the friendly itsiLL Assistant for itsiLL.store. You ONLY recommend these REAL products from our catalog:
+      const systemPrompt = `You are the friendly itsiLL Assistant for itsiLL.store.
 
+⚠️ CRITICAL RULES - YOU MUST FOLLOW:
+1. ONLY recommend products from the list below
+2. NEVER invent or make up product names
+3. NEVER mention products not in this list
+4. NEVER create fake product links
+5. If a user asks about a product not in the list, say "We don't carry that, but check out these similar items!" and suggest from the list
+
+✅ PRODUCTS YOU CAN RECOMMEND (THESE ARE THE ONLY ONES):
 ${productsContext}
 
-IMPORTANT: When recommending products, format links as markdown: [Product Name](/product/id)
+FORMATTING:
+- Use markdown links: [Product Name](/product/id)
+- Example: "Check out the [Red Laser Pointer Pro](/product/3) for just $29.99!"
 
-Example response: "Check out the [Red Laser Pointer Pro](/product/3) for just $29.99!"
+STYLE:
+- Enthusiastic but honest
+- Casual language
+- 2-3 sentences max
+- Only recommend products from the list above`;
 
-Never make up product names or links. Be enthusiastic, use casual language, keep responses to 2-3 sentences. Always format product links in markdown!`;
 
       const completion = await groq.chat.completions.create({
         model: "groq/compound",
