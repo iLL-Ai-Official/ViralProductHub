@@ -3,7 +3,7 @@ import { useLocation } from "wouter";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { LogOut, Settings, DollarSign, BarChart3, Link2 } from "lucide-react";
+import { LogOut, Settings, DollarSign, BarChart3, Link2, Plus, Trash2, Edit2 } from "lucide-react";
 
 interface User {
   id: string;
@@ -14,12 +14,24 @@ interface User {
   createdAt: string;
 }
 
+interface Product {
+  id: string;
+  productId: string;
+  name: string;
+  specs: string;
+  amazonLink: string;
+}
+
 export default function AdminDashboard() {
   const [, setLocation] = useLocation();
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
   const [associateId, setAssociateId] = useState("");
   const [showIdForm, setShowIdForm] = useState(false);
+  const [products, setProducts] = useState<Product[]>([]);
+  const [showAddProduct, setShowAddProduct] = useState(false);
+  const [editingProduct, setEditingProduct] = useState<Product | null>(null);
+  const [formData, setFormData] = useState({ productId: "", name: "", specs: "", amazonLink: "" });
 
   useEffect(() => {
     const fetchUser = async () => {
@@ -41,6 +53,21 @@ export default function AdminDashboard() {
     fetchUser();
   }, [setLocation]);
 
+  useEffect(() => {
+    const fetchProducts = async () => {
+      try {
+        const res = await fetch("/api/products");
+        const data = await res.json();
+        if (data.success) {
+          setProducts(data.data);
+        }
+      } catch (err) {
+        console.error("Error fetching products:", err);
+      }
+    };
+    if (user) fetchProducts();
+  }, [user]);
+
   const handleUpdateAssociateId = async () => {
     try {
       const res = await fetch("/api/auth/update-associate-id", {
@@ -61,6 +88,78 @@ export default function AdminDashboard() {
   const handleLogout = async () => {
     await fetch("/api/auth/logout", { method: "POST" });
     setLocation("/");
+  };
+
+  const handleAddProduct = async () => {
+    if (!formData.productId || !formData.name || !formData.specs || !formData.amazonLink) {
+      alert("All fields required");
+      return;
+    }
+
+    try {
+      const res = await fetch("/api/products", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      if (res.ok) {
+        const result = await res.json();
+        setProducts([result.data, ...products]);
+        setFormData({ productId: "", name: "", specs: "", amazonLink: "" });
+        setShowAddProduct(false);
+      }
+    } catch (err) {
+      console.error("Error adding product:", err);
+    }
+  };
+
+  const handleUpdateProduct = async () => {
+    if (!editingProduct || !formData.productId || !formData.name || !formData.specs || !formData.amazonLink) {
+      alert("All fields required");
+      return;
+    }
+
+    try {
+      const res = await fetch(`/api/products/${editingProduct.id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      if (res.ok) {
+        const result = await res.json();
+        setProducts(products.map(p => p.id === editingProduct.id ? result.data : p));
+        setEditingProduct(null);
+        setFormData({ productId: "", name: "", specs: "", amazonLink: "" });
+      }
+    } catch (err) {
+      console.error("Error updating product:", err);
+    }
+  };
+
+  const handleDeleteProduct = async (id: string) => {
+    if (!confirm("Delete this product?")) return;
+
+    try {
+      const res = await fetch(`/api/products/${id}`, { method: "DELETE" });
+      if (res.ok) {
+        setProducts(products.filter(p => p.id !== id));
+      }
+    } catch (err) {
+      console.error("Error deleting product:", err);
+    }
+  };
+
+  const startEdit = (product: Product) => {
+    setEditingProduct(product);
+    setFormData({
+      productId: product.productId,
+      name: product.name,
+      specs: product.specs,
+      amazonLink: product.amazonLink,
+    });
+    setShowAddProduct(false);
   };
 
   if (loading) {
@@ -249,11 +348,136 @@ export default function AdminDashboard() {
           </div>
         </motion.div>
 
-        <div className="p-6 bg-blue-900/10 border border-blue-600/20 rounded-lg">
-          <p className="text-blue-300">
-            <strong>Coming Soon:</strong> Full analytics dashboard with conversion tracking, earnings reports, and traffic insights.
-          </p>
-        </div>
+        {/* Product Management Section */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.4 }}
+          className="relative"
+          data-testid="section-products"
+        >
+          <div className="absolute -inset-0.5 bg-gradient-to-r from-cyan-600 to-blue-600 rounded-lg opacity-20 blur" />
+          <div className="relative bg-black/60 border border-white/10 rounded-lg p-8">
+            <div className="flex items-start justify-between mb-6">
+              <div>
+                <h3 className="text-2xl font-bold text-white mb-2">Manage Products</h3>
+                <p className="text-zinc-400">Add, edit, or remove products from your catalog</p>
+              </div>
+              <Button
+                onClick={() => {
+                  setShowAddProduct(!showAddProduct);
+                  setEditingProduct(null);
+                  setFormData({ productId: "", name: "", specs: "", amazonLink: "" });
+                }}
+                className="bg-cyan-600 hover:bg-cyan-700"
+                data-testid="button-add-product"
+              >
+                <Plus className="w-4 h-4 mr-2" />
+                Add Product
+              </Button>
+            </div>
+
+            {/* Add/Edit Form */}
+            {(showAddProduct || editingProduct) && (
+              <div className="mb-8 bg-black/40 border border-cyan-600/30 rounded-lg p-6 space-y-4">
+                <input
+                  type="text"
+                  placeholder="Product ID (e.g., 1)"
+                  value={formData.productId}
+                  onChange={(e) => setFormData({ ...formData, productId: e.target.value })}
+                  className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white placeholder-zinc-500"
+                  data-testid="input-product-id"
+                />
+                <input
+                  type="text"
+                  placeholder="Product Name"
+                  value={formData.name}
+                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                  className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white placeholder-zinc-500"
+                  data-testid="input-product-name"
+                />
+                <textarea
+                  placeholder="Product Specs (comma-separated)"
+                  value={formData.specs}
+                  onChange={(e) => setFormData({ ...formData, specs: e.target.value })}
+                  rows={3}
+                  className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white placeholder-zinc-500"
+                  data-testid="input-product-specs"
+                />
+                <input
+                  type="text"
+                  placeholder="Amazon Link"
+                  value={formData.amazonLink}
+                  onChange={(e) => setFormData({ ...formData, amazonLink: e.target.value })}
+                  className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white placeholder-zinc-500"
+                  data-testid="input-product-link"
+                />
+                <div className="flex gap-2">
+                  <Button
+                    onClick={editingProduct ? handleUpdateProduct : handleAddProduct}
+                    className="flex-1 bg-green-600 hover:bg-green-700"
+                    data-testid={editingProduct ? "button-save-product" : "button-create-product"}
+                  >
+                    {editingProduct ? "Update Product" : "Create Product"}
+                  </Button>
+                  <Button
+                    onClick={() => {
+                      setShowAddProduct(false);
+                      setEditingProduct(null);
+                      setFormData({ productId: "", name: "", specs: "", amazonLink: "" });
+                    }}
+                    variant="outline"
+                    className="flex-1 border-white/20 text-white hover:bg-white/5"
+                    data-testid="button-cancel-product"
+                  >
+                    Cancel
+                  </Button>
+                </div>
+              </div>
+            )}
+
+            {/* Products List */}
+            <div className="space-y-2 max-h-96 overflow-y-auto">
+              {products.length === 0 ? (
+                <p className="text-zinc-400">No products yet. Add one to get started!</p>
+              ) : (
+                products.map((product) => (
+                  <div
+                    key={product.id}
+                    className="flex items-start justify-between bg-black/40 border border-white/5 rounded-lg p-4 hover:border-white/10 transition"
+                    data-testid={`product-item-${product.id}`}
+                  >
+                    <div className="flex-1">
+                      <p className="font-semibold text-white">{product.name}</p>
+                      <p className="text-xs text-zinc-500">ID: {product.productId}</p>
+                      <p className="text-sm text-zinc-400 mt-1 truncate">{product.specs}</p>
+                    </div>
+                    <div className="flex gap-2 ml-4">
+                      <Button
+                        onClick={() => startEdit(product)}
+                        size="sm"
+                        variant="ghost"
+                        className="text-blue-400 hover:text-blue-300"
+                        data-testid={`button-edit-product-${product.id}`}
+                      >
+                        <Edit2 className="w-4 h-4" />
+                      </Button>
+                      <Button
+                        onClick={() => handleDeleteProduct(product.id)}
+                        size="sm"
+                        variant="ghost"
+                        className="text-red-400 hover:text-red-300"
+                        data-testid={`button-delete-product-${product.id}`}
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </Button>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+          </div>
+        </motion.div>
       </div>
     </div>
   );

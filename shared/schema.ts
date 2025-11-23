@@ -50,6 +50,16 @@ export const blackFridayDeals = pgTable("black_friday_deals", {
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
+export const products = pgTable("products", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  productId: text("product_id").notNull().unique(),
+  name: text("name").notNull(),
+  specs: text("specs").notNull(),
+  amazonLink: text("amazon_link").notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
 export const insertUserSchema = createInsertSchema(users).pick({
   username: true,
   password: true,
@@ -68,8 +78,16 @@ export const insertBlogSchema = createInsertSchema(blogs).omit({
   createdAt: true,
 });
 
+export const insertProductSchema = createInsertSchema(products).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
+export type InsertProduct = z.infer<typeof insertProductSchema>;
+export type Product = typeof products.$inferSelect;
 
 export const subscriptionPlans = [
   { tier: "free", name: "Starter", price: 0, features: ["Basic analytics", "Default associate ID"] },

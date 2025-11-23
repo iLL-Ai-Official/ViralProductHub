@@ -96,6 +96,7 @@
 ✅ Stripe payment integration for recurring subscriptions  
 ✅ Session-based authentication  
 ✅ Subscription tier enforcement  
+✅ **Product management system (NEW)** - Admins can add/edit/delete products from dashboard  
 
 ---
 
@@ -299,21 +300,51 @@ public/
 - `POST /api/payment/webhook` - Stripe webhook handler
 
 ### Content (Public)
-- `GET /api/products` - List all 89 products
+- `GET /api/products` - List all products (from database)
 - `GET /api/blogs` - List all 36 blogs
 - `GET /api/blogs/:slug` - Get specific blog
 - `POST /api/generate-prompt` - Generate Sora prompts
 - `GET /api/prompts` - List prompt history
 
+### Product Management (Admin Only)
+- `POST /api/products` - Create new product (requires admin)
+- `PUT /api/products/:id` - Update product (requires admin)
+- `DELETE /api/products/:id` - Delete product (requires admin)
+
+---
+
+## Product Management System (NEW)
+
+### Admin Dashboard Features
+- ✅ **View all products** - List of products in database with quick preview
+- ✅ **Add products** - Form to create new products with ID, name, specs, and Amazon link
+- ✅ **Edit products** - Inline editing of existing product details
+- ✅ **Delete products** - Remove products from catalog
+
+### How It Works
+1. Admin logs in to dashboard (`/admin`)
+2. Scrolls to "Manage Products" section
+3. Clicks "Add Product" button
+4. Fills in: Product ID, Name, Specs, Amazon Link
+5. Click "Create Product" to save to database
+6. Products appear in list with Edit/Delete buttons
+7. Click Edit to modify product details
+8. Click Delete to remove product
+
+### Database Schema
+- **products table**: id, productId (unique), name, specs, amazonLink, createdAt, updatedAt
+- All products stored in PostgreSQL via Drizzle ORM
+- Admin-only endpoints with isOwner permission check
+
 ---
 
 ## Next Steps (Optional Enhancements)
 
-1. **Email Verification** - Add email confirmation for signups
-2. **Analytics Dashboard** - Track conversions and earnings
-3. **Email Marketing** - Newsletter signup in footer
-4. **Affiliate Program** - Referral system for admins
-5. **Content Management** - CMS for managing products/blogs
+1. **Seed Database** - Add initial 89 products to database (currently hardcoded)
+2. **Email Verification** - Add email confirmation for signups
+3. **Analytics Dashboard** - Track conversions and earnings
+4. **Email Marketing** - Newsletter signup in footer
+5. **Affiliate Program** - Referral system for admins
 
 ---
 

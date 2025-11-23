@@ -1,4 +1,4 @@
-import { users, prompts, blogs, type User, type InsertUser, type Prompt, type InsertPrompt, type Blog, type InsertBlog } from "@shared/schema";
+import { users, prompts, blogs, products, type User, type InsertUser, type Prompt, type InsertPrompt, type Blog, type InsertBlog, type Product, type InsertProduct } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc } from "drizzle-orm";
 
@@ -13,6 +13,12 @@ export interface IStorage {
   createBlog(blog: InsertBlog): Promise<Blog>;
   getBlog(slug: string): Promise<Blog | undefined>;
   listBlogs(limit?: number): Promise<Blog[]>;
+  createProduct(product: InsertProduct): Promise<Product>;
+  getProduct(id: string): Promise<Product | undefined>;
+  getProductByProductId(productId: string): Promise<Product | undefined>;
+  listProducts(limit?: number): Promise<Product[]>;
+  updateProduct(id: string, updates: Partial<Product>): Promise<Product | undefined>;
+  deleteProduct(id: string): Promise<boolean>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -85,6 +91,49 @@ export class DatabaseStorage implements IStorage {
       .from(blogs)
       .orderBy(desc(blogs.createdAt))
       .limit(safeLimit);
+  }
+
+  async createProduct(insertProduct: InsertProduct): Promise<Product> {
+    const [product] = await db
+      .insert(products)
+      .values(insertProduct)
+      .returning();
+    return product;
+  }
+
+  async getProduct(id: string): Promise<Product | undefined> {
+    const [product] = await db.select().from(products).where(eq(products.id, id));
+    return product || undefined;
+  }
+
+  async getProductByProductId(productId: string): Promise<Product | undefined> {
+    const [product] = await db.select().from(products).where(eq(products.productId, productId));
+    return product || undefined;
+  }
+
+  async listProducts(limit: number = 100): Promise<Product[]> {
+    const safeLimit = Math.min(Math.max(1, limit), 500);
+    return await db
+      .select()
+      .from(products)
+      .orderBy(desc(products.createdAt))
+      .limit(safeLimit);
+  }
+
+  async updateProduct(id: string, updates: Partial<Product>): Promise<Product | undefined> {
+    const [product] = await db
+      .update(products)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(products.id, id))
+      .returning();
+    return product || undefined;
+  }
+
+  async deleteProduct(id: string): Promise<boolean> {
+    const result = await db
+      .delete(products)
+      .where(eq(products.id, id));
+    return !!result;
   }
 }
 

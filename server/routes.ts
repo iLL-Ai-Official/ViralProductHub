@@ -3,7 +3,7 @@ import type { Session } from "express-session";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { generateSora2Prompt, getProductList, generateBlogPost, getBlogTopics } from "./groq-service";
-import { insertPromptSchema, insertBlogSchema } from "@shared/schema";
+import { insertPromptSchema, insertBlogSchema, insertProductSchema } from "@shared/schema";
 import bcrypt from "bcrypt";
 import Stripe from "stripe";
 import Groq from "groq-sdk";
@@ -24,6 +24,21 @@ const authMiddleware = async (req: Request, res: Response, next: NextFunction) =
   if (!userId) {
     return res.status(401).json({ message: "Not authenticated" });
   }
+  req.userId = userId;
+  next();
+};
+
+const adminMiddleware = async (req: Request, res: Response, next: NextFunction) => {
+  const userId = (req.session as any)?.userId;
+  if (!userId) {
+    return res.status(401).json({ message: "Not authenticated" });
+  }
+  
+  const user = await storage.getUser(userId);
+  if (!user || user.isOwner !== "true") {
+    return res.status(403).json({ message: "Admin access required" });
+  }
+  
   req.userId = userId;
   next();
 };
@@ -223,12 +238,89 @@ export async function registerRoutes(app: Express): Promise<Server> {
     });
   });
 
-  // Get all products
-  app.get("/api/products", (req, res) => {
-    res.json({
-      success: true,
-      data: getProductList(),
-    });
+  // Get all products (public)
+  app.get("/api/products", async (req, res) => {
+    try {
+      const products = await storage.listProducts(500);
+      res.json({
+        success: true,
+        data: products,
+      });
+    } catch (error) {
+      res.status(500).json({
+        success: false,
+        error: "Failed to fetch products",
+      });
+    }
+  });
+
+  // Create product (admin only)
+  app.post("/api/products", adminMiddleware, async (req, res) => {
+    try {
+      const validation = insertProductSchema.safeParse(req.body);
+      if (!validation.success) {
+        return res.status(400).json({ message: "Invalid product data" });
+      }
+
+      const product = await storage.createProduct(validation.data);
+      res.json({
+        success: true,
+        message: "Product created",
+        data: product,
+      });
+    } catch (error) {
+      console.error("Error creating product:", error);
+      res.status(500).json({ message: "Failed to create product" });
+    }
+  });
+
+  // Update product (admin only)
+  app.put("/api/products/:id", adminMiddleware, async (req, res) => {
+    try {
+      const { name, specs, amazonLink, productId } = req.body;
+      
+      if (!name || !specs || !amazonLink || !productId) {
+        return res.status(400).json({ message: "All fields required" });
+      }
+
+      const product = await storage.updateProduct(req.params.id, {
+        name,
+        specs,
+        amazonLink,
+        productId,
+      });
+
+      if (!product) {
+        return res.status(404).json({ message: "Product not found" });
+      }
+
+      res.json({
+        success: true,
+        message: "Product updated",
+        data: product,
+      });
+    } catch (error) {
+      console.error("Error updating product:", error);
+      res.status(500).json({ message: "Failed to update product" });
+    }
+  });
+
+  // Delete product (admin only)
+  app.delete("/api/products/:id", adminMiddleware, async (req, res) => {
+    try {
+      const success = await storage.deleteProduct(req.params.id);
+      if (!success) {
+        return res.status(404).json({ message: "Product not found" });
+      }
+
+      res.json({
+        success: true,
+        message: "Product deleted",
+      });
+    } catch (error) {
+      console.error("Error deleting product:", error);
+      res.status(500).json({ message: "Failed to delete product" });
+    }
   });
 
   // Get prompt history
