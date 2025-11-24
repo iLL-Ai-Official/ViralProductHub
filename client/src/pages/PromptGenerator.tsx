@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
 import { Copy, Zap, Search, Globe } from "lucide-react";
@@ -141,7 +142,7 @@ export default function PromptGenerator() {
   ) || [];
 
   return (
-    <div className="min-h-screen bg-background text-foreground pt-20 pb-10 relative overflow-hidden">
+    <div className="min-h-screen bg-background text-foreground pb-10 relative overflow-hidden">
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <img 
@@ -151,18 +152,40 @@ export default function PromptGenerator() {
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/70 to-background" />
       </div>
-      <div className="container mx-auto px-4 max-w-6xl relative z-10">
+
+      {/* Hero Section */}
+      <section className="relative h-[70vh] flex items-center justify-center overflow-hidden">
+        <div className="container mx-auto px-4 text-center max-w-4xl mx-auto relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+          >
+            <Badge className="mb-6 bg-gradient-to-r from-purple-600/30 to-pink-600/30 hover:from-purple-600/50 hover:to-pink-600/50 text-white px-4 py-2 backdrop-blur-sm border border-purple-500/50 rounded-full text-sm uppercase tracking-widest font-bold">
+              🎬 AI-Powered Video Prompt Generator
+            </Badge>
+            <h1 className="text-5xl md:text-7xl font-bold font-[family-name:--font-display] mb-6 leading-none tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-zinc-500">
+              Create <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-purple-400">Sora 2</span> Video Prompts
+            </h1>
+            <p className="text-xl md:text-2xl text-zinc-300 mb-10 max-w-2xl mx-auto leading-relaxed">
+              Generate viral video prompts in seconds. Choose from 32+ real products or search Amazon. 100% authentic, zero hallucinations.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
+      <div className="container mx-auto px-4 max-w-6xl relative z-10 pt-8">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           className="mb-12"
         >
-          <h1 className="text-5xl font-bold font-[family-name:--font-display] mb-4">
-            Prompt Generator for <a href="https://sora.chatgpt.com" target="_blank" rel="noopener noreferrer" className="text-primary hover:text-primary/80 transition-colors">Sora 2</a>
-          </h1>
-          <p className="text-xl text-zinc-400">
-            Generate insanely viral video prompts for our products using AI
+          <h2 className="text-3xl font-bold font-[family-name:--font-display] mb-4">
+            Start Generating
+          </h2>
+          <p className="text-lg text-zinc-400">
+            Choose from our curated catalog or search any Amazon product
           </p>
         </motion.div>
 

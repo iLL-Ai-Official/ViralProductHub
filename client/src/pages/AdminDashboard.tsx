@@ -3,7 +3,7 @@ import { useLocation } from "wouter";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { LogOut, Settings, DollarSign, BarChart3, Link2, Plus, Trash2, Edit2 } from "lucide-react";
+import { LogOut, Settings, DollarSign, BarChart3, Link2, Plus, Trash2, Edit2, Zap } from "lucide-react";
 
 interface User {
   id: string;
@@ -53,6 +53,10 @@ export default function AdminDashboard() {
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [formData, setFormData] = useState({ productId: "", name: "", specs: "", amazonLink: "" });
   const [formError, setFormError] = useState<string>("");
+
+  const handleNavigateToGenerator = () => {
+    setLocation("/prompt-generator");
+  };
 
   useEffect(() => {
     const fetchUser = async () => {
@@ -221,21 +225,31 @@ export default function AdminDashboard() {
   return (
     <div className="min-h-screen bg-black">
       {/* Header */}
-      <div className="border-b border-white/5 bg-black/80 backdrop-blur-xl sticky top-0 z-40">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+      <div className="border-b border-purple-900/50 bg-gradient-to-r from-purple-950/50 via-black to-black backdrop-blur-xl sticky top-0 z-40">
+        <div className="container mx-auto px-4 py-6 flex items-center justify-between gap-4 flex-wrap">
           <div>
-            <h1 className="text-2xl font-bold text-white">Admin Dashboard</h1>
-            <p className="text-sm text-zinc-400">Welcome, {user.username}</p>
+            <h1 className="text-3xl font-bold text-white font-[family-name:--font-display]">Admin Dashboard</h1>
+            <p className="text-sm text-zinc-400">Welcome, {user.username} • Manage products and settings</p>
           </div>
-          <Button
-            onClick={handleLogout}
-            variant="ghost"
-            className="text-zinc-400 hover:text-red-400"
-            data-testid="button-logout"
-          >
-            <LogOut className="w-4 h-4 mr-2" />
-            Logout
-          </Button>
+          <div className="flex gap-3 items-center">
+            <Button
+              onClick={handleNavigateToGenerator}
+              className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold gap-2"
+              data-testid="button-go-to-generator"
+            >
+              <Zap className="w-4 h-4" />
+              Generate Prompts
+            </Button>
+            <Button
+              onClick={handleLogout}
+              variant="ghost"
+              className="text-zinc-400 hover:text-red-400"
+              data-testid="button-logout"
+            >
+              <LogOut className="w-4 h-4 mr-2" />
+              Logout
+            </Button>
+          </div>
         </div>
       </div>
 

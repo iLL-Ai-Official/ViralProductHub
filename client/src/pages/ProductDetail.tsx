@@ -150,15 +150,25 @@ export default function ProductDetail() {
         <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/70 to-background" />
       </div>
       <div className="container mx-auto px-4 relative z-10">
-        <Button 
-          variant="ghost" 
-          onClick={() => setLocation("/")} 
-          className="mb-8 gap-2"
-          data-testid="button-back-home"
-        >
-          <ChevronLeft className="w-4 h-4" />
-          Back to Home
-        </Button>
+        <div className="flex items-center justify-between mb-8 gap-4 flex-wrap">
+          <Button 
+            variant="ghost" 
+            onClick={() => setLocation("/")} 
+            className="gap-2"
+            data-testid="button-back-home"
+          >
+            <ChevronLeft className="w-4 h-4" />
+            Back to Home
+          </Button>
+          <Button 
+            onClick={() => setLocation("/prompt-generator")} 
+            className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold gap-2"
+            data-testid="button-generate-prompt"
+          >
+            <Zap className="w-4 h-4" />
+            Generate Sora 2 Prompt
+          </Button>
+        </div>
 
         <div className="grid md:grid-cols-2 gap-12">
           {/* Product Image */}

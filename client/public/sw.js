@@ -1,6 +1,6 @@
 // Static version string - update manually on each deployment to force cache refresh
 // Format: YYYYMMDD-NNN (date + sequential number)
-const CACHE_VERSION = "20251122-001";
+const CACHE_VERSION = "20251124-001";
 const CACHE_NAME = `itsill-store-v${CACHE_VERSION}`;
 const STATIC_CACHE = `${CACHE_NAME}-static`;
 const DYNAMIC_CACHE = `${CACHE_NAME}-dynamic`;
