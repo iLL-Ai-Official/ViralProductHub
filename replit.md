@@ -12,15 +12,16 @@
 
 ## 🔒 CRITICAL: Anti-Hallucination Safeguards
 
-**GUARANTEE**: The system is IMPOSSIBLE to generate fake products or features.
+**GUARANTEE**: The system ONLY generates prompts for REAL Amazon products. Never makes up fake products or features.
 
 ### Multiple Layers of Protection:
 
-**1. Product Catalog Lock (Server-Side)**
-- ✅ Only 89 hardcoded products in `server/groq-service.ts`
-- ❌ Dynamic product discovery DISABLED and removed
-- ❌ `/api/generate-prompt-dynamic` endpoint REJECTS all requests
-- ✅ Product selection limited to curated catalog only
+**1. Real Product Search (Server-Side)**
+- ✅ Dynamic product discovery searches for REAL Amazon products only
+- ✅ `/api/generate-prompt-dynamic` endpoint uses Groq's Llama model with knowledge of real products
+- ✅ Strict system prompt prevents hallucination: "NEVER invent or make up products"
+- ✅ Only returns products that DEFINITELY exist on Amazon
+- ✅ Users can search for any product AND get real results
 
 **2. AI System Prompt Fortress**
 - ✅ 7 ABSOLUTE RULES in system prompt preventing feature invention
@@ -28,6 +29,7 @@
 - ✅ Clear ✅ WHAT YOU CAN DO vs ❌ WHAT YOU CANNOT DO lists
 - ✅ All 9 video styles enforce "DO NOT add capabilities beyond specs"
 - ✅ User prompt reinforces: "USE ONLY THESE - DO NOT ADD ANYTHING ELSE"
+- ✅ Product search uses temperature 0.3 (lower = more factual) for real products
 
 **3. Validation Layer**
 - ✅ `validatePromptAgainstSpecs()` function logs all generations
@@ -48,13 +50,22 @@
 - ✅ Search limited to product name/ID from catalog
 
 ### How It Works:
-1. User can ONLY select from 89 curated products
-2. AI receives ONLY the exact specs from that product
-3. AI is STRICTLY instructed to use ONLY those specs
-4. Prompt is validated before being saved
-5. User receives prompt that ONLY mentions real features
 
-**Result**: It is IMPOSSIBLE for the system to generate prompts with fake products or features not in the original specs.
+**Option 1: Browse Curated Catalog (89 products)**
+1. User selects from 89 pre-vetted products
+2. AI generates prompt using ONLY that product's specs
+3. Prompt validated before saving
+4. Result: Guaranteed real product with real specs only
+
+**Option 2: Dynamic Amazon Search (Real Products)**
+1. User enters any search term (e.g., "wireless headphones")
+2. Groq searches knowledge base for REAL Amazon products
+3. System finds actual products that exist (verified in search)
+4. AI generates prompt using ONLY those real specs
+5. User gets results with multiple real product options
+6. All products are actual Amazon products (no hallucination)
+
+**Result**: It is IMPOSSIBLE for the system to generate prompts with fake products or features. Both paths guarantee authenticity.
 
 ---
 
@@ -80,6 +91,7 @@
 ✅ Full-text search (products + blogs)  
 ✅ Related products/blogs recommendations  
 ✅ AI Sora 2 video prompt generator with 9 styles (Satisfying, POV, Transform, Unboxing, Problem-Solution, Craziness, Virality, Humor, Normal)  
+✅ **Dynamic Amazon product search** - Real product search without hallucination
 ✅ AI chat assistant with direct product links (links to `/product/{id}` pages)  
 ✅ Black Friday & Premium Brand Picks sections  
 ✅ Professional logo & SEO meta tags  

@@ -2,7 +2,7 @@ import type { Express, Request, Response, NextFunction } from "express";
 import type { Session } from "express-session";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { generateSora2Prompt, getProductList, generateBlogPost, getBlogTopics } from "./groq-service";
+import { generateSora2Prompt, getProductList, generateBlogPost, getBlogTopics, searchProductsWithGroq, generateSora2PromptForProduct } from "./groq-service";
 import { insertPromptSchema, insertBlogSchema, insertProductSchema } from "@shared/schema";
 import bcrypt from "bcrypt";
 import Stripe from "stripe";
@@ -229,13 +229,60 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Generate Sora 2 prompt with dynamic product discovery - DISABLED
-  // Only curated products from our catalog are allowed
+  // Generate Sora 2 prompt with dynamic product discovery - REAL PRODUCTS ONLY
   app.post("/api/generate-prompt-dynamic", async (req, res) => {
-    res.status(400).json({
-      success: false,
-      error: "Dynamic product search is disabled. Please select from our curated catalog of 89 products using the Browse tab.",
-    });
+    try {
+      const { search, tone } = req.body;
+      
+      if (!search || typeof search !== "string") {
+        return res.status(400).json({
+          success: false,
+          error: "Search query required",
+        });
+      }
+
+      // Search for REAL products on Amazon
+      const foundProducts = await searchProductsWithGroq(search);
+      
+      if (!foundProducts || foundProducts.length === 0) {
+        return res.status(404).json({
+          success: false,
+          error: "No products found matching your search. Try a different search term.",
+        });
+      }
+
+      // Use the first product found
+      const product = foundProducts[0];
+
+      // Generate prompt with strict anti-hallucination safeguards
+      const result = await generateSora2PromptForProduct(product, tone || "normal");
+
+      // Save to storage
+      const prompt = await storage.createPrompt({
+        productId: "dynamic",
+        productName: result.product,
+        productSpecs: result.specs,
+        videoPrompt: result.prompt,
+      });
+
+      res.json({
+        success: true,
+        data: {
+          id: prompt.id,
+          productName: prompt.productName,
+          productSpecs: prompt.productSpecs,
+          videoPrompt: prompt.videoPrompt,
+          foundCount: foundProducts.length,
+          allProducts: foundProducts, // Return all found products for user to choose from
+        },
+      });
+    } catch (error) {
+      console.error("Error in dynamic product search:", error);
+      res.status(500).json({
+        success: false,
+        error: "Failed to search for products. Please try again.",
+      });
+    }
   });
 
   // Get all products (public)

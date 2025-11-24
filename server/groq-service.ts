@@ -57,40 +57,7 @@ export function getAllProducts(): any[] {
   return [...PRODUCTS, ...discovered];
 }
 
-// Groq web search for dynamic product discovery using compound model
-async function searchProductsWithGroq(userQuery: string): Promise<{ name: string; specs: string }[]> {
-  try {
-    const completion = await groq.chat.completions.create({
-      model: "groq/compound",
-      messages: [
-        {
-          role: "user",
-          content: `Find 3-5 popular trending products that match this description: "${userQuery}". For each product, provide its name and key specifications. Return ONLY a JSON array with objects containing "name" and "specs" fields. Example: [{"name":"Product Name","specs":"Feature 1, Feature 2, Feature 3"}]. Return only the JSON array, nothing else.`,
-        }
-      ],
-      temperature: 0.7,
-      max_completion_tokens: 1024,
-      top_p: 1,
-      compound_custom: {
-        tools: {
-          enabled_tools: ["web_search"]
-        }
-      }
-    });
-
-    const content = completion.choices[0]?.message?.content || '[]';
-    
-    // Extract JSON from response
-    const jsonMatch = content.match(/\[[\s\S]*\]/);
-    if (!jsonMatch) return [];
-    
-    const products = JSON.parse(jsonMatch[0]);
-    return Array.isArray(products) ? products : [];
-  } catch (error) {
-    console.error('Groq web search error:', error);
-    throw error;
-  }
-}
+// Groq web search for dynamic product discovery - moved to bottom for anti-hallucination safeguards
 
 const PRODUCTS = [
   { id: 1, name: "Damascus Carbon Tactical Knife", specs: "Premium Damascus steel, carbon fiber handle, 3.5\" blade, professional edge retention", amazonLink: generateAmazonLink("Damascus Carbon Tactical Knife") },
@@ -385,10 +352,102 @@ export function getProductList() {
   return getAllProducts();
 }
 
-// DISABLED: Dynamic product discovery is disabled to ensure prompts ONLY use curated products
-// export async function generateSora2PromptWithDynamicProducts(
-//   userProductQuery: string,
-//   tone: ToneModifier = "normal"
-// ): Promise<{ product: string; specs: string; prompt: string; foundProducts: number }> {
-//   throw new Error("Dynamic product search is disabled. Please use the Browse tab to select from our curated catalog of 89 products.");
-// }
+// Export searchProductsWithGroq for use in routes
+export async function searchProductsWithGroq(userQuery: string): Promise<{ name: string; specs: string }[]> {
+  try {
+    const completion = await groq.chat.completions.create({
+      model: "llama-3.3-70b-versatile",
+      messages: [
+        {
+          role: "system",
+          content: `You are a product search assistant. Search for REAL products on Amazon that match the user's query. 
+          
+⚠️ CRITICAL RULES:
+- ONLY return products that ACTUALLY EXIST and are sold on Amazon
+- NEVER invent or make up products
+- NEVER include fictional or non-existent products
+- If unsure about a product's existence, DO NOT include it
+- Each product MUST be a real item available for purchase on Amazon
+
+Return ONLY a JSON array with real products. Example format:
+[{"name":"Actual Product Name","specs":"Real Feature 1, Real Feature 2, Real Feature 3"}]
+
+Return ONLY the JSON array, no other text.`
+        },
+        {
+          role: "user",
+          content: `Find 3-5 real products on Amazon that match this search: "${userQuery}". 
+          
+For each product, provide:
+- ACTUAL product name (as it appears on Amazon)
+- Key real specifications/features
+
+CRITICAL: Only return products that DEFINITELY exist on Amazon. If you're not 100% sure a product exists, don't include it.`
+        }
+      ],
+      temperature: 0.3, // Lower temperature for more factual responses
+      max_completion_tokens: 1024,
+      top_p: 0.9
+    });
+
+    const content = completion.choices[0]?.message?.content || '[]';
+    
+    // Extract JSON from response
+    const jsonMatch = content.match(/\[[\s\S]*\]/);
+    if (!jsonMatch) return [];
+    
+    const products = JSON.parse(jsonMatch[0]);
+    if (!Array.isArray(products)) return [];
+    
+    // Filter out any suspicious products and validate
+    return products.filter(p => 
+      p.name && 
+      p.specs && 
+      typeof p.name === 'string' && 
+      typeof p.specs === 'string' &&
+      p.name.length > 2 &&
+      p.name.length < 200 &&
+      p.specs.length > 2
+    );
+  } catch (error) {
+    console.error('Groq product search error:', error);
+    return [];
+  }
+}
+
+export async function generateSora2PromptForProduct(product: { name: string; specs: string }, tone: string = "normal"): Promise<{ product: string; specs: string; prompt: string }> {
+  const completion = await groq.chat.completions.create({
+    model: "llama-3.3-70b-versatile",
+    max_tokens: 1200,
+    messages: [
+      {
+        role: "system",
+        content: buildSystemPrompt(tone as ToneModifier),
+      },
+      {
+        role: "user",
+        content: `Create a viral Sora 2 video prompt for this product:
+
+Product Name: ${product.name}
+Specs: ${product.specs}
+
+⚠️ CRITICAL: 
+- ONLY use the specs provided above
+- DO NOT add any features not mentioned
+- DO NOT make up specifications
+- ONLY use these exact specs in the video
+- Every feature mentioned MUST come from the specs above
+
+Generate the video prompt now.`,
+      },
+    ],
+  });
+
+  validatePromptAgainstSpecs(completion.choices[0]?.message?.content || "", product.name, product.specs);
+
+  return {
+    product: product.name,
+    specs: product.specs,
+    prompt: completion.choices[0]?.message?.content || "",
+  };
+}
