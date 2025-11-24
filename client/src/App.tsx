@@ -17,6 +17,7 @@ import Login from "@/pages/Login";
 import Pricing from "@/pages/Pricing";
 import Payment from "@/pages/Payment";
 import AdminDashboard from "@/pages/AdminDashboard";
+import Sitemap from "@/pages/Sitemap";
 
 function Router() {
   return (
@@ -35,6 +36,7 @@ function Router() {
       <Route path="/admin/dashboard" component={AdminDashboard} />
       <Route path="/admin/generate" component={PromptGenerator} />
       <Route path="/prompt-generator" component={PromptGenerator} />
+      <Route path="/sitemap" component={Sitemap} />
       <Route component={NotFound} />
     </Switch>
   );
