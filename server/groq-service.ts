@@ -85,6 +85,7 @@ const PRODUCTS = [
   { id: 68, name: "RAW Organic Rolling Papers Bundle", specs: "Premium natural gum, unbleached paper, thin design, 50 leaves per pack, king size papers", amazonLink: "https://www.amazon.com/dp/B0000AQHK9?tag=m3ntallyil0d1-20" },
   { id: 69, name: "Vacuum Storage Bag Set", specs: "Reusable airtight bags, food-grade material, space-saving compression, 5-piece variety pack, durable sealing", amazonLink: "https://www.amazon.com/dp/B00LP0MV4A?tag=m3ntallyil0d1-20" },
   { id: 70, name: "POPOTR Defensive Ballistic Launcher", specs: "Spring-loaded launcher, defensive toy projectile shooter, compact design, shooting game toy, ballistic mechanism", amazonLink: "https://www.amazon.com/dp/B09VTHJWVX?tag=m3ntallyil0d1-20" },
+  { id: 71, name: "Byrna SD Non-Lethal Self-Defense Launcher", specs: ".68 caliber kinetic projectiles, 280 feet per second velocity, safety selector, tactical picatinny rail, includes practice rounds and carrying case", amazonLink: "https://www.amazon.com/dp/B0F8DNKLRM?tag=m3ntallyil0d1-20" },
 ];
 
 type ToneModifier = "normal" | "craziness" | "virality" | "humor" | "satisfying" | "pov" | "transformation" | "unboxing" | "problem-solution";
