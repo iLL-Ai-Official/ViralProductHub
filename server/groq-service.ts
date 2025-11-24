@@ -60,7 +60,7 @@ export function getAllProducts(): any[] {
 // Groq web search for dynamic product discovery - moved to bottom for anti-hallucination safeguards
 
 const PRODUCTS = [
-  { id: 1, name: "Damascus Carbon Tactical Knife", specs: "Premium Damascus steel, carbon fiber handle, 3.5\" blade, professional edge retention", amazonLink: generateAmazonLink("Damascus Carbon Tactical Knife") },
+  { id: 1, name: "Smith & Wesson SW608S Liner Lock Folding Knife", specs: "Stainless steel blade, assisted opening mechanism, pocket clip, compact folding design, 3.5\" blade", amazonLink: "https://www.amazon.com/dp/B01N12BH0R?tag=m3ntallyil0d1-20" },
   { id: 2, name: "Adjustable Flamethrower Torch", specs: "Professional grade, adjustable flame control, 10ft range, portable design", amazonLink: generateAmazonLink("Adjustable Flamethrower Torch") },
   { id: 3, name: "Red Laser Pointer Pro", specs: "Industrial-grade, 500m range, pinpoint accuracy, waterproof, 5mW power", amazonLink: generateAmazonLink("Red Laser Pointer Pro") },
   { id: 4, name: "Pearl Handle Luxury Knife", specs: "Mother-of-pearl inlay, Damascus blade, vintage style, 4\" blade", amazonLink: generateAmazonLink("Pearl Handle Luxury Knife") },
