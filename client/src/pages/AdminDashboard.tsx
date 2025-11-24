@@ -54,10 +54,6 @@ export default function AdminDashboard() {
   const [formData, setFormData] = useState({ productId: "", name: "", specs: "", amazonLink: "" });
   const [formError, setFormError] = useState<string>("");
 
-  const handleNavigateToGenerator = () => {
-    setLocation("/prompt-generator");
-  };
-
   useEffect(() => {
     const fetchUser = async () => {
       try {
@@ -231,25 +227,15 @@ export default function AdminDashboard() {
             <h1 className="text-3xl font-bold text-white font-[family-name:--font-display]">Admin Dashboard</h1>
             <p className="text-sm text-zinc-400">Welcome, {user.username} • Manage products and settings</p>
           </div>
-          <div className="flex gap-3 items-center">
-            <Button
-              onClick={handleNavigateToGenerator}
-              className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold gap-2"
-              data-testid="button-go-to-generator"
-            >
-              <Zap className="w-4 h-4" />
-              Generate Prompts
-            </Button>
-            <Button
-              onClick={handleLogout}
-              variant="ghost"
-              className="text-zinc-400 hover:text-red-400"
-              data-testid="button-logout"
-            >
-              <LogOut className="w-4 h-4 mr-2" />
-              Logout
-            </Button>
-          </div>
+          <Button
+            onClick={handleLogout}
+            variant="ghost"
+            className="text-zinc-400 hover:text-red-400"
+            data-testid="button-logout"
+          >
+            <LogOut className="w-4 h-4 mr-2" />
+            Logout
+          </Button>
         </div>
       </div>
 

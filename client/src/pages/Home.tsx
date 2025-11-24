@@ -276,12 +276,6 @@ export default function Home() {
                 <span className="hidden sm:inline">How-To Guides</span>
               </Button>
             </Link>
-            <Link href="/admin/generate">
-              <Button variant="ghost" size="sm" className="text-zinc-400 hover:text-primary hover:bg-white/5 gap-2">
-                <Zap className="w-4 h-4" />
-                <span className="hidden sm:inline">Admin Tools</span>
-              </Button>
-            </Link>
           </div>
         </div>
       </nav>
@@ -319,18 +313,12 @@ export default function Home() {
               <Button size="lg" className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white px-8 py-6 text-lg rounded-full shadow-[0_0_20px_rgba(168,85,247,0.5)] font-bold" onClick={() => document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' })}>
                 🛒 Shop Now
               </Button>
-              <Button size="lg" className="bg-white/10 hover:bg-white/20 text-white px-8 py-6 text-lg rounded-full backdrop-blur-sm border border-white/20">
-                <Link href="/prompt-generator" className="flex items-center gap-2">
-                  <Sparkles className="w-5 h-5" />
-                  Create Viral Videos
-                </Link>
-              </Button>
             </div>
           </motion.div>
         </div>
       </section>
 
-      {/* Product Grid - MOVED UP AS MAIN FOCUS */}
+      {/* Product Grid */}
       <section id="products" className="py-20 container mx-auto px-4 border-t border-white/5">
         <div className="flex items-end justify-between mb-12 flex-wrap gap-4">
           <div>
@@ -360,112 +348,6 @@ export default function Home() {
           <Button variant="outline" className="w-full py-6 rounded-full border-white/10">
             View All Products
           </Button>
-        </div>
-      </section>
-
-      {/* AI Sora 2 Video Prompt Generator Section - SECONDARY */}
-      <section className="relative py-24 bg-gradient-to-br from-purple-950/40 via-black to-pink-950/40 border-y border-purple-900/30 overflow-hidden">
-        <div className="absolute inset-0 opacity-20">
-          <div className="absolute -top-40 -left-40 w-80 h-80 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl animate-pulse" />
-          <div className="absolute -bottom-40 -right-40 w-80 h-80 bg-pink-500 rounded-full mix-blend-multiply filter blur-3xl animate-pulse" />
-        </div>
-
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            {/* Left Content */}
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-            >
-              <Badge className="mb-4 bg-purple-600/20 hover:bg-purple-600/30 text-purple-400 px-4 py-2 border border-purple-600/50 rounded-full text-sm uppercase tracking-widest font-bold">
-                ✨ The Future of Viral Content
-              </Badge>
-              <h2 className="text-4xl md:text-5xl font-bold font-[family-name:--font-display] mb-6 text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-purple-500">
-                Create Sora 2 Video Prompts Instantly
-              </h2>
-              <p className="text-lg text-zinc-300 mb-6 leading-relaxed">
-                Choose from 32+ real Amazon products or search for any product. Our AI generates authentic, detailed Sora 2 video prompts with zero hallucinations guaranteed.
-              </p>
-              <ul className="space-y-4 mb-8">
-                <li className="flex items-start gap-3">
-                  <div className="w-6 h-6 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 flex items-center justify-center flex-shrink-0 mt-1">
-                    <span className="text-white text-sm font-bold">✓</span>
-                  </div>
-                  <span className="text-zinc-300"><strong>Real Products Only</strong> - Every product is verified on Amazon</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <div className="w-6 h-6 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 flex items-center justify-center flex-shrink-0 mt-1">
-                    <span className="text-white text-sm font-bold">✓</span>
-                  </div>
-                  <span className="text-zinc-300"><strong>9 Viral Styles</strong> - Satisfying, POV, Transform, Humor, Craziness, Virality, Unboxing & more</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <div className="w-6 h-6 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 flex items-center justify-center flex-shrink-0 mt-1">
-                    <span className="text-white text-sm font-bold">✓</span>
-                  </div>
-                  <span className="text-zinc-300"><strong>Copy & Use</strong> - Get prompts instantly ready for Sora 2</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <div className="w-6 h-6 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 flex items-center justify-center flex-shrink-0 mt-1">
-                    <span className="text-white text-sm font-bold">✓</span>
-                  </div>
-                  <span className="text-zinc-300"><strong>Dynamic Search</strong> - Find any real Amazon product instantly</span>
-                </li>
-              </ul>
-              <Link href="/prompt-generator">
-                <Button size="lg" className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold px-8 py-6 rounded-full shadow-[0_0_30px_rgba(168,85,247,0.4)]">
-                  Start Creating Now
-                </Button>
-              </Link>
-            </motion.div>
-
-            {/* Right Visual */}
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="relative"
-            >
-              <div className="relative bg-gradient-to-br from-purple-900/20 to-pink-900/20 border border-purple-600/30 rounded-2xl p-8 backdrop-blur-sm">
-                <div className="aspect-square bg-gradient-to-br from-purple-950 to-pink-950 rounded-xl p-6 flex flex-col justify-center items-center relative overflow-hidden group">
-                  {/* Animated background */}
-                  <div className="absolute inset-0 bg-gradient-to-r from-purple-600/20 via-transparent to-pink-600/20 opacity-0 group-hover:opacity-100 transition duration-500" />
-                  
-                  <div className="relative z-10 text-center">
-                    <div className="text-6xl mb-4 drop-shadow-lg">🎬</div>
-                    <h3 className="text-2xl font-bold text-white mb-2">AI Video Generator</h3>
-                    <p className="text-zinc-400 text-sm mb-6">Powered by Sora 2 Technology</p>
-                    <div className="flex justify-center gap-2">
-                      <div className="px-3 py-1 bg-purple-600/30 border border-purple-600/50 rounded-full text-xs text-purple-300 font-semibold">Real Products</div>
-                      <div className="px-3 py-1 bg-pink-600/30 border border-pink-600/50 rounded-full text-xs text-pink-300 font-semibold">AI Prompts</div>
-                      <div className="px-3 py-1 bg-blue-600/30 border border-blue-600/50 rounded-full text-xs text-blue-300 font-semibold">Viral Ready</div>
-                    </div>
-                  </div>
-                </div>
-                <div className="mt-6 space-y-3 text-sm">
-                  <div className="flex items-center gap-2 text-zinc-300">
-                    <span className="text-purple-400">→</span>
-                    <span>Browse 32+ curated products or search Amazon</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-zinc-300">
-                    <span className="text-purple-400">→</span>
-                    <span>Select video style (9 viral formats available)</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-zinc-300">
-                    <span className="text-purple-400">→</span>
-                    <span>Get AI-generated Sora 2 video prompt</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-zinc-300">
-                    <span className="text-purple-400">→</span>
-                    <span>Copy & use in Sora 2 instantly</span>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          </div>
         </div>
       </section>
 
