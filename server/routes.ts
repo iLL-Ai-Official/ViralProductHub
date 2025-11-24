@@ -107,6 +107,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         email: user.email,
         amazonAssociateId: user.amazonAssociateId,
         subscriptionTier: user.subscriptionTier,
+        credits: parseInt(user.credits || "50"),
         createdAt: user.createdAt,
       });
     } catch (error) {
@@ -197,10 +198,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ message: "Payment confirmation failed" });
     }
   });
-  // Generate Sora 2 prompt for a random product
-  app.post("/api/generate-prompt", async (req, res) => {
+  // Generate Sora 2 prompt for a random product (requires auth and credits)
+  app.post("/api/generate-prompt", authMiddleware, async (req, res) => {
     try {
       const { productId, tone } = req.body;
+      
+      // Check user credits
+      const user = await storage.getUser(req.userId!);
+      if (!user) {
+        return res.status(404).json({ success: false, error: "User not found" });
+      }
+      
+      const credits = parseInt(user.credits || "50");
+      if (credits < 1) {
+        return res.status(400).json({ 
+          success: false, 
+          error: "Insufficient credits. You need at least 1 credit to generate prompts.",
+          credits 
+        });
+      }
+      
       const result = await generateSora2Prompt(productId, tone || "normal");
       
       // Save to storage
@@ -211,6 +228,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
         videoPrompt: result.prompt,
       });
 
+      // Deduct 1 credit
+      const newCredits = credits - 1;
+      await storage.updateUser(req.userId!, { credits: String(newCredits) });
+
       res.json({
         success: true,
         data: {
@@ -219,6 +240,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           productSpecs: prompt.productSpecs,
           videoPrompt: prompt.videoPrompt,
         },
+        credits: newCredits,
       });
     } catch (error) {
       console.error("Error generating prompt:", error);
@@ -229,8 +251,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Generate Sora 2 prompt with dynamic product discovery - REAL PRODUCTS ONLY
-  app.post("/api/generate-prompt-dynamic", async (req, res) => {
+  // Generate Sora 2 prompt with dynamic product discovery - REAL PRODUCTS ONLY (requires auth and credits)
+  app.post("/api/generate-prompt-dynamic", authMiddleware, async (req, res) => {
     try {
       const { search, tone } = req.body;
       
@@ -238,6 +260,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({
           success: false,
           error: "Search query required",
+        });
+      }
+
+      // Check user credits
+      const user = await storage.getUser(req.userId!);
+      if (!user) {
+        return res.status(404).json({ success: false, error: "User not found" });
+      }
+      
+      const credits = parseInt(user.credits || "50");
+      if (credits < 1) {
+        return res.status(400).json({ 
+          success: false, 
+          error: "Insufficient credits. You need at least 1 credit to generate prompts.",
+          credits 
         });
       }
 
@@ -265,6 +302,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
         videoPrompt: result.prompt,
       });
 
+      // Deduct 1 credit
+      const newCredits = credits - 1;
+      await storage.updateUser(req.userId!, { credits: String(newCredits) });
+
       res.json({
         success: true,
         data: {
@@ -275,6 +316,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           foundCount: foundProducts.length,
           allProducts: foundProducts, // Return all found products for user to choose from
         },
+        credits: newCredits,
       });
     } catch (error) {
       console.error("Error in dynamic product search:", error);

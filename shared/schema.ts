@@ -12,6 +12,7 @@ export const users = pgTable("users", {
   subscriptionTier: text("subscription_tier").default("free"),
   paymentStatus: text("payment_status").default("active"),
   isOwner: text("is_owner").default("false"),
+  credits: text("credits").default("50"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 

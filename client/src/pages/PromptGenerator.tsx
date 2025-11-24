@@ -21,6 +21,16 @@ interface FoundProduct {
   specs: string;
 }
 
+interface User {
+  id: string;
+  username: string;
+  email?: string;
+  amazonAssociateId: string;
+  subscriptionTier: string;
+  credits: number;
+  createdAt: string;
+}
+
 export default function PromptGenerator() {
   const [selectedPrompt, setSelectedPrompt] = useState<GeneratedPrompt | null>(null);
   const [copied, setCopied] = useState(false);
@@ -30,6 +40,10 @@ export default function PromptGenerator() {
   const [amazonSearchInput, setAmazonSearchInput] = useState("");
   const [foundProducts, setFoundProducts] = useState<FoundProduct[]>([]);
   const [selectedFoundProduct, setSelectedFoundProduct] = useState<FoundProduct | null>(null);
+  const [user, setUser] = useState<User | null>(null);
+  const [associateIdInput, setAssociateIdInput] = useState("");
+  const [showAssociateIdForm, setShowAssociateIdForm] = useState(false);
+  const [updatingAssociateId, setUpdatingAssociateId] = useState(false);
 
   const generateMutation = useMutation({
     mutationFn: async ({ productId, tone = "normal" }: { productId?: number; tone?: string }) => {
@@ -39,10 +53,14 @@ export default function PromptGenerator() {
         body: JSON.stringify({ productId, tone }),
       });
       const data = await response.json();
-      return data.data;
+      if (!data.success) throw new Error(data.error);
+      return data;
     },
     onSuccess: (data) => {
-      setSelectedPrompt(data);
+      setSelectedPrompt(data.data);
+      if (user) {
+        setUser({ ...user, credits: data.credits });
+      }
     },
   });
 
@@ -55,22 +73,67 @@ export default function PromptGenerator() {
       });
       const data = await response.json();
       if (!data.success) throw new Error(data.error);
-      return data.data;
+      return data;
     },
     onSuccess: (data) => {
-      setFoundProducts(data.allProducts || []);
-      if (data.allProducts && data.allProducts.length > 0) {
-        setSelectedFoundProduct(data.allProducts[0]);
+      setFoundProducts(data.data.allProducts || []);
+      if (data.data.allProducts && data.data.allProducts.length > 0) {
+        setSelectedFoundProduct(data.data.allProducts[0]);
         setSelectedPrompt({
-          id: data.id,
-          productName: data.productName,
-          productSpecs: data.productSpecs,
-          videoPrompt: data.videoPrompt,
+          id: data.data.id,
+          productName: data.data.productName,
+          productSpecs: data.data.productSpecs,
+          videoPrompt: data.data.videoPrompt,
         });
+      }
+      if (user) {
+        setUser({ ...user, credits: data.credits });
       }
     },
   });
 
+  const updateAssociateIdMutation = useMutation({
+    mutationFn: async (newAssociateId: string) => {
+      const response = await fetch("/api/auth/update-associate-id", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ amazonAssociateId: newAssociateId }),
+      });
+      const data = await response.json();
+      if (!data.success) throw new Error("Failed to update");
+      return data;
+    },
+    onSuccess: () => {
+      if (user) {
+        setUser({ ...user, amazonAssociateId: associateIdInput });
+      }
+      setAssociateIdInput("");
+      setShowAssociateIdForm(false);
+    },
+  });
+
+
+  // Fetch user data
+  const { data: userData } = useQuery({
+    queryKey: ["user"],
+    queryFn: async () => {
+      const response = await fetch("/api/auth/me");
+      const data = await response.json();
+      return data;
+    },
+    retry: false,
+  });
+
+  useQuery({
+    queryKey: ["user"],
+    enabled: !!userData,
+    queryFn: async () => {
+      if (userData) {
+        setUser(userData);
+      }
+      return userData;
+    },
+  });
 
   // Fetch products from API (includes discovered products from Amazon)
   const { data: productsData } = useQuery({
@@ -175,18 +238,97 @@ export default function PromptGenerator() {
       </section>
 
       <div className="container mx-auto px-4 max-w-6xl relative z-10 pt-8">
-        {/* Header */}
+        {/* Header with Credits and Associate ID */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           className="mb-12"
         >
-          <h2 className="text-3xl font-bold font-[family-name:--font-display] mb-4">
-            Start Generating
-          </h2>
-          <p className="text-lg text-zinc-400">
-            Choose from our curated catalog or search any Amazon product
-          </p>
+          <div className="flex items-center justify-between mb-6 gap-4 flex-wrap">
+            <div>
+              <h2 className="text-3xl font-bold font-[family-name:--font-display] mb-2">
+                Start Generating
+              </h2>
+              <p className="text-lg text-zinc-400">
+                Choose from our curated catalog or search any Amazon product
+              </p>
+            </div>
+            
+            {/* User Info & Credits */}
+            {user && (
+              <div className="glass-card rounded-xl p-4 w-full sm:w-auto">
+                <div className="space-y-3">
+                  {/* Credits Display */}
+                  <div className="flex items-center gap-3 justify-between">
+                    <div>
+                      <p className="text-xs text-zinc-400 uppercase tracking-wide">Available Credits</p>
+                      <p className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">{user.credits}</p>
+                    </div>
+                    <div className="text-4xl">💳</div>
+                  </div>
+                  
+                  {/* Associate ID Display */}
+                  <div className="border-t border-white/10 pt-3">
+                    <p className="text-xs text-zinc-400 uppercase tracking-wide mb-1">Amazon Associate ID</p>
+                    {!showAssociateIdForm ? (
+                      <div className="flex items-center gap-2 justify-between">
+                        <code className="text-sm text-zinc-300 bg-black/40 px-2 py-1 rounded truncate">{user.amazonAssociateId}</code>
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => {
+                            setAssociateIdInput(user.amazonAssociateId);
+                            setShowAssociateIdForm(true);
+                          }}
+                          className="text-xs text-primary hover:text-pink-400"
+                          data-testid="button-edit-associate-id"
+                        >
+                          Edit
+                        </Button>
+                      </div>
+                    ) : (
+                      <form onSubmit={(e) => {
+                        e.preventDefault();
+                        if (associateIdInput.trim()) {
+                          updateAssociateIdMutation.mutate(associateIdInput);
+                        }
+                      }} className="space-y-2">
+                        <input
+                          type="text"
+                          value={associateIdInput}
+                          onChange={(e) => setAssociateIdInput(e.target.value)}
+                          placeholder="Enter your Associate ID..."
+                          className="w-full bg-white/5 border border-white/20 rounded px-2 py-1 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary/50"
+                          data-testid="input-associate-id"
+                        />
+                        <div className="flex gap-2">
+                          <Button
+                            type="submit"
+                            size="sm"
+                            disabled={updateAssociateIdMutation.isPending}
+                            className="flex-1 h-7 text-xs bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500"
+                            data-testid="button-save-associate-id"
+                          >
+                            {updateAssociateIdMutation.isPending ? "Saving..." : "Save"}
+                          </Button>
+                          <Button
+                            type="button"
+                            size="sm"
+                            variant="ghost"
+                            onClick={() => setShowAssociateIdForm(false)}
+                            className="flex-1 h-7 text-xs"
+                            data-testid="button-cancel-associate-id"
+                          >
+                            Cancel
+                          </Button>
+                        </div>
+                      </form>
+                    )}
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
         </motion.div>
 
         <div className="grid lg:grid-cols-3 gap-8">
@@ -338,7 +480,7 @@ export default function PromptGenerator() {
                       <Button
                         type="submit"
                         className="bg-primary hover:bg-primary/90 text-white"
-                        disabled={dynamicSearchMutation.isPending || !amazonSearchInput.trim()}
+                        disabled={dynamicSearchMutation.isPending || !amazonSearchInput.trim() || !user || user.credits < 1}
                         data-testid="button-amazon-search"
                       >
                         {dynamicSearchMutation.isPending ? (
@@ -378,6 +520,15 @@ export default function PromptGenerator() {
                     <div className="p-4 bg-red-900/20 border border-red-600/30 rounded-lg">
                       <p className="text-red-400 text-sm">
                         No products found. Try a different search term.
+                      </p>
+                    </div>
+                  )}
+
+                  {user && user.credits < 1 && (
+                    <div className="p-4 bg-amber-900/20 border border-amber-600/30 rounded-lg">
+                      <p className="text-amber-400 text-sm font-semibold mb-1">Insufficient Credits</p>
+                      <p className="text-amber-300 text-xs">
+                        You need at least 1 credit to generate prompts. Each generation costs 1 credit.
                       </p>
                     </div>
                   )}
