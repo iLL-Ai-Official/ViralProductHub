@@ -88,6 +88,7 @@ const PRODUCTS = [
   { id: 71, name: "Byrna SD Non-Lethal Self-Defense Launcher", specs: ".68 caliber kinetic projectiles, 280 feet per second velocity, safety selector, tactical picatinny rail, includes practice rounds and carrying case", amazonLink: "https://www.amazon.com/dp/B0F8DNKLRM?tag=m3ntallyil0d1-20" },
   { id: 72, name: "TIETHEKNOT Compound Bow Archery Set", specs: "Metal handle and elastic fiber limbs, left and right hand compatible, 5.5 inch size, includes 10 practice arrows and paper target, 50 feet range, suitable for ages 12+", amazonLink: "https://www.amazon.com/dp/B0BKZW27FY?tag=m3ntallyil0d1-20" },
   { id: 73, name: "VONZOER Electric Confetti Cannon Launcher", specs: "3-head handheld confetti blower, rechargeable 3500mAh battery, 2.2 inch confetti cartridge compatible, IP65 water and dust protection, instant confetti release for parties and events", amazonLink: "https://www.amazon.com/dp/B0F1FTNLBB?tag=m3ntallyil0d1-20" },
+  { id: 74, name: "45lbs Ball Bearing Compound Bow Steel Ball Shooter", specs: "45 pound draw weight, manganese steel and aerospace aluminum alloy construction, shoots 8mm steel balls continuously (50 round capacity), includes 100 steel balls and shooter, both hand compatible, CNC machined for reliability", amazonLink: "https://www.amazon.com/dp/B0G1YDRZ5C?tag=m3ntallyil0d1-20" },
 ];
 
 type ToneModifier = "normal" | "craziness" | "virality" | "humor" | "satisfying" | "pov" | "transformation" | "unboxing" | "problem-solution";
