@@ -286,7 +286,7 @@ export default function Home() {
         </div>
       </nav>
 
-      {/* Hero Section */}
+      {/* Hero Section - Products Focus */}
       <section className="relative h-[80vh] flex items-center justify-center overflow-hidden">
         {/* Background Image */}
         <div className="absolute inset-0 z-0">
@@ -306,31 +306,64 @@ export default function Home() {
             transition={{ duration: 0.8 }}
           >
             <Badge className="mb-6 bg-gradient-to-r from-purple-600/30 to-pink-600/30 hover:from-purple-600/50 hover:to-pink-600/50 text-white px-4 py-2 backdrop-blur-sm border border-purple-500/50 rounded-full text-sm uppercase tracking-widest font-bold">
-              🎬 AI-Powered Video Prompts for Real Products
+              🛍️ 32+ CURATED AMAZON PRODUCTS
             </Badge>
             <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold font-[family-name:--font-display] mb-6 leading-none tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-zinc-500 drop-shadow-[0_0_30px_rgba(255,255,255,0.3)]">
               THE ILLEST <br/>
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-purple-400 drop-shadow-[0_0_30px_rgba(168,85,247,0.6)]">PRODUCT GENERATOR</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-purple-400 drop-shadow-[0_0_30px_rgba(168,85,247,0.6)]">STUFF TO BUY</span>
             </h1>
             <p className="text-xl md:text-2xl text-zinc-300 mb-10 max-w-2xl mx-auto leading-relaxed">
-              Discover 32+ curated Amazon products. Generate viral Sora 2 video prompts in seconds. Zero hallucinations, 100% real products.
+              Trending viral tech and gadgets, handpicked and verified. Shop real products with affiliate pricing, buy with confidence.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <Link href="/prompt-generator">
-                <Button size="lg" className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white px-8 py-6 text-lg rounded-full shadow-[0_0_20px_rgba(168,85,247,0.5)] font-bold">
-                  <Sparkles className="w-5 h-5 mr-2" />
-                  Generate Video Prompts
-                </Button>
-              </Link>
-              <Button size="lg" className="bg-white/10 hover:bg-white/20 text-white px-8 py-6 text-lg rounded-full backdrop-blur-sm border border-white/20" onClick={() => document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' })}>
-                Browse Products <ChevronRight className="ml-2 w-5 h-5" />
+              <Button size="lg" className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white px-8 py-6 text-lg rounded-full shadow-[0_0_20px_rgba(168,85,247,0.5)] font-bold" onClick={() => document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' })}>
+                🛒 Shop Now
+              </Button>
+              <Button size="lg" className="bg-white/10 hover:bg-white/20 text-white px-8 py-6 text-lg rounded-full backdrop-blur-sm border border-white/20">
+                <Link href="/prompt-generator" className="flex items-center gap-2">
+                  <Sparkles className="w-5 h-5" />
+                  Create Viral Videos
+                </Link>
               </Button>
             </div>
           </motion.div>
         </div>
       </section>
 
-      {/* AI Sora 2 Video Prompt Generator Section */}
+      {/* Product Grid - MOVED UP AS MAIN FOCUS */}
+      <section id="products" className="py-20 container mx-auto px-4 border-t border-white/5">
+        <div className="flex items-end justify-between mb-12 flex-wrap gap-4">
+          <div>
+            <h2 className="text-4xl md:text-5xl font-bold mb-2 font-[family-name:--font-display]">Trending Products</h2>
+            <p className="text-zinc-400">32+ verified Amazon products handpicked for quality and virality.</p>
+          </div>
+          <Button variant="link" className="text-primary hidden md:flex">
+            View All Products <ChevronRight className="ml-1 w-4 h-4" />
+          </Button>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          {PRODUCTS.map((product, index) => (
+            <motion.div
+              key={product.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.05 }}
+            >
+              <ProductCard {...product} id={product.id} />
+            </motion.div>
+          ))}
+        </div>
+        
+        <div className="mt-12 text-center md:hidden">
+          <Button variant="outline" className="w-full py-6 rounded-full border-white/10">
+            View All Products
+          </Button>
+        </div>
+      </section>
+
+      {/* AI Sora 2 Video Prompt Generator Section - SECONDARY */}
       <section className="relative py-24 bg-gradient-to-br from-purple-950/40 via-black to-pink-950/40 border-y border-purple-900/30 overflow-hidden">
         <div className="absolute inset-0 opacity-20">
           <div className="absolute -top-40 -left-40 w-80 h-80 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl animate-pulse" />
@@ -432,6 +465,73 @@ export default function Home() {
                 </div>
               </div>
             </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Blog Section - FOR SEO */}
+      <section className="py-20 border-t border-white/5 bg-gradient-to-b from-black to-black/80">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
+              <Badge className="mb-4 bg-purple-600/20 hover:bg-purple-600/30 text-purple-400 px-4 py-2 border border-purple-600/50 rounded-full text-sm uppercase tracking-widest font-bold">
+                📰 Trending Tech Culture
+              </Badge>
+              <h2 className="text-5xl md:text-6xl font-bold font-[family-name:--font-display] mb-4 text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-purple-400">
+                Latest Tech Blogs & Guides
+              </h2>
+              <p className="text-xl text-zinc-300 max-w-2xl mx-auto">
+                In-depth reviews, setup guides, and viral tech trends from creators.
+              </p>
+            </motion.div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+            {BLOG_POSTS.map((post, index) => (
+              <motion.div
+                key={post.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: (index % 8) * 0.05 }}
+                className="group relative cursor-pointer"
+                onClick={() => setLocation(`/blog/${post.slug || post.id}`)}
+                data-testid={`card-blog-${post.id}`}
+              >
+                <div className="absolute -inset-0.5 bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg opacity-20 group-hover:opacity-40 blur transition duration-300" />
+                <div className="relative bg-black/60 border border-white/5 rounded-lg overflow-hidden h-full flex flex-col hover:border-purple-600/50 transition">
+                  <div className="bg-gradient-to-r from-purple-900/20 to-pink-900/20 px-4 py-3 border-b border-white/5 flex items-center justify-between">
+                    <span className="text-xs font-bold text-purple-400 uppercase">{post.category}</span>
+                    <span className="text-xs text-zinc-500">{post.readTime}</span>
+                  </div>
+                  <div className="p-4 flex flex-col flex-1">
+                    <h3 className="font-bold text-white text-sm mb-2 line-clamp-2 group-hover:text-purple-400 transition">{post.title}</h3>
+                    <p className="text-xs text-zinc-400 mb-3 line-clamp-2 flex-1">{post.excerpt}</p>
+                    <div className="flex items-center justify-between text-xs text-zinc-500 pt-3 border-t border-white/5">
+                      <span>{post.date}</span>
+                      <span className="text-purple-400 group-hover:text-purple-300 transition">→</span>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="text-center mt-12">
+            <Link href="/blog">
+              <Button 
+                size="lg" 
+                className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold px-12 py-6 rounded-full text-lg"
+                data-testid="button-view-all-blogs"
+              >
+                View All 100+ Articles →
+              </Button>
+            </Link>
           </div>
         </div>
       </section>
@@ -612,105 +712,6 @@ export default function Home() {
         <p>📢 <strong>Affiliate Disclosure:</strong> The Best Stuff To Buy is a participant in the Amazon Associates Program. As an Amazon Associate, we earn commissions from qualifying purchases made through our links. This does not affect your price.</p>
       </div>
 
-      {/* Product Grid */}
-      <section id="products" className="py-20 container mx-auto px-4">
-        <div className="flex items-end justify-between mb-12">
-          <div>
-            <h2 className="text-3xl md:text-4xl font-bold mb-2 font-[family-name:--font-display]">Trending Now</h2>
-            <p className="text-zinc-400">Top picks from this week's most shared content.</p>
-          </div>
-          <Button variant="link" className="text-primary hidden md:flex">
-            View All Products <ChevronRight className="ml-1 w-4 h-4" />
-          </Button>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {PRODUCTS.map((product, index) => (
-            <motion.div
-              key={product.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.05 }}
-            >
-              <ProductCard {...product} id={product.id} />
-            </motion.div>
-          ))}
-        </div>
-        
-        <div className="mt-12 text-center md:hidden">
-          <Button variant="outline" className="w-full py-6 rounded-full border-white/10">
-            View All Products
-          </Button>
-        </div>
-      </section>
-
-      {/* Blog Section */}
-      <section className="py-20 border-t border-white/5 bg-gradient-to-b from-black to-black/80">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-            >
-              <Badge className="mb-4 bg-purple-600/20 hover:bg-purple-600/30 text-purple-400 px-4 py-2 border border-purple-600/50 rounded-full text-sm uppercase tracking-widest font-bold">
-                📰 Trending Tech Culture
-              </Badge>
-              <h2 className="text-5xl md:text-6xl font-bold font-[family-name:--font-display] mb-4 text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-purple-400">
-                Latest Tech Blogs
-              </h2>
-              <p className="text-xl text-zinc-300 max-w-2xl mx-auto">
-                In-depth guides, reviews, and viral tech trends that matter to creators and innovators.
-              </p>
-            </motion.div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-            {BLOG_POSTS.map((post, index) => (
-              <motion.div
-                key={post.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: (index % 8) * 0.05 }}
-                className="group relative cursor-pointer"
-                onClick={() => setLocation(`/blog/${post.slug || post.id}`)}
-                data-testid={`card-blog-${post.id}`}
-              >
-                <div className="absolute -inset-0.5 bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg opacity-20 group-hover:opacity-40 blur transition duration-300" />
-                <div className="relative bg-black/60 border border-white/5 rounded-lg overflow-hidden h-full flex flex-col hover:border-purple-600/50 transition">
-                  <div className="bg-gradient-to-r from-purple-900/20 to-pink-900/20 px-4 py-3 border-b border-white/5 flex items-center justify-between">
-                    <span className="text-xs font-bold text-purple-400 uppercase">{post.category}</span>
-                    <span className="text-xs text-zinc-500">{post.readTime}</span>
-                  </div>
-                  <div className="p-4 flex flex-col flex-1">
-                    <h3 className="font-bold text-white text-sm mb-2 line-clamp-2 group-hover:text-purple-400 transition">{post.title}</h3>
-                    <p className="text-xs text-zinc-400 mb-3 line-clamp-2 flex-1">{post.excerpt}</p>
-                    <div className="flex items-center justify-between text-xs text-zinc-500 pt-3 border-t border-white/5">
-                      <span>{post.date}</span>
-                      <span className="text-purple-400 group-hover:text-purple-300 transition">→</span>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-
-          <div className="text-center mt-12">
-            <Link href="/blog">
-              <Button 
-                size="lg" 
-                className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold px-12 py-6 rounded-full text-lg"
-                data-testid="button-view-all-blogs"
-              >
-                View All 100+ Articles →
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </section>
 
       {/* Newsletter / Footer */}
       <section className="py-20 border-t border-white/5 bg-black/40 relative overflow-hidden">

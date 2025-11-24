@@ -21,6 +21,19 @@ A critical feature is the **Anti-Hallucination Safeguard**, which guarantees tha
 
 A sophisticated **Cache-Busting Strategy** is implemented using a service worker with versioning and specific HTTP cache headers on the server to ensure users always receive the freshest content and prevent stale data issues.
 
+## Revenue Model & Business Strategy
+
+**Primary Revenue**: Amazon affiliate commissions on product sales (tag: m3ntallyil0d1-20). Each product features working affiliate links driving revenue.
+
+**Traffic Driver**: Sora 2 video prompts are generated as marketing content to drive viewers to the site. Users create viral videos featuring real products, then viewers click through to purchase.
+
+**Site Structure (User Journey)**:
+1. **Hero Section** → 32+ trending viral products (primary focus)
+2. **Product Grid** → Browse and shop all products with Amazon affiliate links
+3. **Blog** → 100+ SEO-optimized articles for organic search traffic
+4. **Sora 2 Prompt Generator** → Secondary tool to create viral video content
+5. **Admin Dashboard** → Manage products and settings; quick access to prompt generator
+
 ## External Dependencies
 
 -   **Amazon Associates Program**: For affiliate linking and product data.
