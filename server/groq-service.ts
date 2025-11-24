@@ -84,6 +84,7 @@ const PRODUCTS = [
   { id: 67, name: "Wooden Smoking Tobacco Pipe", specs: "Handcrafted wood construction, curved stem design, 3 inch bowl, classic style, includes cleaning tool", amazonLink: "https://www.amazon.com/dp/B00TNFXKPA?tag=m3ntallyil0d1-20" },
   { id: 68, name: "RAW Organic Rolling Papers Bundle", specs: "Premium natural gum, unbleached paper, thin design, 50 leaves per pack, king size papers", amazonLink: "https://www.amazon.com/dp/B0000AQHK9?tag=m3ntallyil0d1-20" },
   { id: 69, name: "Vacuum Storage Bag Set", specs: "Reusable airtight bags, food-grade material, space-saving compression, 5-piece variety pack, durable sealing", amazonLink: "https://www.amazon.com/dp/B00LP0MV4A?tag=m3ntallyil0d1-20" },
+  { id: 70, name: "POPOTR Defensive Ballistic Launcher", specs: "Spring-loaded launcher, defensive toy projectile shooter, compact design, shooting game toy, ballistic mechanism", amazonLink: "https://www.amazon.com/dp/B09VTHJWVX?tag=m3ntallyil0d1-20" },
 ];
 
 type ToneModifier = "normal" | "craziness" | "virality" | "humor" | "satisfying" | "pov" | "transformation" | "unboxing" | "problem-solution";
