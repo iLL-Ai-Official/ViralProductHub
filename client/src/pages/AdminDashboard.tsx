@@ -22,6 +22,26 @@ interface Product {
   amazonLink: string;
 }
 
+const validateAmazonUrl = (url: string) => {
+  try {
+    const parsedUrl = new URL(url);
+    const domain = parsedUrl.hostname;
+    
+    if (!domain || !domain.includes("amazon")) {
+      return false;
+    }
+    
+    const path = parsedUrl.pathname;
+    if (!path.match(/\/(dp|product|gp|asin|B\d{9})/i)) {
+      return false;
+    }
+    
+    return true;
+  } catch {
+    return false;
+  }
+};
+
 export default function AdminDashboard() {
   const [, setLocation] = useLocation();
   const [user, setUser] = useState<User | null>(null);
@@ -32,6 +52,7 @@ export default function AdminDashboard() {
   const [showAddProduct, setShowAddProduct] = useState(false);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [formData, setFormData] = useState({ productId: "", name: "", specs: "", amazonLink: "" });
+  const [formError, setFormError] = useState<string>("");
 
   useEffect(() => {
     const fetchUser = async () => {
@@ -91,8 +112,15 @@ export default function AdminDashboard() {
   };
 
   const handleAddProduct = async () => {
+    setFormError("");
+    
     if (!formData.productId || !formData.name || !formData.specs || !formData.amazonLink) {
-      alert("All fields required");
+      setFormError("All fields required");
+      return;
+    }
+
+    if (!validateAmazonUrl(formData.amazonLink)) {
+      setFormError("Invalid Amazon URL. Must be a valid Amazon product link (e.g., https://www.amazon.com/dp/B0123456789)");
       return;
     }
 
@@ -108,15 +136,26 @@ export default function AdminDashboard() {
         setProducts([result.data, ...products]);
         setFormData({ productId: "", name: "", specs: "", amazonLink: "" });
         setShowAddProduct(false);
+      } else {
+        const error = await res.json();
+        setFormError(error.message || "Failed to create product");
       }
     } catch (err) {
       console.error("Error adding product:", err);
+      setFormError("Failed to create product. Please try again.");
     }
   };
 
   const handleUpdateProduct = async () => {
+    setFormError("");
+    
     if (!editingProduct || !formData.productId || !formData.name || !formData.specs || !formData.amazonLink) {
-      alert("All fields required");
+      setFormError("All fields required");
+      return;
+    }
+
+    if (!validateAmazonUrl(formData.amazonLink)) {
+      setFormError("Invalid Amazon URL. Must be a valid Amazon product link (e.g., https://www.amazon.com/dp/B0123456789)");
       return;
     }
 
@@ -132,9 +171,13 @@ export default function AdminDashboard() {
         setProducts(products.map(p => p.id === editingProduct.id ? result.data : p));
         setEditingProduct(null);
         setFormData({ productId: "", name: "", specs: "", amazonLink: "" });
+      } else {
+        const error = await res.json();
+        setFormError(error.message || "Failed to update product");
       }
     } catch (err) {
       console.error("Error updating product:", err);
+      setFormError("Failed to update product. Please try again.");
     }
   };
 
@@ -380,6 +423,12 @@ export default function AdminDashboard() {
             {/* Add/Edit Form */}
             {(showAddProduct || editingProduct) && (
               <div className="mb-8 bg-black/40 border border-cyan-600/30 rounded-lg p-6 space-y-4">
+                {formError && (
+                  <div className="bg-red-900/20 border border-red-600/50 rounded-lg p-4">
+                    <p className="text-red-400 text-sm">{formError}</p>
+                  </div>
+                )}
+                
                 <input
                   type="text"
                   placeholder="Product ID (e.g., 1)"
@@ -404,18 +453,34 @@ export default function AdminDashboard() {
                   className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white placeholder-zinc-500"
                   data-testid="input-product-specs"
                 />
-                <input
-                  type="text"
-                  placeholder="Amazon Link"
-                  value={formData.amazonLink}
-                  onChange={(e) => setFormData({ ...formData, amazonLink: e.target.value })}
-                  className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white placeholder-zinc-500"
-                  data-testid="input-product-link"
-                />
+                <div>
+                  <input
+                    type="text"
+                    placeholder="Amazon Link (e.g., https://www.amazon.com/dp/B0123456789)"
+                    value={formData.amazonLink}
+                    onChange={(e) => setFormData({ ...formData, amazonLink: e.target.value })}
+                    className={`w-full bg-white/5 border rounded-lg px-4 py-2 text-white placeholder-zinc-500 ${
+                      formData.amazonLink && !validateAmazonUrl(formData.amazonLink)
+                        ? "border-red-600/50"
+                        : "border-white/10"
+                    }`}
+                    data-testid="input-product-link"
+                  />
+                  {formData.amazonLink && !validateAmazonUrl(formData.amazonLink) && (
+                    <p className="text-red-400 text-xs mt-2">
+                      ⚠️ Invalid Amazon URL. Link must contain /dp/, /product/, /gp/, or /asin/ path
+                    </p>
+                  )}
+                  {formData.amazonLink && validateAmazonUrl(formData.amazonLink) && (
+                    <p className="text-green-400 text-xs mt-2">✓ Valid Amazon product link</p>
+                  )}
+                </div>
+                
                 <div className="flex gap-2">
                   <Button
                     onClick={editingProduct ? handleUpdateProduct : handleAddProduct}
-                    className="flex-1 bg-green-600 hover:bg-green-700"
+                    className="flex-1 bg-green-600 hover:bg-green-700 disabled:opacity-50"
+                    disabled={!formData.productId || !formData.name || !formData.specs || !validateAmazonUrl(formData.amazonLink)}
                     data-testid={editingProduct ? "button-save-product" : "button-create-product"}
                   >
                     {editingProduct ? "Update Product" : "Create Product"}
@@ -425,6 +490,7 @@ export default function AdminDashboard() {
                       setShowAddProduct(false);
                       setEditingProduct(null);
                       setFormData({ productId: "", name: "", specs: "", amazonLink: "" });
+                      setFormError("");
                     }}
                     variant="outline"
                     className="flex-1 border-white/20 text-white hover:bg-white/5"

@@ -259,7 +259,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const validation = insertProductSchema.safeParse(req.body);
       if (!validation.success) {
-        return res.status(400).json({ message: "Invalid product data" });
+        const errors = validation.error.errors.map(e => e.message).join("; ");
+        return res.status(400).json({ message: `Invalid product data: ${errors}` });
       }
 
       const product = await storage.createProduct(validation.data);
@@ -281,6 +282,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       if (!name || !specs || !amazonLink || !productId) {
         return res.status(400).json({ message: "All fields required" });
+      }
+
+      // Validate Amazon link format
+      const validation = insertProductSchema.safeParse({ name, specs, amazonLink, productId });
+      if (!validation.success) {
+        const errors = validation.error.errors.map(e => e.message).join("; ");
+        return res.status(400).json({ message: `Invalid product data: ${errors}` });
       }
 
       const product = await storage.updateProduct(req.params.id, {

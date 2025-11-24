@@ -78,10 +78,38 @@ export const insertBlogSchema = createInsertSchema(blogs).omit({
   createdAt: true,
 });
 
+// Validate Amazon product URL format
+const validateAmazonUrl = (url: string) => {
+  try {
+    const parsedUrl = new URL(url);
+    const domain = parsedUrl.hostname;
+    
+    // Check if it's an Amazon domain
+    if (!domain || !domain.includes("amazon")) {
+      return false;
+    }
+    
+    // Check if it has a product identifier (/dp/, /product/, /ASIN, etc)
+    const path = parsedUrl.pathname;
+    if (!path.match(/\/(dp|product|gp|asin|B\d{9})/i)) {
+      return false;
+    }
+    
+    return true;
+  } catch {
+    return false;
+  }
+};
+
 export const insertProductSchema = createInsertSchema(products).omit({
   id: true,
   createdAt: true,
   updatedAt: true,
+}).extend({
+  amazonLink: z.string().url("Invalid URL").refine(
+    validateAmazonUrl,
+    "Must be a valid Amazon product URL (e.g., https://www.amazon.com/dp/B0123456789 or https://amazon.com/product/ASIN)"
+  ),
 });
 
 export type InsertUser = z.infer<typeof insertUserSchema>;

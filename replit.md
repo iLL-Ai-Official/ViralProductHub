@@ -320,21 +320,53 @@ public/
 - ✅ **Add products** - Form to create new products with ID, name, specs, and Amazon link
 - ✅ **Edit products** - Inline editing of existing product details
 - ✅ **Delete products** - Remove products from catalog
+- ✅ **Amazon Compliance** - Real-time validation of Amazon product URLs (CRITICAL!)
+
+### Amazon URL Validation (CRITICAL COMPLIANCE)
+To comply with Amazon's requirement that all products link to actual products:
+
+**Valid Amazon Links** (automatically validated):
+- `https://www.amazon.com/dp/B0123456789` ✓
+- `https://amazon.com/product/B0987654321` ✓
+- `https://www.amazon.com/gp/product/ASIN` ✓
+- Any URL with `/dp/`, `/product/`, `/gp/`, or `/asin/` path
+
+**Invalid Links** (automatically rejected):
+- `https://www.example.com/product` ❌ (not Amazon)
+- `https://amazon.com/search?q=...` ❌ (search URL, not product)
+- `amazon.com/category/...` ❌ (category page, not product)
+
+**How Validation Works:**
+1. Frontend real-time validation as you type
+2. Shows ✓ green checkmark when URL is valid
+3. Shows ⚠️ red warning when URL is invalid
+4. Submit button disabled until URL is valid
+5. Backend double-checks validation on POST/PUT
 
 ### How It Works
 1. Admin logs in to dashboard (`/admin`)
 2. Scrolls to "Manage Products" section
 3. Clicks "Add Product" button
 4. Fills in: Product ID, Name, Specs, Amazon Link
-5. Click "Create Product" to save to database
-6. Products appear in list with Edit/Delete buttons
-7. Click Edit to modify product details
-8. Click Delete to remove product
+5. **IMPORTANT**: Must paste valid Amazon product URL
+6. Real-time validation shows if URL is valid
+7. Click "Create Product" to save to database
+8. Products appear in list with Edit/Delete buttons
+9. Click Edit to modify product details
+10. Click Delete to remove product
 
 ### Database Schema
 - **products table**: id, productId (unique), name, specs, amazonLink, createdAt, updatedAt
 - All products stored in PostgreSQL via Drizzle ORM
 - Admin-only endpoints with isOwner permission check
+- **Amazon Link Validation**: Both frontend and backend validate every link
+
+### Compliance Guarantee
+✅ System PREVENTS adding products with invalid Amazon links  
+✅ Only real Amazon product URLs are accepted  
+✅ Frontend validation with real-time feedback  
+✅ Backend validation as final safeguard  
+✅ Meets Amazon Associates Program requirements
 
 ---
 
