@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
-import { Copy, Zap, Search } from "lucide-react";
+import { Copy, Zap, Search, Globe } from "lucide-react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import promptBg from '@assets/generated_images/neon_graffiti_urban_background.png';
 import { PRODUCTS } from "@/data/products";
@@ -15,11 +15,20 @@ interface GeneratedPrompt {
   videoPrompt: string;
 }
 
+interface FoundProduct {
+  name: string;
+  specs: string;
+}
+
 export default function PromptGenerator() {
   const [selectedPrompt, setSelectedPrompt] = useState<GeneratedPrompt | null>(null);
   const [copied, setCopied] = useState(false);
   const [searchInput, setSearchInput] = useState("");
   const [currentProductId, setCurrentProductId] = useState<number | undefined>(undefined);
+  const [activeTab, setActiveTab] = useState<"catalog" | "amazon">("catalog");
+  const [amazonSearchInput, setAmazonSearchInput] = useState("");
+  const [foundProducts, setFoundProducts] = useState<FoundProduct[]>([]);
+  const [selectedFoundProduct, setSelectedFoundProduct] = useState<FoundProduct | null>(null);
 
   const generateMutation = useMutation({
     mutationFn: async ({ productId, tone = "normal" }: { productId?: number; tone?: string }) => {
@@ -33,6 +42,31 @@ export default function PromptGenerator() {
     },
     onSuccess: (data) => {
       setSelectedPrompt(data);
+    },
+  });
+
+  const dynamicSearchMutation = useMutation({
+    mutationFn: async ({ search, tone = "normal" }: { search: string; tone?: string }) => {
+      const response = await fetch("/api/generate-prompt-dynamic", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ search, tone }),
+      });
+      const data = await response.json();
+      if (!data.success) throw new Error(data.error);
+      return data.data;
+    },
+    onSuccess: (data) => {
+      setFoundProducts(data.allProducts || []);
+      if (data.allProducts && data.allProducts.length > 0) {
+        setSelectedFoundProduct(data.allProducts[0]);
+        setSelectedPrompt({
+          id: data.id,
+          productName: data.productName,
+          productSpecs: data.productSpecs,
+          videoPrompt: data.videoPrompt,
+        });
+      }
     },
   });
 
@@ -86,7 +120,17 @@ export default function PromptGenerator() {
   };
 
   const regenerateWithTone = (tone: "craziness" | "virality" | "humor" | "satisfying" | "pov" | "transformation" | "unboxing" | "problem-solution") => {
-    generateMutation.mutate({ productId: currentProductId, tone });
+    if (activeTab === "amazon" && selectedFoundProduct) {
+      dynamicSearchMutation.mutate({ search: amazonSearchInput, tone });
+    } else {
+      generateMutation.mutate({ productId: currentProductId, tone });
+    }
+  };
+
+  const handleAmazonSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!amazonSearchInput.trim()) return;
+    dynamicSearchMutation.mutate({ search: amazonSearchInput });
   };
 
   const filteredProducts = products?.filter((p: any) =>
@@ -125,102 +169,197 @@ export default function PromptGenerator() {
         <div className="grid lg:grid-cols-3 gap-8">
           {/* Main Generator */}
           <div className="lg:col-span-2 space-y-6">
+            {/* Tabs */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="flex gap-2"
+            >
+              <Button
+                onClick={() => setActiveTab("catalog")}
+                className={`flex-1 ${activeTab === "catalog" ? "bg-primary hover:bg-primary/90" : "bg-white/10 hover:bg-white/20"}`}
+                data-testid="tab-catalog"
+              >
+                <Zap className="w-4 h-4 mr-2" />
+                Catalog
+              </Button>
+              <Button
+                onClick={() => setActiveTab("amazon")}
+                className={`flex-1 ${activeTab === "amazon" ? "bg-primary hover:bg-primary/90" : "bg-white/10 hover:bg-white/20"}`}
+                data-testid="tab-amazon"
+              >
+                <Globe className="w-4 h-4 mr-2" />
+                Search Amazon
+              </Button>
+            </motion.div>
+
             {/* Product Selector */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               className="glass-card rounded-xl p-6 space-y-4"
             >
-              <div className="mb-4">
-                <h2 className="text-2xl font-bold">Browse Products</h2>
-                <p className="text-sm text-zinc-400 mt-2">Select from our curated catalog of 89 products to generate viral video prompts</p>
-              </div>
+              {activeTab === "catalog" && (
+                <>
+                  <div className="mb-4">
+                    <h2 className="text-2xl font-bold">Browse Products</h2>
+                    <p className="text-sm text-zinc-400 mt-2">Select from our curated catalog of 89 products to generate viral video prompts</p>
+                  </div>
 
-              {/* Search Input */}
-              <form onSubmit={handleSearch} className="relative">
-                <div className="flex gap-2">
-                  <div className="flex-1 relative">
-                    <input
-                      type="text"
-                      placeholder="Search product name or enter ID..."
-                      value={searchInput}
-                      onChange={(e) => setSearchInput(e.target.value)}
-                      className="w-full bg-white/5 border border-white/20 rounded-lg px-4 py-3 text-white placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary/50"
-                      data-testid="input-product-search"
-                    />
-                    {filteredProducts.length > 0 && (
-                      <div className="absolute top-full left-0 right-0 mt-2 bg-black border border-white/20 rounded-lg overflow-hidden z-10 max-h-48 overflow-y-auto">
-                        {filteredProducts.slice(0, 8).map((product: any) => (
+                  {/* Search Input */}
+                  <form onSubmit={handleSearch} className="relative">
+                    <div className="flex gap-2">
+                      <div className="flex-1 relative">
+                        <input
+                          type="text"
+                          placeholder="Search product name or enter ID..."
+                          value={searchInput}
+                          onChange={(e) => setSearchInput(e.target.value)}
+                          className="w-full bg-white/5 border border-white/20 rounded-lg px-4 py-3 text-white placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary/50"
+                          data-testid="input-product-search"
+                        />
+                        {filteredProducts.length > 0 && (
+                          <div className="absolute top-full left-0 right-0 mt-2 bg-black border border-white/20 rounded-lg overflow-hidden z-10 max-h-48 overflow-y-auto">
+                            {filteredProducts.slice(0, 8).map((product: any) => (
+                              <button
+                                key={product.id}
+                                type="button"
+                                onClick={() => {
+                                  setCurrentProductId(product.id);
+                                  generateMutation.mutate({ productId: product.id });
+                                  setSearchInput("");
+                                }}
+                                className="w-full text-left px-4 py-2 text-white hover:bg-white/10 border-b border-white/5 last:border-b-0 text-sm transition-colors"
+                              >
+                                <span className="font-semibold">{product.title || product.name}</span>
+                                <span className="text-xs text-zinc-500 ml-2">#{product.id}</span>
+                              </button>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                      <Button
+                        type="submit"
+                        className="bg-primary hover:bg-primary/90 text-white"
+                        disabled={generateMutation.isPending || !searchInput.trim()}
+                        data-testid="button-search"
+                      >
+                        <Search className="w-4 h-4" />
+                      </Button>
+                    </div>
+                  </form>
+
+                  {/* Quick Select Buttons */}
+                  <div className="space-y-2">
+                    <p className="text-sm text-zinc-400">Or choose from popular products:</p>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                      <Button
+                        onClick={() => {
+                          setCurrentProductId(undefined);
+                          generateMutation.mutate({ productId: undefined });
+                        }}
+                        className="bg-primary hover:bg-primary/90 text-white"
+                        disabled={generateMutation.isPending}
+                        data-testid="button-random"
+                      >
+                        {generateMutation.isPending ? (
+                          <>
+                            <Spinner className="w-4 h-4 mr-2" />
+                            Generating...
+                          </>
+                        ) : (
+                          <>
+                            <Zap className="w-4 h-4 mr-2" />
+                            Random
+                          </>
+                        )}
+                      </Button>
+                      {products?.slice(0, 5).map((product: any) => (
+                        <Button
+                          key={product.id}
+                          onClick={() => {
+                            setCurrentProductId(product.id);
+                            generateMutation.mutate({ productId: product.id });
+                          }}
+                          variant="outline"
+                          className="text-sm border-white/20 hover:bg-white/10"
+                          disabled={generateMutation.isPending}
+                          data-testid={`button-product-${product.id}`}
+                        >
+                          {(product.title || product.name).split(" ")[0]}
+                        </Button>
+                      ))}
+                    </div>
+                  </div>
+                </>
+              )}
+
+              {activeTab === "amazon" && (
+                <>
+                  <div className="mb-4">
+                    <h2 className="text-2xl font-bold">Search Amazon Products</h2>
+                    <p className="text-sm text-zinc-400 mt-2">Search for ANY product on Amazon and generate video prompts</p>
+                  </div>
+
+                  {/* Amazon Search Input */}
+                  <form onSubmit={handleAmazonSearch} className="relative">
+                    <div className="flex gap-2">
+                      <input
+                        type="text"
+                        placeholder="Search for products (e.g., wireless headphones, smartwatch)..."
+                        value={amazonSearchInput}
+                        onChange={(e) => setAmazonSearchInput(e.target.value)}
+                        className="flex-1 bg-white/5 border border-white/20 rounded-lg px-4 py-3 text-white placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary/50"
+                        data-testid="input-amazon-search"
+                      />
+                      <Button
+                        type="submit"
+                        className="bg-primary hover:bg-primary/90 text-white"
+                        disabled={dynamicSearchMutation.isPending || !amazonSearchInput.trim()}
+                        data-testid="button-amazon-search"
+                      >
+                        {dynamicSearchMutation.isPending ? (
+                          <Spinner className="w-4 h-4" />
+                        ) : (
+                          <Search className="w-4 h-4" />
+                        )}
+                      </Button>
+                    </div>
+                  </form>
+
+                  {/* Found Products List */}
+                  {foundProducts.length > 0 && (
+                    <div className="space-y-2">
+                      <p className="text-sm text-zinc-400">Found {foundProducts.length} products:</p>
+                      <div className="space-y-2 max-h-48 overflow-y-auto">
+                        {foundProducts.map((product, idx) => (
                           <button
-                            key={product.id}
-                            type="button"
-                            onClick={() => {
-                              setCurrentProductId(product.id);
-                              generateMutation.mutate({ productId: product.id });
-                              setSearchInput("");
-                            }}
-                            className="w-full text-left px-4 py-2 text-white hover:bg-white/10 border-b border-white/5 last:border-b-0 text-sm transition-colors"
+                            key={idx}
+                            onClick={() => setSelectedFoundProduct(product)}
+                            className={`w-full text-left p-3 rounded-lg border transition-colors ${
+                              selectedFoundProduct?.name === product.name
+                                ? "border-primary bg-primary/10"
+                                : "border-white/10 bg-black/40 hover:bg-white/5"
+                            }`}
+                            data-testid={`button-product-option-${idx}`}
                           >
-                            <span className="font-semibold">{product.title || product.name}</span>
-                            <span className="text-xs text-zinc-500 ml-2">#{product.id}</span>
+                            <p className="font-semibold text-white">{product.name}</p>
+                            <p className="text-xs text-zinc-400 mt-1">{product.specs}</p>
                           </button>
                         ))}
                       </div>
-                    )}
-                  </div>
-                  <Button
-                    type="submit"
-                    className="bg-primary hover:bg-primary/90 text-white"
-                    disabled={generateMutation.isPending || !searchInput.trim()}
-                    data-testid="button-search"
-                  >
-                    <Search className="w-4 h-4" />
-                  </Button>
-                </div>
-              </form>
+                    </div>
+                  )}
 
-              {/* Quick Select Buttons */}
-              <div className="space-y-2">
-                <p className="text-sm text-zinc-400">Or choose from popular products:</p>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                  <Button
-                    onClick={() => {
-                      setCurrentProductId(undefined);
-                      generateMutation.mutate({ productId: undefined });
-                    }}
-                    className="bg-primary hover:bg-primary/90 text-white"
-                    disabled={generateMutation.isPending}
-                    data-testid="button-random"
-                  >
-                    {generateMutation.isPending ? (
-                      <>
-                        <Spinner className="w-4 h-4 mr-2" />
-                        Generating...
-                      </>
-                    ) : (
-                      <>
-                        <Zap className="w-4 h-4 mr-2" />
-                        Random
-                      </>
-                    )}
-                  </Button>
-                  {products?.slice(0, 5).map((product: any) => (
-                    <Button
-                      key={product.id}
-                      onClick={() => {
-                        setCurrentProductId(product.id);
-                        generateMutation.mutate({ productId: product.id });
-                      }}
-                      variant="outline"
-                      className="text-sm border-white/20 hover:bg-white/10"
-                      disabled={generateMutation.isPending}
-                      data-testid={`button-product-${product.id}`}
-                    >
-                      {(product.title || product.name).split(" ")[0]}
-                    </Button>
-                  ))}
-                </div>
-              </div>
+                  {dynamicSearchMutation.isError && (
+                    <div className="p-4 bg-red-900/20 border border-red-600/30 rounded-lg">
+                      <p className="text-red-400 text-sm">
+                        No products found. Try a different search term.
+                      </p>
+                    </div>
+                  )}
+                </>
+              )}
 
             </motion.div>
 
