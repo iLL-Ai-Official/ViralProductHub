@@ -12,6 +12,7 @@ interface User {
   amazonAssociateId: string;
   subscriptionTier: string;
   createdAt: string;
+  credits?: number | string;
 }
 
 interface Product {
