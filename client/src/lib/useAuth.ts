@@ -8,6 +8,7 @@ export interface User {
   subscriptionTier?: string;
   credits: number;
   createdAt?: string;
+  isOwner?: string;
 }
 
 export function useAuth() {

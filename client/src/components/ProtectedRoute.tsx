@@ -36,7 +36,7 @@ export function ProtectedRoute({ children, adminOnly = false }: ProtectedRoutePr
     return null;
   }
 
-  if (adminOnly && user && !user.isOwner) {
+  if (adminOnly && user && user.isOwner !== "true") {
     return (
       <div className="min-h-screen bg-black flex items-center justify-center">
         <div className="text-center">

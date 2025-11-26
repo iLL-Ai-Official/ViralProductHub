@@ -109,6 +109,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         subscriptionTier: user.subscriptionTier,
         credits: parseInt(user.credits || "50"),
         createdAt: user.createdAt,
+        isOwner: user.isOwner,
       });
     } catch (error) {
       res.status(500).json({ message: "Failed to fetch user" });
