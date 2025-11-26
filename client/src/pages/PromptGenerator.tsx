@@ -6,6 +6,7 @@ import { Card } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
 import { Copy, Zap, Search, Globe } from "lucide-react";
 import { useMutation, useQuery } from "@tanstack/react-query";
+import { useLocation } from "wouter";
 import promptBg from '@assets/generated_images/neon_graffiti_urban_background.png';
 import { PRODUCTS } from "@/data/products";
 
@@ -29,9 +30,11 @@ interface User {
   subscriptionTier: string;
   credits: number;
   createdAt: string;
+  isOwner?: string;
 }
 
 export default function PromptGenerator() {
+  const [, setLocation] = useLocation();
   const [selectedPrompt, setSelectedPrompt] = useState<GeneratedPrompt | null>(null);
   const [copied, setCopied] = useState(false);
   const [searchInput, setSearchInput] = useState("");
