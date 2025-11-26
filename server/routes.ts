@@ -328,6 +328,73 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Bulk generate video prompts for all products (admin only)
+  app.post("/api/bulk-generate-videos", adminMiddleware, async (req, res) => {
+    try {
+      const user = await storage.getUser(req.userId!);
+      if (!user) {
+        return res.status(404).json({ success: false, error: "User not found" });
+      }
+
+      const credits = parseInt(user.credits || "50");
+      const allProducts = getProductList();
+      const createdPrompts: any[] = [];
+      let creditsUsed = 0;
+
+      // Generate prompts for ALL products
+      for (const product of allProducts) {
+        // Check if we have enough credits
+        if (credits - creditsUsed < 1) {
+          break;
+        }
+
+        try {
+          const result = await generateSora2PromptForProduct(product, "viral");
+          
+          // Save to storage
+          const prompt = await storage.createPrompt({
+            productId: String(product.id || Math.random()),
+            productName: result.product,
+            productSpecs: result.specs,
+            videoPrompt: result.prompt,
+          });
+
+          createdPrompts.push({
+            id: prompt.id,
+            productName: prompt.productName,
+            productSpecs: prompt.productSpecs,
+          });
+
+          creditsUsed += 1;
+        } catch (error) {
+          console.error(`Error generating prompt for ${product.name}:`, error);
+          // Continue with next product
+        }
+      }
+
+      // Deduct credits
+      const newCredits = credits - creditsUsed;
+      await storage.updateUser(req.userId!, { credits: String(newCredits) });
+
+      res.json({
+        success: true,
+        data: {
+          generatedCount: createdPrompts.length,
+          totalProducts: allProducts.length,
+          creditsUsed,
+          creditsRemaining: newCredits,
+          prompts: createdPrompts,
+        },
+      });
+    } catch (error) {
+      console.error("Error in bulk generation:", error);
+      res.status(500).json({
+        success: false,
+        error: "Failed to generate bulk prompts",
+      });
+    }
+  });
+
   // Get all products (public)
   app.get("/api/products", async (req, res) => {
     try {

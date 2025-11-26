@@ -53,6 +53,9 @@ export default function AdminDashboard() {
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [formData, setFormData] = useState({ productId: "", name: "", specs: "", amazonLink: "" });
   const [formError, setFormError] = useState<string>("");
+  const [generatingBulk, setGeneratingBulk] = useState(false);
+  const [bulkProgress, setBulkProgress] = useState(0);
+  const [bulkMessage, setBulkMessage] = useState("");
 
   useEffect(() => {
     const fetchUser = async () => {
@@ -205,6 +208,43 @@ export default function AdminDashboard() {
     setShowAddProduct(false);
   };
 
+  const handleBulkGenerateVideos = async () => {
+    if (!confirm("Generate video prompts for ALL 89 products? This will use many credits.")) return;
+
+    setGeneratingBulk(true);
+    setBulkProgress(0);
+    setBulkMessage("Starting bulk generation...");
+
+    try {
+      const res = await fetch("/api/bulk-generate-videos", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+      });
+
+      const data = await res.json();
+      
+      if (data.success) {
+        setBulkProgress(100);
+        setBulkMessage(`✅ Generated ${data.data.generatedCount} videos! Used ${data.data.creditsUsed} credits. ${data.data.creditsRemaining} credits remaining.`);
+        // Update user credits
+        if (user) {
+          setUser({ ...user, credits: data.data.creditsRemaining });
+        }
+        setTimeout(() => {
+          setGeneratingBulk(false);
+          setBulkProgress(0);
+          setBulkMessage("");
+        }, 3000);
+      } else {
+        setBulkMessage("❌ " + data.error);
+      }
+    } catch (error) {
+      setBulkMessage("❌ Error generating videos: " + (error instanceof Error ? error.message : "Unknown error"));
+    } finally {
+      setGeneratingBulk(false);
+    }
+  };
+
   if (loading) {
     return (
       <div className="min-h-screen bg-black flex items-center justify-center">
@@ -316,6 +356,58 @@ export default function AdminDashboard() {
             </div>
           </motion.div>
         </div>
+
+        {/* Bulk Video Generation Section */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3 }}
+          className="relative mb-12"
+          data-testid="section-bulk-generate"
+        >
+          <div className="absolute -inset-0.5 bg-gradient-to-r from-blue-600 to-cyan-600 rounded-lg opacity-30 blur" />
+          <div className="relative bg-black/60 border border-white/10 rounded-lg p-8">
+            <div className="flex items-start justify-between mb-6">
+              <div>
+                <h3 className="text-2xl font-bold text-white flex items-center gap-2 mb-2">
+                  <Zap className="w-5 h-5" />
+                  Bulk Video Generation
+                </h3>
+                <p className="text-zinc-400">Generate viral Sora 2 video prompts for all 89 products at once</p>
+              </div>
+            </div>
+
+            {generatingBulk ? (
+              <div className="space-y-4">
+                <div className="w-full bg-black/40 rounded-lg h-2 overflow-hidden border border-white/10">
+                  <div 
+                    className="bg-gradient-to-r from-blue-600 to-cyan-600 h-full transition-all duration-300"
+                    style={{ width: `${bulkProgress}%` }}
+                  />
+                </div>
+                <p className="text-sm text-zinc-400 text-center">{bulkMessage}</p>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                {bulkMessage && (
+                  <p className={`text-sm ${bulkMessage.includes("✅") ? "text-green-400" : "text-red-400"}`}>
+                    {bulkMessage}
+                  </p>
+                )}
+                <Button
+                  onClick={handleBulkGenerateVideos}
+                  disabled={generatingBulk}
+                  className="w-full bg-blue-600 hover:bg-blue-700 disabled:opacity-50"
+                  data-testid="button-bulk-generate"
+                >
+                  <Zap className="w-4 h-4 mr-2" />
+                  Generate Videos for All Products
+                </Button>
+                <p className="text-xs text-zinc-500">Each video prompt costs 1 credit. You have {user?.credits || 0} credits available.</p>
+              </div>
+            )}
+          </div>
+        </motion.div>
 
         {/* Associate ID Section */}
         <motion.div
