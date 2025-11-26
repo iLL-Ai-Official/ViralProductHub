@@ -3,6 +3,8 @@ import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { Navbar } from "@/components/Navbar";
+import { ProtectedRoute } from "@/components/ProtectedRoute";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import BlackFriday from "@/pages/BlackFriday";
@@ -33,9 +35,27 @@ function Router() {
       <Route path="/login" component={Login} />
       <Route path="/pricing" component={Pricing} />
       <Route path="/payment/:tier" component={Payment} />
-      <Route path="/admin/dashboard" component={AdminDashboard} />
-      <Route path="/admin/generate" component={PromptGenerator} />
-      <Route path="/prompt-generator" component={PromptGenerator} />
+      <Route path="/admin/dashboard">
+        {() => (
+          <ProtectedRoute adminOnly>
+            <AdminDashboard />
+          </ProtectedRoute>
+        )}
+      </Route>
+      <Route path="/admin/generate">
+        {() => (
+          <ProtectedRoute>
+            <PromptGenerator />
+          </ProtectedRoute>
+        )}
+      </Route>
+      <Route path="/prompt-generator">
+        {() => (
+          <ProtectedRoute>
+            <PromptGenerator />
+          </ProtectedRoute>
+        )}
+      </Route>
       <Route path="/sitemap" component={Sitemap} />
       <Route component={NotFound} />
     </Switch>
@@ -47,6 +67,7 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <Toaster />
+        <Navbar />
         <Router />
       </TooltipProvider>
     </QueryClientProvider>
