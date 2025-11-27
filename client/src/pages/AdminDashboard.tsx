@@ -61,7 +61,9 @@ export default function AdminDashboard() {
   useEffect(() => {
     const fetchUser = async () => {
       try {
-        const res = await fetch("/api/auth/me");
+        const res = await fetch("/api/auth/me", {
+          credentials: "include",
+        });
         if (!res.ok) {
           setLocation("/login");
           return;
@@ -99,6 +101,7 @@ export default function AdminDashboard() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ amazonAssociateId: associateId }),
+        credentials: "include",
       });
 
       if (res.ok) {
@@ -111,7 +114,10 @@ export default function AdminDashboard() {
   };
 
   const handleLogout = async () => {
-    await fetch("/api/auth/logout", { method: "POST" });
+    await fetch("/api/auth/logout", { 
+      method: "POST",
+      credentials: "include",
+    });
     setLocation("/");
   };
 

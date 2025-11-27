@@ -101,6 +101,7 @@ export default function PromptGenerator() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ amazonAssociateId: newAssociateId }),
+        credentials: "include",
       });
       const data = await response.json();
       if (!data.success) throw new Error("Failed to update");
@@ -120,7 +121,9 @@ export default function PromptGenerator() {
   const { data: userData } = useQuery({
     queryKey: ["user"],
     queryFn: async () => {
-      const response = await fetch("/api/auth/me");
+      const response = await fetch("/api/auth/me", {
+        credentials: "include",
+      });
       const data = await response.json();
       return data;
     },
