@@ -1,0 +1,133 @@
+Stress Testing Workstation
+ Audio-Visual Q-A Creation with SAMPLE Methodology
+ A Professional Platform for Testing AI Models with Challenging Video Questions
+ Generated: November 27, 2025
+ Table of Contents
+ 1. Overview & Key Features
+ 2. SAMPLE 6-Step Methodology
+ 3. Getting Started
+ 4. Complete Workflow Guide
+ 5. Technical Stack
+ 6. API Endpoints
+ 7. Troubleshooting
+1. Overview & Key Features
+ The Stress Testing Workstation is a professional platform designed for creating and testing
+ challenging audio-visual Q-A pairs using the SAMPLE methodology. The platform combines video
+ analysis tools with AI-powered question generation to create test cases that challenge AI models like
+ Google Gemini.
+ Core Features:
+ Loop Playback System - Replay video sections for precise identification
+ Timestamp Stamper - Capture exact moments with detailed notes
+ AI Question Generation - Gemini-powered natural question creation
+ 11-Point Evaluation Checklist - Comprehensive quality assurance
+ Gemini AI Testing - Real-time validation with green/red status indicators
+ Dual Video Input - URL upload or file picker support
+ Professional One-Page UI - Efficient workflow on single interface
+2. SAMPLE 6-Step Methodology
+ SAMPLE is a structured workflow for creating high-quality test questions. Each step builds on the
+ previous one to ensure coherent, challenging questions that test AI model understanding.
+ SPOT Audio
+ Record the exact audio as spoken. Listen to the video section multiple times using the loop feature.
+ Type the precise spoken line in quotation marks. No paraphrasing.
+ ALIGN Visual
+ Identify and describe the visual element that appears during the audio. Use the loop feature to find
+ the exact frame. Capture the timestamp when it appears.
+ REVIEW Both
+ Confirm that both the audio and visual elements are correct and match each other. Verify that the
+ audio only occurs during the visual.
+ PROMPT Question
+ Generate a natural, challenging question using the AI-powered question generator. Select a question
+ type (Temporal, Sequential, Scene Context, Counting, Referential, Inference).
+ LABEL Time
+ Add the time range (start and end in MM:SS format) and write the expected answer. Be specific
+ about what Gemini should find.
+ EVALUATE
+ Check all 11 quality requirements to ensure the Q-A pair meets standards. Submit only when all
+ items are verified.
+3. Getting Started
+ Step 1: Add a Video
+ Select 'Choose File' to upload a video from your computer, or paste a video URL directly into the URL
+ input field. The video will load immediately in the player.
+ Step 2: Loop & Capture
+ Set start and end times (in seconds). Click [LOOP] to replay that section. During playback, click
+ [STAMP] to capture exact moments. Fill in the visual, audio sounds, and dialogue notes for each
+ stamp.
+ Step 3: Generate Question
+ In the PROMPT step, select a question type from the dropdown. Click ' Generate Question with AI'.
+ Gemini will create a natural, grammatically perfect question based on your audio and visual.
+ Step 4: Complete & Test
+ Fill in the time range and expected answer. Check all 11 items in the evaluation checklist. Click
+ Submit. Then test with Gemini using the  Test button to see if it gets confused.
+4. Question Types (6 Templates)
+ Temporal: How long does X stay visible when the speaker says Y?
+ Sequential: What appears before/after the speaker says X?
+ Scene Context: What is the background when the speaker says X?
+ Counting: How many X are displayed when the speaker says Y?
+ Referential Grounding: What does the character do while X is on screen?
+ Inference: What is the meaning or significance of X?
+5. 11-Point Evaluation Checklist
+ All questions must pass these 11 quality checks before submission. Each checkpoint ensures the
+ question is valid, challenging, and appropriate.
+ 1. No names - Avoid using proper names of people or places
+ 2. Audio + visual present - Both must exist in the video
+ 3. No purely static element - Visual must change during audio
+ 4. Correct wording - Use proper before/after/during language
+ 5. Full timestamp - Time range covers entire audio/visual cue
+ 6. Answer accurate - Expected answer is factually correct
+ 7. Verbatim quotes - Audio quotes are exact from video
+ 8. Counting easy - If counting, ensure items are countable
+ 9. No violence/sexual - Appropriate content only
+ 10. Correct tag(s) - Question is properly categorized
+ 11. Dialogue in scene - Mark if dialogue is present in video
+6. Technical Stack
+ Component
+ Frontend
+ Backend
+ AI Models
+ Video Processing
+ API Communication
+ Database
+ Technology
+ React 19 + Tailwind CSS 3.4
+ FastAPI + Uvicorn
+ Google Gemini 2.5-Flash
+ HTML5 Video API
+ Axios + REST
+ In-memory (session-based)
+ Deployment
+ Replit (Autoscale ready)
+7. API Endpoints
+ REST Endpoints:
+ GET /health - System health check
+ POST /api/upload-video - Upload video file from computer
+ POST /api/videos - Add video from URL
+ GET /api/videos - List all loaded videos
+ GET /api/video-file/{filename} - Retrieve uploaded video file
+ POST /api/generate-smart-question - Generate AI question (Gemini-powered)
+ POST /api/test-qa - Test Q-A pair with Gemini AI
+8. Troubleshooting
+ Video won't load
+ Ensure video file is MP4 or WebM format. Check file size (should be <100MB). Use 'Choose File' for
+ local uploads.
+ Loop not working
+ Verify start time is less than end time. Both must be in seconds (e.g., 0 to 5). Video must be playing
+ to see [STAMP] button.
+ Question not generating
+ Ensure both SPOT audio and ALIGN visual are filled in. Check that Gemini API key is configured in
+ environment.
+ Gemini test fails
+ File processing can take up to 30 seconds. Backend waits for file to be ACTIVE. Retry if timeout
+ occurs.
+ Checklist won't complete
+ All 11 items must be checked individually. Review each requirement carefully before checking.
+ Submit button disabled
+ Ensure all 11 checklist items are checked AND a question has been generated.
+9. Best Practices for Creating Challenging Questions
+ • Use specific, short audio quotes (5-15 words max)
+ • Pick visual elements that are ambiguous or blend with background
+ • Mix question types to test different AI capabilities
+ • Use temporal markers (before/after/during) for clarity
+ • Include distractors in the background when possible
+ • Pair audio with visual elements that seem unrelated at first
+ • Test multiple times - iterate if Gemini gets it right
+ • Focus on relationships between audio and visua
