@@ -5,48 +5,28 @@ import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 
 // Import all generated videos
-import moonLampViral from "@assets/generated_videos/moon_lamp_launches_to_space_crazy.mp4";
-import moonLampDisclaimer from "@assets/generated_videos/moon_lamp_viral_ad_with_disclaimer.mp4";
-import droneDisclaimer from "@assets/generated_videos/drone_launch_with_ai_disclaimer.mp4";
-import vrExperience from "@assets/generated_videos/vr_experience_with_website_callout.mp4";
-import levSpeaker from "@assets/generated_videos/levitating_speaker_with_disclaimer.mp4";
-import hologramLink from "@assets/generated_videos/hologram_projector_with_store_link.mp4";
-import damascusKnife from "@assets/generated_videos/damascus_knife_with_ai_disclaimer.mp4";
-import flamethrower from "@assets/generated_videos/flamethrower_torch_with_disclaimer.mp4";
-import arGlasses from "@assets/generated_videos/ar_glasses_with_store_callout.mp4";
-import gamingChair from "@assets/generated_videos/gaming_chair_with_store_link.mp4";
-import smartwatch from "@assets/generated_videos/smartwatch_with_disclaimer.mp4";
-import webcam from "@assets/generated_videos/4k_webcam_with_store_callout.mp4";
-import microphone from "@assets/generated_videos/microphone_with_ai_disclaimer.mp4";
-import ringLight from "@assets/generated_videos/ring_light_with_store_link.mp4";
-import smartMug from "@assets/generated_videos/smart_mug_with_disclaimer.mp4";
-import rgbKeyboard from "@assets/generated_videos/rgb_keyboard_with_store_callout.mp4";
-import laserPointer from "@assets/generated_videos/laser_pointer_with_disclaimer.mp4";
-import cloudLight from "@assets/generated_videos/cloud_light_with_store_link.mp4";
-import thermalCamera from "@assets/generated_videos/thermal_camera_with_disclaimer.mp4";
-import smartLock from "@assets/generated_videos/smart_lock_fingerprint_unlock.mp4";
+import moonLampViral from "@assets/generated_videos/moon_lamp_viral_thumb-stopper.mp4";
+import droneViral from "@assets/generated_videos/drone_impossible_moves_viral.mp4";
+import arGlassesViral from "@assets/generated_videos/ar_glasses_mystery_discovery_viral.mp4";
+import gamingChairViral from "@assets/generated_videos/gaming_chair_space_launch_viral_meme.mp4";
+import thermalViral from "@assets/generated_videos/thermal_camera_discovery_viral_challenge.mp4";
+import smartwatchViral from "@assets/generated_videos/smartwatch_magic_tricks_viral.mp4";
+import laserViral from "@assets/generated_videos/laser_light_painting_viral_trend.mp4";
+import ringLightViral from "@assets/generated_videos/ring_light_optical_illusion_viral.mp4";
+import hologramViral from "@assets/generated_videos/hologram_rave_party_viral.mp4";
+import cloudLightViral from "@assets/generated_videos/cloud_light_bedroom_aesthetic_viral.mp4";
 
 const videos = [
-  { id: 1, name: "Moon Lamp - Launch to Space", video: moonLampViral },
-  { id: 2, name: "Moon Lamp - Viral Ad", video: moonLampDisclaimer },
-  { id: 3, name: "4K Drone - Launch", video: droneDisclaimer },
-  { id: 4, name: "VR Headset - Experience", video: vrExperience },
-  { id: 5, name: "Levitating Speaker", video: levSpeaker },
-  { id: 6, name: "Hologram Projector", video: hologramLink },
-  { id: 7, name: "Damascus Knife", video: damascusKnife },
-  { id: 8, name: "Flamethrower Torch", video: flamethrower },
-  { id: 9, name: "AR Glasses", video: arGlasses },
-  { id: 10, name: "Gaming Chair", video: gamingChair },
-  { id: 11, name: "Smartwatch", video: smartwatch },
-  { id: 12, name: "4K Webcam", video: webcam },
-  { id: 13, name: "Studio Microphone", video: microphone },
-  { id: 14, name: "Ring Light", video: ringLight },
-  { id: 15, name: "Smart Mug", video: smartMug },
-  { id: 16, name: "RGB Keyboard", video: rgbKeyboard },
-  { id: 17, name: "Laser Pointer", video: laserPointer },
-  { id: 18, name: "Cloud Light", video: cloudLight },
-  { id: 19, name: "Thermal Camera", video: thermalCamera },
-  { id: 20, name: "Smart Lock", video: smartLock },
+  { id: 1, name: "🌙 Moon Lamp - Thumb Stopper", video: moonLampViral, viral: true },
+  { id: 2, name: "🚁 Drone - Impossible Moves", video: droneViral, viral: true },
+  { id: 3, name: "👓 AR Glasses - Mystery Discovery", video: arGlassesViral, viral: true },
+  { id: 4, name: "🪑 Gaming Chair - Space Launch", video: gamingChairViral, viral: true },
+  { id: 5, name: "🔥 Thermal Camera - Catch Red-Handed", video: thermalViral, viral: true },
+  { id: 6, name: "⌚ Smartwatch - Magic Tricks", video: smartwatchViral, viral: true },
+  { id: 7, name: "🔴 Laser Pointer - Light Painting", video: laserViral, viral: true },
+  { id: 8, name: "💡 Ring Light - Optical Illusion", video: ringLightViral, viral: true },
+  { id: 9, name: "🎪 Hologram - Rave Party", video: hologramViral, viral: true },
+  { id: 10, name: "☁️ Cloud Light - Bedroom Aesthetic", video: cloudLightViral, viral: true },
 ];
 
 export default function VideoGallery() {
