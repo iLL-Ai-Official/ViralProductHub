@@ -19,6 +19,7 @@ import Login from "@/pages/Login";
 import Pricing from "@/pages/Pricing";
 import Payment from "@/pages/Payment";
 import AdminDashboard from "@/pages/AdminDashboard";
+import VideoGallery from "@/pages/VideoGallery";
 import Sitemap from "@/pages/Sitemap";
 
 function Router() {
@@ -53,6 +54,13 @@ function Router() {
         {() => (
           <ProtectedRoute>
             <PromptGenerator />
+          </ProtectedRoute>
+        )}
+      </Route>
+      <Route path="/videos">
+        {() => (
+          <ProtectedRoute adminOnly>
+            <VideoGallery />
           </ProtectedRoute>
         )}
       </Route>

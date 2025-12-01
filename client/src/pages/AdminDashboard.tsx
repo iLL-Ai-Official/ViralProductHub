@@ -3,7 +3,7 @@ import { useLocation } from "wouter";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { LogOut, Settings, DollarSign, BarChart3, Link2, Plus, Trash2, Edit2, Zap } from "lucide-react";
+import { LogOut, Settings, DollarSign, BarChart3, Link2, Plus, Trash2, Edit2, Zap, Film } from "lucide-react";
 
 interface User {
   id: string;
@@ -274,15 +274,25 @@ export default function AdminDashboard() {
             <h1 className="text-3xl font-bold text-white font-[family-name:--font-display]">Admin Dashboard</h1>
             <p className="text-sm text-zinc-400">Welcome, {user.username} • Manage products and settings</p>
           </div>
-          <Button
-            onClick={handleLogout}
-            variant="ghost"
-            className="text-zinc-400 hover:text-red-400"
-            data-testid="button-logout"
-          >
-            <LogOut className="w-4 h-4 mr-2" />
-            Logout
-          </Button>
+          <div className="flex gap-2">
+            <Button
+              onClick={() => setLocation("/videos")}
+              className="bg-gradient-to-r from-purple-600 to-pink-600 hover:opacity-90"
+              data-testid="button-view-videos"
+            >
+              <Film className="w-4 h-4 mr-2" />
+              View Videos
+            </Button>
+            <Button
+              onClick={handleLogout}
+              variant="ghost"
+              className="text-zinc-400 hover:text-red-400"
+              data-testid="button-logout"
+            >
+              <LogOut className="w-4 h-4 mr-2" />
+              Logout
+            </Button>
+          </div>
         </div>
       </div>
 
