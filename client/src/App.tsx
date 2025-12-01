@@ -22,6 +22,7 @@ import AdminDashboard from "@/pages/AdminDashboard";
 import VideoGallery from "@/pages/VideoGallery";
 import CommercialPortfolio from "@/pages/CommercialPortfolio";
 import ContentCreationService from "@/pages/ContentCreationService";
+import ViralShortsGallery from "@/pages/ViralShortsGallery";
 import Sitemap from "@/pages/Sitemap";
 
 function Router() {
@@ -77,6 +78,13 @@ function Router() {
         {() => (
           <ProtectedRoute adminOnly>
             <ContentCreationService />
+          </ProtectedRoute>
+        )}
+      </Route>
+      <Route path="/viral-shorts">
+        {() => (
+          <ProtectedRoute adminOnly>
+            <ViralShortsGallery />
           </ProtectedRoute>
         )}
       </Route>

@@ -276,6 +276,14 @@ export default function AdminDashboard() {
           </div>
           <div className="flex gap-2 flex-wrap">
             <Button
+              onClick={() => setLocation("/viral-shorts")}
+              className="bg-gradient-to-r from-red-600 to-orange-600 hover:opacity-90"
+              data-testid="button-viral-shorts"
+            >
+              <Zap className="w-4 h-4 mr-2" />
+              100 Viral Shorts
+            </Button>
+            <Button
               onClick={() => setLocation("/content-service")}
               className="bg-gradient-to-r from-orange-600 to-pink-600 hover:opacity-90"
               data-testid="button-content-service"
