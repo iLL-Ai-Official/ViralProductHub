@@ -61,6 +61,17 @@ export const products = pgTable("products", {
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
 
+export const videoAssets = pgTable("video_assets", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  productId: text("product_id").notNull(),
+  productName: text("product_name").notNull(),
+  videoPath: text("video_path").notNull(),
+  videoPrompt: text("video_prompt").notNull(),
+  duration: text("duration").default("8"),
+  status: text("status").default("completed").notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
 export const insertUserSchema = createInsertSchema(users).pick({
   username: true,
   password: true,
@@ -127,3 +138,10 @@ export type InsertPrompt = z.infer<typeof insertPromptSchema>;
 export type Prompt = typeof prompts.$inferSelect;
 export type InsertBlog = z.infer<typeof insertBlogSchema>;
 export type Blog = typeof blogs.$inferSelect;
+
+export const insertVideoAssetSchema = createInsertSchema(videoAssets).omit({
+  id: true,
+  createdAt: true,
+});
+export type InsertVideoAsset = z.infer<typeof insertVideoAssetSchema>;
+export type VideoAsset = typeof videoAssets.$inferSelect;
