@@ -20,6 +20,7 @@ import Pricing from "@/pages/Pricing";
 import Payment from "@/pages/Payment";
 import AdminDashboard from "@/pages/AdminDashboard";
 import VideoGallery from "@/pages/VideoGallery";
+import CommercialPortfolio from "@/pages/CommercialPortfolio";
 import Sitemap from "@/pages/Sitemap";
 
 function Router() {
@@ -61,6 +62,13 @@ function Router() {
         {() => (
           <ProtectedRoute adminOnly>
             <VideoGallery />
+          </ProtectedRoute>
+        )}
+      </Route>
+      <Route path="/commercials">
+        {() => (
+          <ProtectedRoute adminOnly>
+            <CommercialPortfolio />
           </ProtectedRoute>
         )}
       </Route>

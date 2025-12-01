@@ -276,12 +276,20 @@ export default function AdminDashboard() {
           </div>
           <div className="flex gap-2">
             <Button
+              onClick={() => setLocation("/commercials")}
+              className="bg-gradient-to-r from-pink-600 to-purple-600 hover:opacity-90"
+              data-testid="button-view-commercials"
+            >
+              <Film className="w-4 h-4 mr-2" />
+              Brand Commercials
+            </Button>
+            <Button
               onClick={() => setLocation("/videos")}
               className="bg-gradient-to-r from-purple-600 to-pink-600 hover:opacity-90"
               data-testid="button-view-videos"
             >
               <Film className="w-4 h-4 mr-2" />
-              View Videos
+              Viral Videos
             </Button>
             <Button
               onClick={handleLogout}
